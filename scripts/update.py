@@ -284,6 +284,64 @@ def logos():
     return have
 
 
+ICS = ROOT / "kalendar.ics"
+VTZ = """BEGIN:VTIMEZONE
+TZID:Europe/Sarajevo
+BEGIN:STANDARD
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+END:DAYLIGHT
+END:VTIMEZONE"""
+
+
+def ics_escape(t):
+    return t.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+
+
+def write_ics(games, teams):
+    now = "20260801T000000Z"  # stalno, da se datoteka ne mijenja bez stvarne promjene
+    out = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//KK Radnicki Gorazde//Raspored//BS",
+           "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:KK Radnički Goražde",
+           "X-WR-TIMEZONE:Europe/Sarajevo", "REFRESH-INTERVAL;VALUE=DURATION:PT6H", VTZ]
+    for g in games:
+        if US not in (g["home"], g["away"]):
+            continue
+        home = g["home"] == US
+        opp = teams.get(g["away"] if home else g["home"], "")
+        title = f"Radnički – {opp}" if home else f"{opp} – Radnički"
+        if g["home_score"] is not None:
+            title += f" {g['home_score']}:{g['away_score']}"
+        d = g["date"].replace("-", "")
+        uid = f"{g['round']}-{g['home']}-{g['away']}-2026-27@kk-radnicki-gorazde"
+        ev = ["BEGIN:VEVENT", f"UID:{uid}", f"DTSTAMP:{now}"]
+        if g.get("time"):
+            hh, mm = g["time"].split(":")
+            start = datetime(int(d[:4]), int(d[4:6]), int(d[6:]), int(hh), int(mm))
+            end = start + timedelta(hours=2)
+            ev += [f"DTSTART;TZID=Europe/Sarajevo:{start:%Y%m%dT%H%M00}", f"DTEND;TZID=Europe/Sarajevo:{end:%Y%m%dT%H%M00}"]
+        else:
+            nd = (datetime(int(d[:4]), int(d[4:6]), int(d[6:])) + timedelta(days=1)).strftime("%Y%m%d")
+            ev += [f"DTSTART;VALUE=DATE:{d}", f"DTEND;VALUE=DATE:{nd}"]
+        desc = f"Prvenstvo BiH {SEASON}, {g['round']}. kolo. " + ("Domaća utakmica." if home else "Gostovanje.")
+        if not g.get("time"):
+            desc += " Vrijeme još nije objavljeno."
+        desc += " Izvor: sportdc.net"
+        ev += [f"SUMMARY:{ics_escape(title)}", f"DESCRIPTION:{ics_escape(desc)}", "END:VEVENT"]
+        out += ev
+    out.append("END:VCALENDAR")
+    ICS.write_text("\r\n".join(out) + "\r\n", encoding="utf-8")
+
+
 def main():
     DEBUG.mkdir(exist_ok=True)
     old = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
@@ -350,11 +408,14 @@ def main():
         "updated": datetime.now(TZ).isoformat(timespec="minutes"),
         "source": "sportdc.net", "league_url": BASE, "season": SEASON, "our_team": US,
         "teams": TEAMS, "games": uniq, "standings": standings, "news": nw,
-        "roster": old.get("roster"),
+        "roster": old.get("roster"),  # ručno
+        "sponsors": old.get("sponsors", []),  # ručno, podaci od kluba
+        "school": old.get("school"),  # ručno, podaci od kluba
         "logos": lg,  # unosi se ručno iz navedenog izvora
     }
     def core(d):
         return {k: d.get(k) for k in ("games", "standings", "news", "logos")}
+    write_ics(uniq, TEAMS)
     if core(data) == core(old):
         print("Nema promjena.")
         return

@@ -1,0 +1,234 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//KK Radnicki Gorazde//Raspored//BS
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:KK Radnički Goražde
+X-WR-TIMEZONE:Europe/Sarajevo
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VTIMEZONE
+TZID:Europe/Sarajevo
+BEGIN:STANDARD
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:1-RAD-BOR-2026-27@kk-radnicki-gorazde
+DTSTAMP:20260801T000000Z
+DTSTART;TZID=Europe/Sarajevo:20261004T190000
+DTEND;TZID=Europe/Sarajevo:20261004T210000
+SUMMARY:Radnički – Borac Wwin Banja Luka 82:87
+DESCRIPTION:Prvenstvo BiH 2026/27\, 1. kolo. Domaća utakmica. Izvor: sportdc.net
+END:VEVENT
+BEGIN:VEVENT
+UID:2-ORL-RAD-2026-27@kk-radnicki-gorazde
+DTSTAMP:20260801T000000Z
+DTSTART;TZID=Europe/Sarajevo:20261011T180000
+DTEND;TZID=Europe/Sarajevo:20261011T200000
+SUMMARY:Orlovik Žepče – Radnički 99:84
+DESCRIPTION:Prvenstvo BiH 2026/27\, 2. kolo. Gostovanje. Izvor: sportdc.net
+END:VEVENT
+BEGIN:VEVENT
+UID:3-RAD-BAS-2026-27@kk-radnicki-gorazde
+DTSTAMP:20260801T000000Z
+DTSTART;TZID=Europe/Sarajevo:20261017T190000
+DTEND;TZID=Europe/Sarajevo:20261017T210000
+SUMMARY:Radnički – Basket Živinice 77:78
+DESCRIPTION:Prvenstvo BiH 2026/27\, 3. kolo. Domaća utakmica. Izvor: sportdc.net
+END:VEVENT
+BEGIN:VEVENT
+UID:4-IGM-RAD-2026-27@kk-radnicki-gorazde
+DTSTAMP:20260801T000000Z
+DTSTART;TZID=Europe/Sarajevo:20261024T200000
+DTEND;TZID=Europe/Sarajevo:20261024T220000
+SUMMARY:Igman Burc Ilidža – Radnički 99:86
+DESCRIPTION:Prvenstvo BiH 2026/27\, 4. kolo. Gostovanje. Izvor: sportdc.net
+END:VEVENT
+BEGIN:VEVENT
+UID:5-RAD-GRA-2026-27@kk-radnicki-gorazde
+DTSTAMP:20260801T000000Z
+DTSTART;TZID=Europe/Sarajevo:20261101T190000
+DTEND;TZID=Europe/Sarajevo:20261101T210000
+SUMMARY:Radnički – Gradina Tešanj 87:82
+DESCRIPTION:Prvenstvo BiH 2026/27\, 5. kolo. Domaća utakmica. Izvor: sportdc.net
+END:VEVENT
+BEGIN:VEVENT
+UID:6-SLA-RAD-2026-27@kk-radnicki-gorazde
+DTSTAMP:20260801T000000Z
+DTSTART;TZID=Europe/Sarajevo:20261107T200000
+DTEND;TZID=Europe/Sarajevo:20261107T220000
+SUMMARY:Slavija Istočno Sarajevo – Radnički 79:75
+DESCRIPTION:Prvenstvo BiH 2026/27\, 6. kolo. Gostovanje. Izvor: sportdc.net
+END:VEVENT
+BEGIN:VEVENT
+UID:7-RAD-SIR-2026-27@kk-radnicki-gorazde
+DTSTAMP:20260801T000000Z
+DTSTART;TZID=Europe/Sarajevo:20261116T180000
+DTEND;TZID=Europe/Sarajevo:20261116T200000
+SUMMARY:Radnički – Široki Brijeg 77:94
+DESCRIPTION:Prvenstvo BiH 2026/27\, 7. kolo. Domaća utakmica. Izvor: sportdc.net
+END:VEVENT
+BEGIN:VEVENT
+UID:8-DRI-RAD-2026-27@kk-radnicki-gorazde
+DTSTAMP:20260801T000000Z
+DTSTART;TZID=Europe/Sarajevo:20261120T190000
+DTEND;TZID=Europe/Sarajevo:20261120T210000
+SUMMARY:Drina Princip Zvornik – Radnički 90:86
+DESCRIPTION:Prvenstvo BiH 2026/27\, 8. kolo. Gostovanje. Izvor: sportdc.net
+END:VEVENT
+BEGIN:VEVENT
+UID:9-RAD-MLA-2026-27@kk-radnicki-gorazde
+DTSTAMP:20260801T000000Z
+DTSTART;TZID=Europe/Sarajevo:20261206T200000
+DTEND;TZID=Europe/Sarajevo:20261206T220000
+SUMMARY:Radnički – Mladost Mrkonjić Grad
+DESCRIPTION:Prvenstvo BiH 2026/27\, 9. kolo. Domaća utakmica. Izvor: sportdc.net
+END:VEVENT
+BEGIN:VEVENT
+UID:10-SLO-RAD-2026-27@kk-radnicki-gorazde
+DTSTAMP:20260801T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Sloboda Tuzla – Radnički
+DESCRIPTION:Prvenstvo BiH 2026/27\, 10. kolo. Gostovanje. Vrijeme još nije objavljeno. Izvor: sportdc.net
+END:VEVENT
+BEGIN:VEVENT
+UID:11-RAD-LEO-2026-27@kk-radnicki-gorazde
+DTSTAMP:20260801T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Radnički – Leotar Trebinje
+DESCRIPTION:Prvenstvo BiH 2026/27\, 11. kolo. Domaća utakmica. Vrijeme još nije objavljeno. Izvor: sportdc.net
+END:VEVENT
+BEGIN:VEVENT
+UID:12-RAD-ZRI-2026-27@kk-radnicki-gorazde
+DTSTAMP:20260801T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Radnički – Zrinjski Mostar
+DESCRIPTION:Prvenstvo BiH 2026/27\, 12. kolo. Domaća utakmica. Vrijeme još nije objavljeno. Izvor: sportdc.net
+END:VEVENT
+BEGIN:VEVENT
+UID:13-PRO-RAD-2026-27@kk-radnicki-gorazde
+DTSTAMP:20260801T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Promo Donji Vakuf – Radnički
+DESCRIPTION:Prvenstvo BiH 2026/27\, 13. kolo. Gostovanje. Vrijeme još nije objavljeno. Izvor: sportdc.net
+END:VEVENT
+BEGIN:VEVENT
+UID:14-BOR-RAD-2026-27@kk-radnicki-gorazde
+DTSTAMP:20260801T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Borac Wwin Banja Luka – Radnički
+DESCRIPTION:Prvenstvo BiH 2026/27\, 14. kolo. Gostovanje. Vrijeme još nije objavljeno. Izvor: sportdc.net
+END:VEVENT
+BEGIN:VEVENT
+UID:15-RAD-ORL-2026-27@kk-radnicki-gorazde
+DTSTAMP:20260801T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Radnički – Orlovik Žepče
+DESCRIPTION:Prvenstvo BiH 2026/27\, 15. kolo. Domaća utakmica. Vrijeme još nije objavljeno. Izvor: sportdc.net
+END:VEVENT
+BEGIN:VEVENT
+UID:16-BAS-RAD-2026-27@kk-radnicki-gorazde
+DTSTAMP:20260801T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Basket Živinice – Radnički
+DESCRIPTION:Prvenstvo BiH 2026/27\, 16. kolo. Gostovanje. Vrijeme još nije objavljeno. Izvor: sportdc.net
+END:VEVENT
+BEGIN:VEVENT
+UID:17-RAD-IGM-2026-27@kk-radnicki-gorazde
+DTSTAMP:20260801T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:Radnički – Igman Burc Ilidža
+DESCRIPTION:Prvenstvo BiH 2026/27\, 17. kolo. Domaća utakmica. Vrijeme još nije objavljeno. Izvor: sportdc.net
+END:VEVENT
+BEGIN:VEVENT
+UID:18-GRA-RAD-2026-27@kk-radnicki-gorazde
+DTSTAMP:20260801T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:Gradina Tešanj – Radnički
+DESCRIPTION:Prvenstvo BiH 2026/27\, 18. kolo. Gostovanje. Vrijeme još nije objavljeno. Izvor: sportdc.net
+END:VEVENT
+BEGIN:VEVENT
+UID:19-RAD-SLA-2026-27@kk-radnicki-gorazde
+DTSTAMP:20260801T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:Radnički – Slavija Istočno Sarajevo
+DESCRIPTION:Prvenstvo BiH 2026/27\, 19. kolo. Domaća utakmica. Vrijeme još nije objavljeno. Izvor: sportdc.net
+END:VEVENT
+BEGIN:VEVENT
+UID:20-SIR-RAD-2026-27@kk-radnicki-gorazde
+DTSTAMP:20260801T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Široki Brijeg – Radnički
+DESCRIPTION:Prvenstvo BiH 2026/27\, 20. kolo. Gostovanje. Vrijeme još nije objavljeno. Izvor: sportdc.net
+END:VEVENT
+BEGIN:VEVENT
+UID:21-RAD-DRI-2026-27@kk-radnicki-gorazde
+DTSTAMP:20260801T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:Radnički – Drina Princip Zvornik
+DESCRIPTION:Prvenstvo BiH 2026/27\, 21. kolo. Domaća utakmica. Vrijeme još nije objavljeno. Izvor: sportdc.net
+END:VEVENT
+BEGIN:VEVENT
+UID:22-MLA-RAD-2026-27@kk-radnicki-gorazde
+DTSTAMP:20260801T000000Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:Mladost Mrkonjić Grad – Radnički
+DESCRIPTION:Prvenstvo BiH 2026/27\, 22. kolo. Gostovanje. Vrijeme još nije objavljeno. Izvor: sportdc.net
+END:VEVENT
+BEGIN:VEVENT
+UID:23-RAD-SLO-2026-27@kk-radnicki-gorazde
+DTSTAMP:20260801T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:Radnički – Sloboda Tuzla
+DESCRIPTION:Prvenstvo BiH 2026/27\, 23. kolo. Domaća utakmica. Vrijeme još nije objavljeno. Izvor: sportdc.net
+END:VEVENT
+BEGIN:VEVENT
+UID:24-LEO-RAD-2026-27@kk-radnicki-gorazde
+DTSTAMP:20260801T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:Leotar Trebinje – Radnički
+DESCRIPTION:Prvenstvo BiH 2026/27\, 24. kolo. Gostovanje. Vrijeme još nije objavljeno. Izvor: sportdc.net
+END:VEVENT
+BEGIN:VEVENT
+UID:25-ZRI-RAD-2026-27@kk-radnicki-gorazde
+DTSTAMP:20260801T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:Zrinjski Mostar – Radnički
+DESCRIPTION:Prvenstvo BiH 2026/27\, 25. kolo. Gostovanje. Vrijeme još nije objavljeno. Izvor: sportdc.net
+END:VEVENT
+BEGIN:VEVENT
+UID:26-RAD-PRO-2026-27@kk-radnicki-gorazde
+DTSTAMP:20260801T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:Radnički – Promo Donji Vakuf
+DESCRIPTION:Prvenstvo BiH 2026/27\, 26. kolo. Domaća utakmica. Vrijeme još nije objavljeno. Izvor: sportdc.net
+END:VEVENT
+END:VCALENDAR
