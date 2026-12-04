@@ -36,7 +36,7 @@ US = "RAD"
 
 TEAMS = {
     "RAD": "Radnički Goražde", "BOR": "Borac Wwin Banja Luka", "ORL": "Orlovik Žepče",
-    "BAS": "Basket Živinice", "IGM": "Igman Burc Ilidža", "GRA": "Gradina Srebrenik",
+    "BAS": "Basket Živinice", "IGM": "Igman Burc Ilidža", "GRA": "Gradina Tešanj",
     "SLA": "Slavija Istočno Sarajevo", "SIR": "Široki Brijeg", "DRI": "Drina Princip Zvornik",
     "MLA": "Mladost Mrkonjić Grad", "SLO": "Sloboda Tuzla", "LEO": "Leotar Trebinje",
     "ZRI": "Zrinjski Mostar", "PRO": "Promo Donji Vakuf",
@@ -49,9 +49,11 @@ ALIASES = [
 ]
 
 # sportdc.net ID-evi klubova (sa stranice /teams); grb: https://sportdc.net/img/club/<id>/500
+# Svaki grb je ručno provjeren (4. 12. 2026). GRA namjerno nije tu: sportdc.net u ovoj ligi
+# vodi Gradinu pod klubom 9486 (Gradina Srebrenik), a u ligi igra Gradina Tešanj, pa bi grb bio pogrešan.
 CLUB_IDS = {
     "SLA": 8003, "SIR": 614, "DRI": 8377, "MLA": 6766, "SLO": 6769, "ZRI": 6763, "PRO": 9690,
-    "BOR": 6876, "ORL": 11533, "BAS": 12179, "IGM": 10017, "GRA": 9486, "LEO": 6867,
+    "BOR": 6876, "ORL": 11533, "BAS": 12179, "IGM": 10017, "LEO": 6867,
 }
 LOGO_DIR = ROOT / "assets" / "teams"
 

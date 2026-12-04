@@ -10,7 +10,7 @@
   "ORL": "Orlovik Žepče",
   "BAS": "Basket Živinice",
   "IGM": "Igman Burc Ilidža",
-  "GRA": "Gradina Srebrenik",
+  "GRA": "Gradina Tešanj",
   "SLA": "Slavija Istočno Sarajevo",
   "SIR": "Široki Brijeg",
   "DRI": "Drina Princip Zvornik",
@@ -1917,7 +1917,6 @@
   "ORL": "assets/teams/ORL.webp",
   "BAS": "assets/teams/BAS.webp",
   "IGM": "assets/teams/IGM.webp",
-  "GRA": "assets/teams/GRA.webp",
   "LEO": "assets/teams/LEO.webp"
  }
 }
