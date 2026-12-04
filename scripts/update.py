@@ -172,13 +172,16 @@ def parse_round(lines, rnd):
             while j < len(toks) and toks[j][0] == "N":
                 nums.append(toks[j][1]); j += 1
             hs = as_ = None
-            if len(nums) >= 2:
-                th, ta = nums[-2], nums[-1]
-                q = nums[:-2]
+            # iza ukupnog rezultata ponekad stoje još 1-2 sitna broja; probaj ih odbaciti
+            for cut in range(0, 3):
+                n = nums[:len(nums) - cut] if cut else nums
+                if len(n) < 2:
+                    break
+                th, ta = n[-2], n[-1]
+                q = n[:-2]
                 if len(q) >= 8 and len(q) % 2 == 0 and sum(q[0::2]) == th and sum(q[1::2]) == ta:
                     hs, as_ = th, ta
-                elif not q and th >= 30 and ta >= 30:
-                    hs, as_ = th, ta
+                    break
             if home != away:
                 games.append({"round": rnd, "date": full_date(date, rnd), "time": time or "",
                               "home": home, "away": away, "home_score": hs, "away_score": as_})
