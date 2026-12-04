@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T11:30:00+01:00",
+ "updated": "2026-12-04T14:23+01:00",
  "source": "sportdc.net",
  "league_url": "https://sportdc.net/league/6625-prvenstvo-bih",
  "season": "2026/27",
@@ -650,6 +650,1014 @@
    "away": "ZRI",
    "home_score": null,
    "away_score": null
+  },
+  {
+   "round": 11,
+   "date": "2026-12-19",
+   "time": "",
+   "home": "RAD",
+   "away": "LEO",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 11,
+   "date": "2026-12-19",
+   "time": "",
+   "home": "PRO",
+   "away": "MLA",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 11,
+   "date": "2026-12-19",
+   "time": "",
+   "home": "BOR",
+   "away": "DRI",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 11,
+   "date": "2026-12-19",
+   "time": "",
+   "home": "ORL",
+   "away": "SIR",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 11,
+   "date": "2026-12-19",
+   "time": "",
+   "home": "BAS",
+   "away": "SLA",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 11,
+   "date": "2026-12-20",
+   "time": "",
+   "home": "ZRI",
+   "away": "SLO",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 11,
+   "date": "2026-12-20",
+   "time": "",
+   "home": "IGM",
+   "away": "GRA",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 12,
+   "date": "2026-12-26",
+   "time": "",
+   "home": "LEO",
+   "away": "GRA",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 12,
+   "date": "2026-12-26",
+   "time": "",
+   "home": "SLA",
+   "away": "IGM",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 12,
+   "date": "2026-12-26",
+   "time": "",
+   "home": "SLO",
+   "away": "PRO",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 12,
+   "date": "2026-12-26",
+   "time": "",
+   "home": "RAD",
+   "away": "ZRI",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 12,
+   "date": "2026-12-27",
+   "time": "",
+   "home": "SIR",
+   "away": "BAS",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 12,
+   "date": "2026-12-27",
+   "time": "",
+   "home": "DRI",
+   "away": "ORL",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 12,
+   "date": "2026-12-27",
+   "time": "",
+   "home": "MLA",
+   "away": "BOR",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 13,
+   "date": "2027-01-09",
+   "time": "",
+   "home": "PRO",
+   "away": "RAD",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 13,
+   "date": "2027-01-09",
+   "time": "",
+   "home": "BOR",
+   "away": "SLO",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 13,
+   "date": "2027-01-09",
+   "time": "",
+   "home": "ORL",
+   "away": "MLA",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 13,
+   "date": "2027-01-09",
+   "time": "",
+   "home": "BAS",
+   "away": "DRI",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 13,
+   "date": "2027-01-09",
+   "time": "",
+   "home": "GRA",
+   "away": "SLA",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 13,
+   "date": "2027-01-10",
+   "time": "",
+   "home": "ZRI",
+   "away": "LEO",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 13,
+   "date": "2027-01-10",
+   "time": "",
+   "home": "IGM",
+   "away": "SIR",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 14,
+   "date": "2027-01-16",
+   "time": "",
+   "home": "LEO",
+   "away": "SLA",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 14,
+   "date": "2027-01-16",
+   "time": "",
+   "home": "GRA",
+   "away": "SIR",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 14,
+   "date": "2027-01-16",
+   "time": "",
+   "home": "BAS",
+   "away": "MLA",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 14,
+   "date": "2027-01-16",
+   "time": "",
+   "home": "ORL",
+   "away": "SLO",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 14,
+   "date": "2027-01-16",
+   "time": "",
+   "home": "BOR",
+   "away": "RAD",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 14,
+   "date": "2027-01-16",
+   "time": "",
+   "home": "PRO",
+   "away": "ZRI",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 14,
+   "date": "2027-01-17",
+   "time": "",
+   "home": "IGM",
+   "away": "DRI",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 15,
+   "date": "2027-01-23",
+   "time": "",
+   "home": "PRO",
+   "away": "LEO",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 15,
+   "date": "2027-01-23",
+   "time": "",
+   "home": "RAD",
+   "away": "ORL",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 15,
+   "date": "2027-01-23",
+   "time": "",
+   "home": "SLO",
+   "away": "BAS",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 15,
+   "date": "2027-01-24",
+   "time": "",
+   "home": "ZRI",
+   "away": "BOR",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 15,
+   "date": "2027-01-24",
+   "time": "",
+   "home": "MLA",
+   "away": "IGM",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 15,
+   "date": "2027-01-24",
+   "time": "",
+   "home": "DRI",
+   "away": "GRA",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 15,
+   "date": "2027-01-24",
+   "time": "",
+   "home": "SIR",
+   "away": "SLA",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 16,
+   "date": "2027-01-30",
+   "time": "",
+   "home": "LEO",
+   "away": "SIR",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 16,
+   "date": "2027-01-30",
+   "time": "",
+   "home": "SLA",
+   "away": "DRI",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 16,
+   "date": "2027-01-30",
+   "time": "",
+   "home": "GRA",
+   "away": "MLA",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 16,
+   "date": "2027-01-30",
+   "time": "",
+   "home": "BAS",
+   "away": "RAD",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 16,
+   "date": "2027-01-30",
+   "time": "",
+   "home": "ORL",
+   "away": "ZRI",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 16,
+   "date": "2027-01-30",
+   "time": "",
+   "home": "BOR",
+   "away": "PRO",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 16,
+   "date": "2027-01-31",
+   "time": "",
+   "home": "IGM",
+   "away": "SLO",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 17,
+   "date": "2027-02-06",
+   "time": "",
+   "home": "BOR",
+   "away": "LEO",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 17,
+   "date": "2027-02-06",
+   "time": "",
+   "home": "PRO",
+   "away": "ORL",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 17,
+   "date": "2027-02-06",
+   "time": "",
+   "home": "RAD",
+   "away": "IGM",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 17,
+   "date": "2027-02-06",
+   "time": "",
+   "home": "SLO",
+   "away": "GRA",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 17,
+   "date": "2027-02-07",
+   "time": "",
+   "home": "ZRI",
+   "away": "BAS",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 17,
+   "date": "2027-02-07",
+   "time": "",
+   "home": "MLA",
+   "away": "SLA",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 17,
+   "date": "2027-02-07",
+   "time": "",
+   "home": "DRI",
+   "away": "SIR",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 18,
+   "date": "2027-02-13",
+   "time": "",
+   "home": "LEO",
+   "away": "DRI",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 18,
+   "date": "2027-02-13",
+   "time": "",
+   "home": "SLA",
+   "away": "SLO",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 18,
+   "date": "2027-02-13",
+   "time": "",
+   "home": "GRA",
+   "away": "RAD",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 18,
+   "date": "2027-02-13",
+   "time": "",
+   "home": "BAS",
+   "away": "PRO",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 18,
+   "date": "2027-02-13",
+   "time": "",
+   "home": "ORL",
+   "away": "BOR",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 18,
+   "date": "2027-02-14",
+   "time": "",
+   "home": "SIR",
+   "away": "MLA",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 18,
+   "date": "2027-02-14",
+   "time": "",
+   "home": "IGM",
+   "away": "ZRI",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 19,
+   "date": "2027-02-20",
+   "time": "",
+   "home": "ORL",
+   "away": "LEO",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 19,
+   "date": "2027-02-20",
+   "time": "",
+   "home": "BOR",
+   "away": "BAS",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 19,
+   "date": "2027-02-20",
+   "time": "",
+   "home": "PRO",
+   "away": "IGM",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 19,
+   "date": "2027-02-20",
+   "time": "",
+   "home": "RAD",
+   "away": "SLA",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 19,
+   "date": "2027-02-20",
+   "time": "",
+   "home": "SLO",
+   "away": "SIR",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 19,
+   "date": "2027-02-21",
+   "time": "",
+   "home": "ZRI",
+   "away": "GRA",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 19,
+   "date": "2027-02-21",
+   "time": "",
+   "home": "MLA",
+   "away": "DRI",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 20,
+   "date": "2027-02-27",
+   "time": "",
+   "home": "LEO",
+   "away": "MLA",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 20,
+   "date": "2027-02-27",
+   "time": "",
+   "home": "SLA",
+   "away": "ZRI",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 20,
+   "date": "2027-02-27",
+   "time": "",
+   "home": "GRA",
+   "away": "PRO",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 20,
+   "date": "2027-02-27",
+   "time": "",
+   "home": "BAS",
+   "away": "ORL",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 20,
+   "date": "2027-02-28",
+   "time": "",
+   "home": "DRI",
+   "away": "SLO",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 20,
+   "date": "2027-02-28",
+   "time": "",
+   "home": "SIR",
+   "away": "RAD",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 20,
+   "date": "2027-02-28",
+   "time": "",
+   "home": "IGM",
+   "away": "BOR",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 21,
+   "date": "2027-03-06",
+   "time": "",
+   "home": "BAS",
+   "away": "LEO",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 21,
+   "date": "2027-03-06",
+   "time": "",
+   "home": "ORL",
+   "away": "IGM",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 21,
+   "date": "2027-03-06",
+   "time": "",
+   "home": "BOR",
+   "away": "GRA",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 21,
+   "date": "2027-03-06",
+   "time": "",
+   "home": "PRO",
+   "away": "SLA",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 21,
+   "date": "2027-03-06",
+   "time": "",
+   "home": "RAD",
+   "away": "DRI",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 21,
+   "date": "2027-03-06",
+   "time": "",
+   "home": "SLO",
+   "away": "MLA",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 21,
+   "date": "2027-03-07",
+   "time": "",
+   "home": "ZRI",
+   "away": "SIR",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 22,
+   "date": "2027-03-13",
+   "time": "",
+   "home": "LEO",
+   "away": "SLO",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 22,
+   "date": "2027-03-13",
+   "time": "",
+   "home": "SLA",
+   "away": "BOR",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 22,
+   "date": "2027-03-13",
+   "time": "",
+   "home": "GRA",
+   "away": "ORL",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 22,
+   "date": "2027-03-14",
+   "time": "",
+   "home": "MLA",
+   "away": "RAD",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 22,
+   "date": "2027-03-14",
+   "time": "",
+   "home": "DRI",
+   "away": "ZRI",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 22,
+   "date": "2027-03-14",
+   "time": "",
+   "home": "SIR",
+   "away": "PRO",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 22,
+   "date": "2027-03-14",
+   "time": "",
+   "home": "IGM",
+   "away": "BAS",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 23,
+   "date": "2027-03-20",
+   "time": "",
+   "home": "BAS",
+   "away": "GRA",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 23,
+   "date": "2027-03-20",
+   "time": "",
+   "home": "ORL",
+   "away": "SLA",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 23,
+   "date": "2027-03-20",
+   "time": "",
+   "home": "BOR",
+   "away": "SIR",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 23,
+   "date": "2027-03-20",
+   "time": "",
+   "home": "PRO",
+   "away": "DRI",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 23,
+   "date": "2027-03-20",
+   "time": "",
+   "home": "RAD",
+   "away": "SLO",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 23,
+   "date": "2027-03-21",
+   "time": "",
+   "home": "IGM",
+   "away": "LEO",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 23,
+   "date": "2027-03-21",
+   "time": "",
+   "home": "ZRI",
+   "away": "MLA",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 24,
+   "date": "2027-03-27",
+   "time": "",
+   "home": "LEO",
+   "away": "RAD",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 24,
+   "date": "2027-03-27",
+   "time": "",
+   "home": "SLO",
+   "away": "ZRI",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 24,
+   "date": "2027-03-27",
+   "time": "",
+   "home": "SLA",
+   "away": "BAS",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 24,
+   "date": "2027-03-27",
+   "time": "",
+   "home": "GRA",
+   "away": "IGM",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 24,
+   "date": "2027-03-28",
+   "time": "",
+   "home": "MLA",
+   "away": "PRO",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 24,
+   "date": "2027-03-28",
+   "time": "",
+   "home": "DRI",
+   "away": "BOR",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 24,
+   "date": "2027-03-28",
+   "time": "",
+   "home": "SIR",
+   "away": "ORL",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 25,
+   "date": "2027-04-03",
+   "time": "",
+   "home": "GRA",
+   "away": "LEO",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 25,
+   "date": "2027-04-03",
+   "time": "",
+   "home": "BAS",
+   "away": "SIR",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 25,
+   "date": "2027-04-03",
+   "time": "",
+   "home": "ORL",
+   "away": "DRI",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 25,
+   "date": "2027-04-03",
+   "time": "",
+   "home": "BOR",
+   "away": "MLA",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 25,
+   "date": "2027-04-03",
+   "time": "",
+   "home": "PRO",
+   "away": "SLO",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 25,
+   "date": "2027-04-04",
+   "time": "",
+   "home": "IGM",
+   "away": "SLA",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 25,
+   "date": "2027-04-04",
+   "time": "",
+   "home": "ZRI",
+   "away": "RAD",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 26,
+   "date": "2027-04-10",
+   "time": "",
+   "home": "LEO",
+   "away": "ZRI",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 26,
+   "date": "2027-04-10",
+   "time": "",
+   "home": "RAD",
+   "away": "PRO",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 26,
+   "date": "2027-04-10",
+   "time": "",
+   "home": "SLO",
+   "away": "BOR",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 26,
+   "date": "2027-04-10",
+   "time": "",
+   "home": "SLA",
+   "away": "GRA",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 26,
+   "date": "2027-04-11",
+   "time": "",
+   "home": "MLA",
+   "away": "ORL",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 26,
+   "date": "2027-04-11",
+   "time": "",
+   "home": "DRI",
+   "away": "BAS",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 26,
+   "date": "2027-04-11",
+   "time": "",
+   "home": "SIR",
+   "away": "IGM",
+   "home_score": null,
+   "away_score": null
   }
  ],
  "standings": [
@@ -806,6 +1814,24 @@
    "source": "sportdc.net"
   },
   {
+   "title": "PRVI SLAVLJENIČKI DANI U GORAŽDU: Radnički u 5. kolu stigao do prve prvenstvene pobjede, Adžić i Baker Jr slomili Gradinu!",
+   "url": "https://www.bhbasket.ba/prvi-slavljenicki-dani-u-gorazdu-radnicki-u-5-kolu-stigao-do-prve-prvenstvene-pobjede-adzic-i-baker-jr-slomili-gradinu/",
+   "date": "2026-11-01",
+   "source": "BH Basket"
+  },
+  {
+   "title": "DRAMA U GORAŽDU: Rikalo sa linije penala u posljednjim sekundama donio pobjedu Živinicama!",
+   "url": "https://www.bhbasket.ba/drama-u-gorazdu-rikalo-sa-linije-penala-u-posljednjim-sekundama-donio-pobjedu-zivinicama/",
+   "date": "2026-10-17",
+   "source": "BH Basket"
+  },
+  {
+   "title": "Radnički se oglasio uoči utakmice sa Basketom",
+   "url": "https://www.bhbasket.ba/radnicki-se-oglasio-uoci-utakmice-sa-basketom/",
+   "date": "2026-10-17",
+   "source": "BH Basket"
+  },
+  {
    "title": "Banjalučki „vrtić” krenuo pobjedom: mladi tim crveno-plavih slavio u Goraždu",
    "url": "https://mondo.ba/Sport/Kosarka/a1507698/kosarka-radnicki-gorazde-borac-banja-luka.html",
    "date": "2026-10-04",
@@ -816,6 +1842,12 @@
    "url": "https://www.bhbasket.ba/transfer-bomba-na-drini-kakav-potpis-u-radnickom/",
    "date": "2026-10-03",
    "source": "BH Basket"
+  },
+  {
+   "title": "Prvenstvo BiH MaxBet liga: Orlovik nadigrao Zrinjski, Široki ubjedljiv u Goraždu, Donji Vakuf Promo savladao Basket Živinice",
+   "url": "https://basket.ba/prvenstvo/prvenstvo-bih-maxbet-liga-orlovik-nadigrao-zrinjski-siroki-ubjedljiv-u-gorazdu-donji-vakuf-promo-savladao-basket-zivinice/",
+   "date": "2025-10-18",
+   "source": "basket.ba"
   }
  ],
  "roster": {
@@ -878,5 +1910,20 @@
    "Damir Kanlic",
    "Hasan Rikalo"
   ]
+ },
+ "logos": {
+  "SLA": "assets/teams/SLA.webp",
+  "SIR": "assets/teams/SIR.webp",
+  "DRI": "assets/teams/DRI.webp",
+  "MLA": "assets/teams/MLA.webp",
+  "SLO": "assets/teams/SLO.webp",
+  "ZRI": "assets/teams/ZRI.webp",
+  "PRO": "assets/teams/PRO.webp",
+  "BOR": "assets/teams/BOR.webp",
+  "ORL": "assets/teams/ORL.webp",
+  "BAS": "assets/teams/BAS.webp",
+  "IGM": "assets/teams/IGM.webp",
+  "GRA": "assets/teams/GRA.webp",
+  "LEO": "assets/teams/LEO.webp"
  }
 }
