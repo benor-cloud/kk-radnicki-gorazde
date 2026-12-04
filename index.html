@@ -202,6 +202,7 @@ footer a:hover{text-decoration:underline}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:7px 4px}.hide-s{display:none}}
 footer.slim{padding:14px max(5vw,16px)}footer.slim .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}footer.slim .brand{padding:0;font-size:1rem}footer.slim .brand img{height:28px;width:28px}footer.slim .loc{color:#9dc4a3;font-size:.82rem}footer.slim .credit{margin-left:auto;font-size:.78rem;letter-spacing:.04em;color:#6f9475}
+nav .lang{display:flex;margin-left:10px;border:1px solid rgba(255,255,255,.25);border-radius:999px;overflow:hidden;flex:none}nav .lang button{background:none;border:0;color:#cfe8d3;font:700 12px/1 Barlow,sans-serif;letter-spacing:.06em;padding:7px 10px;cursor:pointer}nav .lang button[aria-pressed=true]{background:var(--blue);color:#fff}nav .lang button:hover{color:#fff}
 </style>
 </head>
 <body>
@@ -309,16 +310,16 @@ footer.slim{padding:14px max(5vw,16px)}footer.slim .wrap{display:flex;align-item
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/logo.webp" alt="">KK Radnički Goražde</a>
     <span class="loc">Goražde, Bosna i Hercegovina</span>
-    <span class="credit">Powered by benori</span>
+    <span class="credit">Design by benori</span>
   </div>
 </footer>
 
+<script src="assets/i18n.js"></script>
 <script>
 {
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const M=["JAN","FEB","MAR","APR","MAJ","JUN","JUL","AUG","SEP","OKT","NOV","DEC"];
-const MG=["januar","februar","mart","april","maj","juni","juli","august","septembar","oktobar","novembar","decembar"];
-const DN=["Nedjelja","Ponedjeljak","Utorak","Srijeda","Četvrtak","Petak","Subota"];
+const {t,M,MG,DN,lang:LANG,locale:LOC}=window.I18N;const EN=LANG==="en";
+const kolo=n=>EN?`round ${n}`:`${n}. kolo`, Kolo=n=>EN?`Round ${n}`:`${n}. kolo`;
 const pd=d=>{const [y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd)};
 const fmt=d=>{const x=pd(d);return `${x.getDate()} ${M[x.getMonth()]} ${x.getFullYear()}`};
 const start=D=>{
@@ -329,28 +330,28 @@ const start=D=>{
   const bigBadge=c=>c===US?'<img src="assets/logo.webp" alt="Grb KK Radnički Goražde" width="140" height="140">':LG[c]?`<img src="${esc(LG[c])}" alt="Grb ${esc(T[c])}" width="140" height="140" style="object-fit:contain">`:`<svg viewBox="0 0 100 116" aria-hidden="true"><path d="M50 2 96 14v44c0 28-20 46-46 56C24 104 4 86 4 58V14Z" fill="#e8edf5"/><path d="M50 9 89 19v39c0 23-16 39-39 48C27 97 11 81 11 58V19Z" fill="#5f6b62"/><text x="50" y="66" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="34" fill="#fff">${esc(c)}</text></svg>`;
   const G=D.games, done=g=>g.home_score!=null&&g.away_score!=null;
   const rec={};for(const s of D.standings)rec[s.team]=`${s.won}–${s.lost}`;
-  document.getElementById("upd").textContent=new Date(D.updated).toLocaleString("bs-BA",{day:"numeric",month:"numeric",year:"numeric",hour:"2-digit",minute:"2-digit"});
+  document.getElementById("upd").textContent=new Date(D.updated).toLocaleString(LOC,{day:"numeric",month:"numeric",year:"numeric",hour:"2-digit",minute:"2-digit"});
   /* next game */
   const today=new Date();today.setHours(0,0,0,0);
   const nx=G.find(g=>(g.home===US||g.away===US)&&!done(g)&&pd(g.date)>=today);
   if(nx){
     const home=nx.home===US, opp=home?nx.away:nx.home;
-    document.getElementById("nk").textContent=`Sljedeća utakmica · Prvenstvo BiH ${D.season}, ${nx.round}. kolo`;
-    document.getElementById("nh").textContent=home?`Radnički dočekuje ${T[opp]}`:`Radnički gostuje: ${T[opp]}`;
-    const x=pd(nx.date);document.getElementById("nd").textContent=`${DN[x.getDay()]}, ${x.getDate()}. ${MG[x.getMonth()]} ${x.getFullYear()}.`;
-    document.getElementById("nt").textContent=nx.time||"Vrijeme uskoro";
-    for(const [id,c,lab] of [["th",nx.home,"Domaćin"],["ta",nx.away,"Gost"]])document.getElementById(id).innerHTML=`${bigBadge(c)}<b>${esc(short(c))}</b><small>${lab}${rec[c]?" · "+rec[c]:""}</small>`;
+    document.getElementById("nk").textContent=`${t("Sljedeća utakmica")} · ${t("Prvenstvo BiH")} ${D.season}, ${kolo(nx.round)}`;
+    document.getElementById("nh").textContent=EN?(home?`Radnički vs ${T[opp]}`:`Radnički away at ${T[opp]}`):(home?`Radnički dočekuje ${T[opp]}`:`Radnički gostuje: ${T[opp]}`);
+    const x=pd(nx.date);document.getElementById("nd").textContent=EN?`${DN[x.getDay()]}, ${x.getDate()} ${MG[x.getMonth()]} ${x.getFullYear()}`:`${DN[x.getDay()]}, ${x.getDate()}. ${MG[x.getMonth()]} ${x.getFullYear()}.`;
+    document.getElementById("nt").textContent=nx.time||t("Vrijeme uskoro");
+    for(const [id,c,lab] of [["th",nx.home,t("Domaćin")],["ta",nx.away,t("Gost")]])document.getElementById(id).innerHTML=`${bigBadge(c)}<b>${esc(short(c))}</b><small>${lab}${rec[c]?" · "+rec[c]:""}</small>`;
     if(nx.time){const [h,m]=nx.time.split(":").map(Number);const tip=new Date(x.getFullYear(),x.getMonth(),x.getDate(),h,m);const cdEl=document.getElementById("cd");
       const tick=()=>{let s=Math.floor((tip-new Date())/1000);if(s<=0){cdEl.innerHTML="";return}const d=Math.floor(s/86400);s%=86400;const hh=Math.floor(s/3600);s%=3600;const mm=Math.floor(s/60);
-        cdEl.innerHTML=[[d,"dana"],[hh,"sati"],[mm,"min"]].map(([v,l])=>`<div><b>${String(v).padStart(2,"0")}</b><span>${l}</span></div>`).join("")};tick();setInterval(tick,30000)}
-  }else{document.getElementById("nh").textContent="Raspored narednih utakmica još nije objavljen";document.getElementById("board").hidden=true}
+        cdEl.innerHTML=[[d,t("dana")],[hh,t("sati")],[mm,"min"]].map(([v,l])=>`<div><b>${String(v).padStart(2,"0")}</b><span>${l}</span></div>`).join("")};tick();setInterval(tick,30000)}
+  }else{document.getElementById("nh").textContent=t("Raspored narednih utakmica još nije objavljen");document.getElementById("board").hidden=true}
   /* strip */
   const strip=document.getElementById("strip");let filt="us";
   const drawStrip=()=>{
     const list=G.filter(g=>filt==="all"||g.home===US||g.away===US);
     strip.innerHTML=list.map(g=>{const f=done(g),us=g.home===US||g.away===US;
       const row=(c,sc,o)=>`<div class="tr ${f&&sc<o?"lose":""}">${badge(c)}<b title="${esc(T[c])}">${esc(c)}</b><span class="s">${f?sc:""}</span></div>`;
-      return `<article class="game${us?" us":""}"><div class="gh"><span>${g.round}. kolo</span><span class="st${f?"":" live"}">${f?"Završeno":(pd(g.date)<today?"Bez rezultata":"Uskoro")}</span></div>${row(g.home,g.home_score,g.away_score)}${row(g.away,g.away_score,g.home_score)}<div class="gf"><span>${fmt(g.date)}</span><span>${f?"":esc(g.time||"Vrijeme uskoro")}</span></div></article>`}).join("");
+      return `<article class="game${us?" us":""}"><div class="gh"><span>${Kolo(g.round)}</span><span class="st${f?"":" live"}">${t(f?"Završeno":(pd(g.date)<today?"Bez rezultata":"Uskoro"))}</span></div>${row(g.home,g.home_score,g.away_score)}${row(g.away,g.away_score,g.home_score)}<div class="gf"><span>${fmt(g.date)}</span><span>${f?"":esc(g.time||t("Vrijeme uskoro"))}</span></div></article>`}).join("");
     const i=list.findIndex(g=>!done(g)&&pd(g.date)>=today);const el=strip.children[Math.max(0,(i<0?list.length:i)-2)];
     strip.scrollLeft=el?el.offsetLeft-strip.offsetLeft-10:0};
   drawStrip();
@@ -361,7 +362,7 @@ const start=D=>{
   strip.addEventListener("keydown",e=>{if(e.key==="ArrowRight")strip.scrollBy({left:step()});if(e.key==="ArrowLeft")strip.scrollBy({left:-step()})});
   /* standings */
   const rounds=Math.max(0,...G.filter(done).map(g=>g.round));
-  if(rounds)document.getElementById("tnote").textContent=`Prvenstvo BiH ${D.season} · nakon ${rounds}. kola`;
+  if(rounds)document.getElementById("tnote").textContent=EN?`BiH Championship ${D.season} · after round ${rounds}`:`Prvenstvo BiH ${D.season} · nakon ${rounds}. kola`;
   const ST=D.standings.map((t,i)=>({...t,rank:i+1,name:T[t.team]||t.team,diff:t.points_for-t.points_against}));
   let sk="rank",sd=1;
   const drawTable=()=>{
@@ -378,17 +379,17 @@ const start=D=>{
     const res=mine.map(g=>{const h=g.home===US;return {w:(h?g.home_score:g.away_score)>(h?g.away_score:g.home_score),us:h?g.home_score:g.away_score,th:h?g.away_score:g.home_score,opp:h?g.away:g.home,home:h,k:g.round}});
     const pf=res.reduce((s,r)=>s+r.us,0)/res.length, pa=res.reduce((s,r)=>s+r.th,0)/res.length, mx=Math.max(pf,pa,1)*1.1;
     const close=res.filter(r=>!r.w&&r.th-r.us<=5).length, wn=res.filter(r=>r.w).length;
-    document.getElementById("season").innerHTML=`<div class="lcat"><h3>Prosjek po utakmici</h3><div class="bar"><span>Postignuto</span><i style="width:${(pf/mx*100).toFixed(1)}%"></i><b>${pf.toFixed(1)}</b></div><div class="bar top"><span>Primljeno</span><i style="width:${(pa/mx*100).toFixed(1)}%"></i><b>${pa.toFixed(1)}</b></div></div>
-<div class="lcat"><h3>Rezultati po kolima</h3><div class="form">${res.map(r=>`<span class="${r.w?"w":"l"}" title="${r.k}. kolo: ${r.home?"protiv":"kod"} ${esc(T[r.opp])} ${r.us}:${r.th}">${r.w?"P":"I"}</span>`).join("")}</div><p class="note" style="margin:8px 0 0">${wn} ${wn===1?"pobjeda":"pobjede"}, ${res.length-wn} poraza. ${close} poraza razlikom od 5 ili manje koševa.</p></div>`;
+    document.getElementById("season").innerHTML=`<div class="lcat"><h3>${t("Prosjek po utakmici")}</h3><div class="bar"><span>${t("Postignuto")}</span><i style="width:${(pf/mx*100).toFixed(1)}%"></i><b>${pf.toFixed(1)}</b></div><div class="bar top"><span>${t("Primljeno")}</span><i style="width:${(pa/mx*100).toFixed(1)}%"></i><b>${pa.toFixed(1)}</b></div></div>
+<div class="lcat"><h3>${t("Rezultati po kolima")}</h3><div class="form">${res.map(r=>`<span class="${r.w?"w":"l"}" title="${Kolo(r.k)}: ${EN?(r.home?"vs":"at"):(r.home?"protiv":"kod")} ${esc(T[r.opp])} ${r.us}:${r.th}">${EN?(r.w?"W":"L"):(r.w?"P":"I")}</span>`).join("")}</div><p class="note" style="margin:8px 0 0">${EN?`${wn} ${wn===1?"win":"wins"}, ${res.length-wn} ${res.length-wn===1?"loss":"losses"}. ${close} ${close===1?"loss":"losses"} by 5 points or fewer.`:`${wn} ${wn===1?"pobjeda":"pobjede"}, ${res.length-wn} poraza. ${close} poraza razlikom od 5 ili manje koševa.`}</p></div>`;
   }
   /* roster */
   const R=D.roster;
   if(R&&R.players&&R.players.length){
-    document.getElementById("roster").innerHTML=[...R.players].sort((a,b)=>(a.number??999)-(b.number??999)).map(p=>`<article class="pl"><div class="no">${p.number==null?"–":esc(p.number)}</div><div class="pn"><b title="${esc(p.name)}">${esc(p.name)}${p.captain?' <abbr title="Kapiten">(K)</abbr>':""}</b><span>${[p.position,p.height?p.height+" cm":"",p.nationality].filter(Boolean).map(esc).join(" · ")}</span></div></article>`).join("");
+    document.getElementById("roster").innerHTML=[...R.players].sort((a,b)=>(a.number??999)-(b.number??999)).map(p=>`<article class="pl"><div class="no">${p.number==null?"–":esc(p.number)}</div><div class="pn"><b title="${esc(p.name)}" data-nt>${esc(p.name)}${p.captain?` <abbr title="${t("Kapiten")}">(${EN?"C":"K"})</abbr>`:""}</b><span>${[t(p.position||""),p.height?p.height+" cm":"",p.nationality].filter(Boolean).map(esc).join(" · ")}</span></div></article>`).join("");
     const x=pd(R.as_of);
     
-    if(R.staff&&R.staff.length)document.getElementById("staff").textContent="Stručni štab: "+R.staff.join(", ")+".";
-  }else{document.getElementById("roster").innerHTML='<p class="note">Spisak igrača uskoro.</p>'}
+    if(R.staff&&R.staff.length)document.getElementById("staff").innerHTML=esc(t("Stručni štab:"))+" <span data-nt>"+esc(R.staff.join(", "))+"</span>.";
+  }else{document.getElementById("roster").innerHTML=`<p class="note">${t("Spisak igrača uskoro.")}</p>`}
   /* player stats */
   if(R&&R.players&&R.players.length){
     const PS=R.players.map(p=>({...p,age:p.age??null,games:p.stats?.games??null,minutes:p.stats?.minutes??null,points:p.stats?.points??null,rebounds:p.stats?.rebounds??null,assists:p.stats?.assists??null}));
@@ -396,12 +397,12 @@ const start=D=>{
     const f1=v=>v==null?"–":v, fd=v=>v==null?"–":Number(v).toFixed(1);
     const drawP=()=>{
       const rows=[...PS].sort((a,b)=>{const x=a[pk],y=b[pk];if(x==null&&y==null)return (a.number??999)-(b.number??999);if(x==null)return 1;if(y==null)return -1;const c=typeof x==="string"?x.localeCompare(y,"bs"):x-y;return (c||(a.number??999)-(b.number??999))*pdir});
-      document.querySelector("#ptable tbody").innerHTML=rows.map(p=>`<tr><td>${p.number==null?"–":esc(p.number)}</td><td>${esc(p.name)}${p.captain?" (K)":""}</td><td class="hide-s">${esc(p.position||"–")}</td><td class="hide-s">${p.height?p.height+" cm":"–"}</td><td class="hide-s">${esc(p.nationality||"–")}</td><td class="hide-s">${f1(p.age)}</td><td>${f1(p.games)}</td><td>${fd(p.minutes)}</td><td>${fd(p.points)}</td><td>${fd(p.rebounds)}</td><td>${fd(p.assists)}</td></tr>`).join("");
+      document.querySelector("#ptable tbody").innerHTML=rows.map(p=>`<tr><td>${p.number==null?"–":esc(p.number)}</td><td data-nt>${esc(p.name)}${p.captain?(EN?" (C)":" (K)"):""}</td><td class="hide-s">${esc(t(p.position||"")||"–")}</td><td class="hide-s">${p.height?p.height+" cm":"–"}</td><td class="hide-s">${esc(p.nationality||"–")}</td><td class="hide-s">${f1(p.age)}</td><td>${f1(p.games)}</td><td>${fd(p.minutes)}</td><td>${fd(p.points)}</td><td>${fd(p.rebounds)}</td><td>${fd(p.assists)}</td></tr>`).join("");
       for(const b of document.querySelectorAll("#ptable th button")){const on=b.dataset.k===pk;b.closest("th").setAttribute("aria-sort",on?(pdir>0?"ascending":"descending"):"none");b.dataset.dir=on?(pdir>0?"▲":"▼"):""}
     };
     document.querySelector("#ptable thead").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;if(k===pk)pdir=-pdir;else{pk=k;pdir=["number","name","position","nationality"].includes(k)?1:-1}drawP()});
     drawP();
-    document.getElementById("psnote").textContent="Prosjek po utakmici, Prvenstvo BiH "+D.season;
+    document.getElementById("psnote").textContent=(EN?"Per-game averages, BiH Championship ":"Prosjek po utakmici, Prvenstvo BiH ")+D.season;
   }else{document.getElementById("statistika").hidden=true}
   /* sponsors (samo ako klub pošalje podatke) */
   const SP=D.sponsors||[];
@@ -413,7 +414,7 @@ const start=D=>{
   const nl=document.getElementById("newslist");
   if(nl&&D.news&&D.news.length){nl.innerHTML=D.news.slice(0,8).map(n=>`<div class="item"><div class="thumb">${n.date?(x=>`${x.getDate()}.${x.getMonth()+1}.`)(pd(n.date)):""}</div><div><h3>${esc(n.title)}</h3></div></div>`).join("");nl.hidden=false;document.getElementById("newsempty").hidden=true}
 };
-fetch("data/data.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(start).catch(()=>{document.getElementById("nh").textContent="Podaci trenutno nisu dostupni"});
+fetch("data/data.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(start).catch(()=>{document.getElementById("nh").textContent=t("Podaci trenutno nisu dostupni")});
 }
 </script>
 </body>

@@ -202,6 +202,7 @@ footer a:hover{text-decoration:underline}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:7px 4px}.hide-s{display:none}}
 footer.slim{padding:14px max(5vw,16px)}footer.slim .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}footer.slim .brand{padding:0;font-size:1rem}footer.slim .brand img{height:28px;width:28px}footer.slim .loc{color:#9dc4a3;font-size:.82rem}footer.slim .credit{margin-left:auto;font-size:.78rem;letter-spacing:.04em;color:#6f9475}
+nav .lang{display:flex;margin-left:10px;border:1px solid rgba(255,255,255,.25);border-radius:999px;overflow:hidden;flex:none}nav .lang button{background:none;border:0;color:#cfe8d3;font:700 12px/1 Barlow,sans-serif;letter-spacing:.06em;padding:7px 10px;cursor:pointer}nav .lang button[aria-pressed=true]{background:var(--blue);color:#fff}nav .lang button:hover{color:#fff}
 </style>
 <style>
 .youth{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
@@ -257,24 +258,26 @@ footer.slim{padding:14px max(5vw,16px)}footer.slim .wrap{display:flex;align-item
   <div class="wrap">
     <a class="brand" href="index.html#top"><img src="assets/logo.webp" alt="">KK Radnički Goražde</a>
     <span class="loc">Goražde, Bosna i Hercegovina</span>
-    <span class="credit">Powered by benori</span>
+    <span class="credit">Design by benori</span>
   </div>
 </footer>
 
+<script src="assets/i18n.js"></script>
 <script>
 {
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const empty=(t,p)=>`<div class="empty"><b>${t}</b><p>${p}</p></div>`;
+const {t}=window.I18N;
+const empty=(a,b)=>`<div class="empty"><b>${t(a)}</b><p>${t(b)}</p></div>`;
 const start=D=>{
   const Y=D.youth||{};
   const T=Y.teams||[];
-  document.getElementById("teams").innerHTML=T.length?T.map(t=>`<article class="yt"><div><h3>${esc(t.name)}</h3>${t.age?`<div class="age">${esc(t.age)}</div>`:""}</div>${(t.trainings||[]).length?`<ul>${t.trainings.map(r=>`<li><b>${esc(r.day)}</b><span>${esc(r.time)}</span><span>${esc(r.place||"")}</span></li>`).join("")}</ul>`:'<p class="note" style="margin:0">Termini treninga uskoro.</p>'}${t.coach?`<p class="note" style="margin:0">Trener: ${esc(t.coach)}</p>`:""}${t.competition?`<p class="note" style="margin:0">Takmičenje: ${esc(t.competition)}</p>`:""}</article>`).join(""):empty("Podaci o selekcijama uskoro","Ovdje će biti mlađi timovi kluba (uzrasti), termini treninga i treneri, čim ih klub objavi.");
+  document.getElementById("teams").innerHTML=T.length?T.map(t=>`<article class="yt"><div><h3>${esc(t.name)}</h3>${t.age?`<div class="age">${esc(t.age)}</div>`:""}</div>${(t.trainings||[]).length?`<ul>${t.trainings.map(r=>`<li><b>${esc(r.day)}</b><span>${esc(r.time)}</span><span>${esc(r.place||"")}</span></li>`).join("")}</ul>`:`<p class="note" style="margin:0">${t("Termini treninga uskoro.")}</p>`}${t.coach?`<p class="note" style="margin:0">${t("Trener:")} ${esc(t.coach)}</p>`:""}${t.competition?`<p class="note" style="margin:0">${t("Takmičenje:")} ${esc(t.competition)}</p>`:""}</article>`).join(""):empty("Podaci o selekcijama uskoro","Ovdje će biti mlađi timovi kluba (uzrasti), termini treninga i treneri, čim ih klub objavi.");
   const E=(Y.events||[]).filter(e=>e.title);
   if(E.length){document.getElementById("events").innerHTML=E.map(e=>`<div class="item"><div class="thumb">${e.date?(x=>`${x.getDate()}.${x.getMonth()+1}.`)(new Date(e.date+"T12:00")):""}</div><div><span class="src">${esc(e.team||"")}</span><h3>${esc(e.title)}</h3>${e.note?`<span class="src">${esc(e.note)}</span>`:""}</div></div>`).join("");document.getElementById("plan").hidden=false}
   const S=Y.school;
-  document.getElementById("enroll").innerHTML=S&&(S.contact||S.intro)?`<div class="lcat" style="max-width:760px">${S.intro?`<p>${esc(S.intro)}</p>`:""}${S.who?`<p><b>Ko se može upisati:</b> ${esc(S.who)}</p>`:""}${S.place?`<p><b>Mjesto:</b> ${esc(S.place)}</p>`:""}${S.price?`<p><b>Članarina:</b> ${esc(S.price)}</p>`:""}${S.contact?`<p><b>Kontakt za upis:</b> ${esc(S.contact)}</p>`:""}</div>`:empty("Informacije o upisu uskoro","Uzrast, mjesto, članarina i kontakt za upis biće objavljeni ovdje.");
+  document.getElementById("enroll").innerHTML=S&&(S.contact||S.intro)?`<div class="lcat" style="max-width:760px">${S.intro?`<p>${esc(S.intro)}</p>`:""}${S.who?`<p><b>${t("Ko se može upisati:")}</b> ${esc(S.who)}</p>`:""}${S.place?`<p><b>${t("Mjesto:")}</b> ${esc(S.place)}</p>`:""}${S.price?`<p><b>${t("Članarina:")}</b> ${esc(S.price)}</p>`:""}${S.contact?`<p><b>${t("Kontakt za upis:")}</b> ${esc(S.contact)}</p>`:""}</div>`:empty("Informacije o upisu uskoro","Uzrast, mjesto, članarina i kontakt za upis biće objavljeni ovdje.");
 };
-fetch("data/data.json",{cache:"no-cache"}).then(r=>r.json()).then(start).catch(()=>{document.getElementById("teams").textContent="Podaci trenutno nisu dostupni."});
+fetch("data/data.json",{cache:"no-cache"}).then(r=>r.json()).then(start).catch(()=>{document.getElementById("teams").textContent=t("Podaci trenutno nisu dostupni.")});
 }
 </script>
 </body>
