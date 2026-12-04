@@ -201,7 +201,7 @@ footer a:hover{text-decoration:underline}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:7px 4px}.hide-s{display:none}}
-footer .credit{max-width:1240px;margin:22px auto 0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.08);font-size:.78rem;letter-spacing:.04em;color:#6f9475;text-align:right}
+footer.slim{padding:14px max(5vw,16px)}footer.slim .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}footer.slim .brand{padding:0;font-size:1rem}footer.slim .brand img{height:28px;width:28px}footer.slim .loc{color:#9dc4a3;font-size:.82rem}footer.slim .credit{margin-left:auto;font-size:.78rem;letter-spacing:.04em;color:#6f9475}
 </style>
 </head>
 <body>
@@ -305,12 +305,12 @@ footer .credit{max-width:1240px;margin:22px auto 0;padding:14px 0 0;border-top:1
   </div>
 </section>
 
-<footer class="band">
+<footer class="slim">
   <div class="wrap">
-    <div><a class="brand" href="#top" style="padding:0"><img src="assets/logo.webp" alt="">KK Radnički Goražde</a><p class="note" style="color:#9dc4a3">Goražde, Bosna i Hercegovina</p><div class="arms" style="margin-top:8px"><img src="assets/grb-gorazde.webp" alt="Grb Grada Goražda" width="30" height="41"><img src="assets/grb-bpk.webp" alt="Grb Bosansko-podrinjskog kantona" width="30" height="42"></div></div>
-    <div><b>Stranica</b><a href="#utakmice">Utakmice</a><a href="#tabela">Tabela</a><a href="#klub">Klub</a></div>
+    <a class="brand" href="#top"><img src="assets/logo.webp" alt="">KK Radnički Goražde</a>
+    <span class="loc">Goražde, Bosna i Hercegovina</span>
+    <span class="credit">Powered by benori</span>
   </div>
-  <p class="credit">Powered by benori</p>
 </footer>
 
 <script>
