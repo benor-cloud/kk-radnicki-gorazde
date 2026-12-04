@@ -175,6 +175,7 @@ nav .arms{margin-left:6px;padding-left:12px;border-left:1px solid rgba(255,255,2
 .pl span{display:block;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pl abbr{text-decoration:none;color:var(--blue)}
 .pn{min-width:0}
+#staff .sf{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}#staff .sf img{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid var(--blue)}
 .pl.ph{grid-template-columns:2.2em 40px minmax(0,1fr)}.pl .ph{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid var(--blue);display:block}
 @media(max-width:420px){.roster{grid-template-columns:1fr}}
 #table th button,#ptable th button{all:unset;cursor:pointer;padding:6px 2px;border-radius:4px;white-space:nowrap}
@@ -389,7 +390,7 @@ const start=D=>{
     document.getElementById("roster").innerHTML=[...R.players].sort((a,b)=>(a.number??999)-(b.number??999)).map(p=>`<article class="pl${p.photo?" ph":""}"><div class="no">${p.number==null?"–":esc(p.number)}</div>${p.photo?`<img class="ph" src="${esc(p.photo)}" alt="" loading="lazy" width="40" height="40">`:""}<div class="pn"><b title="${esc(p.name)}" data-nt>${esc(p.name)}${p.captain?` <abbr title="${t("Kapiten")}">(${EN?"C":"K"})</abbr>`:""}</b><span>${[t(p.position||""),p.height?p.height+" cm":"",p.nationality].filter(Boolean).map(esc).join(" · ")}</span></div></article>`).join("");
     const x=pd(R.as_of);
     
-    if(R.staff&&R.staff.length)document.getElementById("staff").innerHTML=esc(t("Stručni štab:"))+" <span data-nt>"+esc(R.staff.join(", "))+"</span>.";
+    if(R.staff&&R.staff.length)document.getElementById("staff").innerHTML=esc(t("Stručni štab:"))+" "+R.staff.map(x=>{const o=typeof x==="string"?{name:x}:x;return `<span class="sf" data-nt>${o.photo?`<img src="${esc(o.photo)}" alt="" loading="lazy" width="28" height="28">`:""}${esc(o.name)}</span>`}).join(", ")+".";
   }else{document.getElementById("roster").innerHTML=`<p class="note">${t("Spisak igrača uskoro.")}</p>`}
   /* player stats */
   if(R&&R.players&&R.players.length){
