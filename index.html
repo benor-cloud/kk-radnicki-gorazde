@@ -32,6 +32,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#070d08);--ink:light-dark(#0c140e,#eef6ef);--soft:light-dark(#55665a,#9db8a3);--line:light-dark(#dde8dc,#1d3022);--card:light-dark(#f3f8f2,#101c13);--blue:#23843a;--deep:#050806;--red:#e8792b;--sky:#9fe0a8;--gold:#e2b93b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%}
@@ -231,16 +232,16 @@ footer a:hover{text-decoration:underline}
         <div class="date" id="nd"></div>
         <div class="when" id="nt"></div>
         <div class="cd" id="cd" aria-live="off"></div>
-        <div class="btns"><a class="btn" href="#tabela">Tabela</a><a class="btn alt" href="https://sportdc.net/league/6625-prvenstvo-bih/games">Raspored na sportdc.net</a></div>
+        <div class="btns"><a class="btn" href="#tabela">Tabela</a><a class="btn alt" href="#utakmice">Raspored</a></div>
       </div>
       <div class="team" id="ta"></div>
     </div>
-    <div class="venue">Izvor: <a href="https://sportdc.net/league/6625-prvenstvo-bih/games">sportdc.net, Prvenstvo BiH 2026/27</a>. Podaci ažurirani: <span id="upd">–</span>.</div>
+    <div class="venue">Podaci ažurirani: <span id="upd">–</span>.</div>
   </div>
   <div style="height:clamp(14px,2vw,24px)"></div>
 </header>
 <div id="utakmice" aria-label="Rezultati i raspored">
-  <div class="sbopt" id="sbopt"><button type="button" data-f="us" aria-pressed="true">Radnički</button><button type="button" data-f="all" aria-pressed="false">Sve utakmice</button><a class="cal" href="webcal://benor-cloud.github.io/kk-radnicki-gorazde/kalendar.ics" title="Pretplati se na raspored Radničkog u svom kalendaru">Dodaj raspored u kalendar</a><a class="cal ghost" href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Fbenor-cloud.github.io%2Fkk-radnicki-gorazde%2Fkalendar.ics">Google kalendar</a><a class="srcl" href="https://sportdc.net/league/6625-prvenstvo-bih/games">Izvor: sportdc.net</a></div>
+  <div class="sbopt" id="sbopt"><button type="button" data-f="us" aria-pressed="true">Radnički</button><button type="button" data-f="all" aria-pressed="false">Sve utakmice</button><a class="cal" href="webcal://benor-cloud.github.io/kk-radnicki-gorazde/kalendar.ics" title="Pretplati se na raspored Radničkog u svom kalendaru">Dodaj raspored u kalendar</a><a class="cal ghost" href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Fbenor-cloud.github.io%2Fkk-radnicki-gorazde%2Fkalendar.ics">Google kalendar</a></div>
   <div class="sb"><button id="prev" aria-label="Prethodne utakmice">‹</button><div class="strip" id="strip" tabindex="0"></div><button id="next" aria-label="Sljedeće utakmice">›</button></div>
 </div>
 
@@ -249,7 +250,7 @@ footer a:hover{text-decoration:underline}
     <div>
       <div class="head"><h2>Tabela</h2><span class="note" id="tnote">Prvenstvo BiH 2026/27</span></div>
       <div class="scroll"><table id="table"><thead><tr><th><button type="button" data-k="rank" title="Zvanični poredak">#</button></th><th><button type="button" data-k="name">Klub</button></th><th><button type="button" data-k="played" title="Utakmice">U</button></th><th><button type="button" data-k="won" title="Pobjede">P</button></th><th><button type="button" data-k="lost" title="Porazi">I</button></th><th><button type="button" data-k="points_for" title="Postignuti koševi">Dato</button></th><th><button type="button" data-k="points_against" title="Primljeni koševi">Prim.</button></th><th class="hide-s"><button type="button" data-k="diff" title="Koš razlika">Razl.</button></th><th><button type="button" data-k="points" title="Bodovi">Bod</button></th></tr></thead><tbody></tbody></table></div>
-      <p class="note">Klikni na naslov kolone za sortiranje (ponovni klik obrće redoslijed, #<p class="note">Izvor: <a href="https://sportdc.net/league/6625-prvenstvo-bih/standings">sportdc.net, tabela</a>.</p>nbsp;vraća zvanični poredak). Izvor: <a href="https://sportdc.net/league/6625-prvenstvo-bih/standings">sportdc.net, tabela</a>.</p>
+      <p class="note">Klikni na naslov kolone za sortiranje. Ponovni klik obrće redoslijed, a # vraća zvanični poredak.</p>
     </div>
     <div>
       <div class="head"><h2>Naša sezona</h2><span class="note">Prvenstvo BiH 2026/27</span></div>
@@ -267,31 +268,18 @@ footer a:hover{text-decoration:underline}
   <div class="wrap">
     <div class="head"><h2>Statistika igrača</h2><span class="note" id="psnote"></span></div>
     <div class="scroll"><table id="ptable"><thead><tr><th><button type="button" data-k="number">#</button></th><th><button type="button" data-k="name">Igrač</button></th><th class="hide-s"><button type="button" data-k="position">Poz.</button></th><th class="hide-s"><button type="button" data-k="height">Vis.</button></th><th class="hide-s"><button type="button" data-k="nationality">Drž.</button></th><th class="hide-s"><button type="button" data-k="age">God.</button></th><th><button type="button" data-k="games" title="Utakmice">Ut.</button></th><th><button type="button" data-k="minutes" title="Minuta po utakmici">Min</button></th><th><button type="button" data-k="points" title="Poena po utakmici">Poe.</button></th><th><button type="button" data-k="rebounds" title="Skokova po utakmici">Sk.</button></th><th><button type="button" data-k="assists" title="Asistencija po utakmici">As.</button></th></tr></thead><tbody></tbody></table></div>
-    <p class="note">Klikni na naslov kolone za sortiranje. Crtica znači da izvor nema taj podatak.</p>
+    <p class="note">Klikni na naslov kolone za sortiranje. Crtica znači da podatak nije poznat.</p>
   </div>
 </section>
 
 <section class="band" id="vijesti" style="background:var(--card)">
   <div class="wrap">
-    <div class="head"><h2>Vijesti</h2><a href="https://basket.ba/prvenstvo/category/prvenstvo-bih-m/">Vijesti Prvenstva BiH na basket.ba →</a></div>
+    <div class="head"><h2>Vijesti</h2></div>
     <div class="list" id="newslist" hidden style="grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))"></div>
-    <div class="empty" id="newsempty"><b>Automatske vijesti uskoro</b><p>Ovdje će se prikazivati objave sa basket.ba i sportdc.net koje spominju Radnički, uvijek s linkom na originalni članak. Dok to ne povežemo, vijesti o klubu pratite na izvoru:</p>
-      <div class="btns" style="justify-content:flex-start"><a class="btn" href="https://sportdc.net/club/11859-radnicki">Radnički na sportdc.net</a><a class="btn ghost" href="https://basket.ba/prvenstvo/category/prvenstvo-bih-m/">basket.ba</a></div></div>
+    <div class="empty" id="newsempty"><b>Automatske vijesti uskoro</b><p>Ovdje će se prikazivati najnovije vijesti o klubu.</p></div>
   </div>
 </section>
 
-
-<section class="band eb">
-  <div class="wrap">
-    <div class="head"><h2>Košarka u BiH i Evropi</h2><span class="note" style="color:#cfe8d2">Vanjski linkovi</span></div>
-    <div class="grid">
-      <a class="c" href="https://basketball.eurobasket.com/Bosnia/basketball.aspx"><h3>Liga BiH na Eurobasketu</h3><p>Pregled lige na eurobasket.com.</p></a>
-      <a class="c" href="https://www.eurobasket.com/Bosnia/basketball-teams.aspx"><h3>Klubovi u BiH</h3><p>Popis klubova na eurobasket.com.</p></a>
-      <a class="c" href="https://basketball.eurobasket.com/"><h3>Eurobasket.com</h3><p>Rang liste i statistika evropske košarke.</p></a>
-      <a class="c" href="https://basket.ba/prvenstvo/"><h3>KSBiH takmičenja</h3><p>Zvanične stranice takmičenja na basket.ba.</p></a>
-    </div>
-  </div>
-</section>
 
 <section class="band" id="klub">
   <div class="wrap">
@@ -306,7 +294,6 @@ footer a:hover{text-decoration:underline}
       <figure><img src="assets/grb-bpk.webp" alt="Grb Bosansko-podrinjskog kantona Goražde" width="120" height="167"><figcaption>Bosansko-podrinjski kanton Goražde</figcaption></figure>
       <p>Grbovi grada i kantona nose se na dresu kluba.</p>
     </div>
-    <p class="note">Izvor: <a href="https://en.wikipedia.org/wiki/KK_Radni%C4%8Dki_Gora%C5%BEde">Wikipedia, KK Radnički Goražde</a>.</p>
   </div>
 </section>
 
@@ -321,7 +308,6 @@ footer a:hover{text-decoration:underline}
   <div class="wrap">
     <div><a class="brand" href="#top" style="padding:0"><img src="assets/logo.webp" alt="">KK Radnički Goražde</a><p class="note" style="color:#9dc4a3">Goražde, Bosna i Hercegovina</p><div class="arms" style="margin-top:8px"><img src="assets/grb-gorazde.webp" alt="Grb Grada Goražda" width="30" height="41"><img src="assets/grb-bpk.webp" alt="Grb Bosansko-podrinjskog kantona" width="30" height="42"></div></div>
     <div><b>Stranica</b><a href="#utakmice">Utakmice</a><a href="#tabela">Tabela</a><a href="#klub">Klub</a></div>
-    <div><b>Izvori podataka</b><a href="https://sportdc.net/league/6625-prvenstvo-bih">sportdc.net</a><a href="https://basket.ba/prvenstvo/">basket.ba</a><a href="https://en.wikipedia.org/wiki/KK_Radni%C4%8Dki_Gora%C5%BEde">Wikipedia</a></div>
   </div>
 </footer>
 
@@ -398,7 +384,7 @@ const start=D=>{
   if(R&&R.players&&R.players.length){
     document.getElementById("roster").innerHTML=[...R.players].sort((a,b)=>a.number-b.number).map(p=>`<article class="pl"><div class="no">${esc(p.number)}</div><div class="pn"><b title="${esc(p.name)}">${esc(p.name)}${p.captain?' <abbr title="Kapiten">(K)</abbr>':""}</b><span>${[p.position,p.height?p.height+" cm":"",p.nationality].filter(Boolean).map(esc).join(" · ")}</span></div></article>`).join("");
     const x=pd(R.as_of);
-    document.getElementById("rnote").innerHTML=`Izvor: <a href="${esc(R.source_url)}">${esc(R.source)}</a>, stanje ${x.getDate()}. ${x.getMonth()+1}. ${x.getFullYear()}.`;
+    
     if(R.staff&&R.staff.length)document.getElementById("staff").textContent="Stručni štab: "+R.staff.join(", ")+".";
   }else{document.getElementById("roster").innerHTML='<p class="note">Spisak igrača uskoro.</p>'}
   /* player stats */
@@ -408,12 +394,12 @@ const start=D=>{
     const f1=v=>v==null?"–":v, fd=v=>v==null?"–":Number(v).toFixed(1);
     const drawP=()=>{
       const rows=[...PS].sort((a,b)=>{const x=a[pk],y=b[pk];if(x==null&&y==null)return a.number-b.number;if(x==null)return 1;if(y==null)return -1;const c=typeof x==="string"?x.localeCompare(y,"bs"):x-y;return (c||a.number-b.number)*pdir});
-      document.querySelector("#ptable tbody").innerHTML=rows.map(p=>`<tr><td>${esc(p.number)}</td><td><a href="${esc(p.source_url)}">${esc(p.name)}</a>${p.captain?" (K)":""}</td><td class="hide-s">${esc(p.position||"–")}</td><td class="hide-s">${p.height?p.height+" cm":"–"}</td><td class="hide-s">${esc(p.nationality||"–")}</td><td class="hide-s">${f1(p.age)}</td><td>${f1(p.games)}</td><td>${fd(p.minutes)}</td><td>${fd(p.points)}</td><td>${fd(p.rebounds)}</td><td>${fd(p.assists)}</td></tr>`).join("");
+      document.querySelector("#ptable tbody").innerHTML=rows.map(p=>`<tr><td>${esc(p.number)}</td><td>${esc(p.name)}${p.captain?" (K)":""}</td><td class="hide-s">${esc(p.position||"–")}</td><td class="hide-s">${p.height?p.height+" cm":"–"}</td><td class="hide-s">${esc(p.nationality||"–")}</td><td class="hide-s">${f1(p.age)}</td><td>${f1(p.games)}</td><td>${fd(p.minutes)}</td><td>${fd(p.points)}</td><td>${fd(p.rebounds)}</td><td>${fd(p.assists)}</td></tr>`).join("");
       for(const b of document.querySelectorAll("#ptable th button")){const on=b.dataset.k===pk;b.closest("th").setAttribute("aria-sort",on?(pdir>0?"ascending":"descending"):"none");b.dataset.dir=on?(pdir>0?"▲":"▼"):""}
     };
     document.querySelector("#ptable thead").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;if(k===pk)pdir=-pdir;else{pk=k;pdir=["number","name","position","nationality"].includes(k)?1:-1}drawP()});
     drawP();
-    if(R.stats_note)document.getElementById("psnote").textContent=R.stats_note;
+    document.getElementById("psnote").textContent="Prosjek po utakmici, Prvenstvo BiH "+D.season;
   }else{document.getElementById("statistika").hidden=true}
   /* sponsors (samo ako klub pošalje podatke) */
   const SP=D.sponsors||[];
@@ -423,7 +409,7 @@ const start=D=>{
   }
   /* news */
   const nl=document.getElementById("newslist");
-  if(nl&&D.news&&D.news.length){nl.innerHTML=D.news.slice(0,8).map(n=>`<a class="item" href="${esc(n.url)}"><div class="thumb">${n.date?(x=>`${x.getDate()}.${x.getMonth()+1}.`)(pd(n.date)):""}</div><div><span class="src">${esc(n.source)}</span><h3>${esc(n.title)}</h3></div></a>`).join("");nl.hidden=false;document.getElementById("newsempty").hidden=true}
+  if(nl&&D.news&&D.news.length){nl.innerHTML=D.news.slice(0,8).map(n=>`<div class="item"><div class="thumb">${n.date?(x=>`${x.getDate()}.${x.getMonth()+1}.`)(pd(n.date)):""}</div><div><h3>${esc(n.title)}</h3></div></div>`).join("");nl.hidden=false;document.getElementById("newsempty").hidden=true}
 };
 fetch("data/data.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(start).catch(()=>{document.getElementById("nh").textContent="Podaci trenutno nisu dostupni"});
 }
