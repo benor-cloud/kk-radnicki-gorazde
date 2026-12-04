@@ -382,7 +382,7 @@ const start=D=>{
   /* roster */
   const R=D.roster;
   if(R&&R.players&&R.players.length){
-    document.getElementById("roster").innerHTML=[...R.players].sort((a,b)=>a.number-b.number).map(p=>`<article class="pl"><div class="no">${esc(p.number)}</div><div class="pn"><b title="${esc(p.name)}">${esc(p.name)}${p.captain?' <abbr title="Kapiten">(K)</abbr>':""}</b><span>${[p.position,p.height?p.height+" cm":"",p.nationality].filter(Boolean).map(esc).join(" · ")}</span></div></article>`).join("");
+    document.getElementById("roster").innerHTML=[...R.players].sort((a,b)=>(a.number??999)-(b.number??999)).map(p=>`<article class="pl"><div class="no">${p.number==null?"–":esc(p.number)}</div><div class="pn"><b title="${esc(p.name)}">${esc(p.name)}${p.captain?' <abbr title="Kapiten">(K)</abbr>':""}</b><span>${[p.position,p.height?p.height+" cm":"",p.nationality].filter(Boolean).map(esc).join(" · ")}</span></div></article>`).join("");
     const x=pd(R.as_of);
     
     if(R.staff&&R.staff.length)document.getElementById("staff").textContent="Stručni štab: "+R.staff.join(", ")+".";
@@ -393,8 +393,8 @@ const start=D=>{
     let pk="points",pdir=-1;
     const f1=v=>v==null?"–":v, fd=v=>v==null?"–":Number(v).toFixed(1);
     const drawP=()=>{
-      const rows=[...PS].sort((a,b)=>{const x=a[pk],y=b[pk];if(x==null&&y==null)return a.number-b.number;if(x==null)return 1;if(y==null)return -1;const c=typeof x==="string"?x.localeCompare(y,"bs"):x-y;return (c||a.number-b.number)*pdir});
-      document.querySelector("#ptable tbody").innerHTML=rows.map(p=>`<tr><td>${esc(p.number)}</td><td>${esc(p.name)}${p.captain?" (K)":""}</td><td class="hide-s">${esc(p.position||"–")}</td><td class="hide-s">${p.height?p.height+" cm":"–"}</td><td class="hide-s">${esc(p.nationality||"–")}</td><td class="hide-s">${f1(p.age)}</td><td>${f1(p.games)}</td><td>${fd(p.minutes)}</td><td>${fd(p.points)}</td><td>${fd(p.rebounds)}</td><td>${fd(p.assists)}</td></tr>`).join("");
+      const rows=[...PS].sort((a,b)=>{const x=a[pk],y=b[pk];if(x==null&&y==null)return (a.number??999)-(b.number??999);if(x==null)return 1;if(y==null)return -1;const c=typeof x==="string"?x.localeCompare(y,"bs"):x-y;return (c||(a.number??999)-(b.number??999))*pdir});
+      document.querySelector("#ptable tbody").innerHTML=rows.map(p=>`<tr><td>${p.number==null?"–":esc(p.number)}</td><td>${esc(p.name)}${p.captain?" (K)":""}</td><td class="hide-s">${esc(p.position||"–")}</td><td class="hide-s">${p.height?p.height+" cm":"–"}</td><td class="hide-s">${esc(p.nationality||"–")}</td><td class="hide-s">${f1(p.age)}</td><td>${f1(p.games)}</td><td>${fd(p.minutes)}</td><td>${fd(p.points)}</td><td>${fd(p.rebounds)}</td><td>${fd(p.assists)}</td></tr>`).join("");
       for(const b of document.querySelectorAll("#ptable th button")){const on=b.dataset.k===pk;b.closest("th").setAttribute("aria-sort",on?(pdir>0?"ascending":"descending"):"none");b.dataset.dir=on?(pdir>0?"▲":"▼"):""}
     };
     document.querySelector("#ptable thead").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;if(k===pk)pdir=-pdir;else{pk=k;pdir=["number","name","position","nationality"].includes(k)?1:-1}drawP()});
