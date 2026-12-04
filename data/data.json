@@ -1850,23 +1850,6 @@
   "as_of": "2026-12-04",
   "players": [
    {
-    "number": 1,
-    "name": "Hassan Perkins",
-    "age": 24,
-    "position": "",
-    "height": 183,
-    "nationality": "USA",
-    "born": "2002-03-15",
-    "source_url": "https://www.flashscore.com.tr/oyuncu/perkins-hassan/6D1wqxOt/",
-    "stats": {
-     "games": 7,
-     "minutes": 21.6,
-     "points": 8.4,
-     "rebounds": 2.9,
-     "assists": 2.0
-    }
-   },
-   {
     "number": 4,
     "name": "Cameron Copeland",
     "age": 26,
