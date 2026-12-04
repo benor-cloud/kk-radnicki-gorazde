@@ -20,7 +20,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install requests==2.32.3 beautifulsoup4==4.12.3
+      - run: pip install requests==2.32.3 beautifulsoup4==4.12.3 pillow==11.0.0
+      - name: Galerija s Instagrama (preskače se dok nema IG_TOKEN)
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: python scripts/instagram.py
       - name: Preuzmi podatke (sportdc.net, basket.ba)
         run: python scripts/update.py
       - name: Sačuvaj tekst stranica za provjeru
@@ -31,10 +36,11 @@ jobs:
           path: debug/
           retention-days: 7
       - name: Spremi promjene
+        if: always()
         run: |
-          if git diff --quiet -- data/data.json kalendar.ics && [ -z "$(git status --porcelain assets/teams)" ]; then echo "Nema promjena"; exit 0; fi
+          if [ -z "$(git status --porcelain data/data.json data/gallery.json kalendar.ics assets/teams assets/gallery)" ]; then echo "Nema promjena"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/data.json assets/teams kalendar.ics
+          git add -A data/data.json kalendar.ics assets/teams $(ls data/gallery.json 2>/dev/null) $(ls -d assets/gallery 2>/dev/null)
           git commit -m "Ažurirani podaci sa sportdc.net"
           git push

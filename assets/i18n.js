@@ -64,6 +64,12 @@
     "Stručni štab:": "Coaching staff:", "Spisak igrača uskoro.": "Roster coming soon.",
     "Pozicija": "Position", "Visina": "Height", "Nacionalnost": "Nationality", "Godine": "Age", "Rođen": "Born",
     "Stručni štab": "Coaching staff", "Zatvori": "Close",
+    "Galerija": "Gallery", "Zadnje objave": "Latest posts", "Cijela galerija": "Full gallery",
+    "Galerija · KK Radnički Goražde": "Gallery · KK Radnički Goražde",
+    "Zadnje objave i fotografije kluba.": "The club's latest posts and photos.",
+    "Galerija uskoro": "Gallery coming soon",
+    "Ovdje će se prikazivati zadnje objave i fotografije sa klupskog Instagrama.": "The latest posts and photos from the club's Instagram will appear here.",
+    "Prethodna": "Previous", "Sljedeća": "Next", "Objava": "Post", "Video": "Video",
     "Bek": "Guard", "Krilo": "Forward", "Centar": "Center", "Krilni centar": "Power forward", "Plejmejker": "Point guard",
     // škola košarke
     "Škola košarke · KK Radnički Goražde": "Basketball school · KK Radnički Goražde",

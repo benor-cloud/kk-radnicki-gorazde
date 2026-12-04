@@ -230,7 +230,7 @@ nav .lang{display:flex;margin-left:10px;border:1px solid rgba(255,255,255,.25);b
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/logo.webp" alt="Grb KK Radnički Goražde"><span>KK Radnički Goražde</span></a>
     <div class="links">
-      <a href="#utakmice">Utakmice</a><a href="#tabela">Tabela</a><a href="#vijesti">Vijesti</a><a href="#tim">Tim</a><a href="#statistika">Statistika</a><a href="skola-kosarke.html">Škola košarke</a><a href="#klub">Klub</a>
+      <a href="#utakmice">Utakmice</a><a href="#tabela">Tabela</a><a href="#vijesti">Vijesti</a><a href="galerija.html" data-gal hidden>Galerija</a><a href="#tim">Tim</a><a href="#statistika">Statistika</a><a href="skola-kosarke.html">Škola košarke</a><a href="#klub">Klub</a>
     </div>
     <a class="arms" href="#klub" aria-label="Grbovi Grada Goražda i Bosansko-podrinjskog kantona"><img src="assets/grb-gorazde.webp" alt="" width="22" height="30"><img src="assets/grb-bpk.webp" alt="" width="22" height="30"></a>
   </div>
@@ -303,6 +303,13 @@ nav .lang{display:flex;margin-left:10px;border:1px solid rgba(255,255,255,.25);b
 </section>
 
 
+<section class="band" id="objave" hidden>
+  <div class="wrap">
+    <div class="head"><h2>Zadnje objave</h2><a class="note" href="galerija.html">Cijela galerija</a></div>
+    <div class="recent" id="recent"></div>
+  </div>
+</section>
+
 <section class="band" id="klub">
   <div class="wrap">
     <div class="head"><h2>O klubu</h2></div>
@@ -337,6 +344,7 @@ nav .lang{display:flex;margin-left:10px;border:1px solid rgba(255,255,255,.25);b
 </footer>
 
 <script src="assets/i18n.js"></script>
+<script src="assets/gallery.js"></script>
 <script>
 {
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
