@@ -70,6 +70,13 @@
     "Galerija uskoro": "Gallery coming soon",
     "Ovdje će se prikazivati zadnje objave i fotografije sa klupskog Instagrama.": "The latest posts and photos from the club's Instagram will appear here.",
     "Prethodna": "Previous", "Sljedeća": "Next", "Objava": "Post", "Video": "Video",
+    "KK Radnički Goražde je profesionalni košarkaški klub iz Goražda, osnovan 2010. godine.": "KK Radnički Goražde is a professional basketball club from Goražde, founded in 2010.",
+    "Klub je počeo u drugom rangu takmičenja i postepeno se probijao prema vrhu. U sezoni 2023/24. osvojio je A1 ligu i 2024. godine izborio Prvenstvo Bosne i Hercegovine, najviši rang takmičenja.": "The club started in the second tier and gradually worked its way up. In the 2023/24 season it won the A1 League, and in 2024 it earned promotion to the Championship of Bosnia and Herzegovina, the top tier.",
+    "Radnički je najuspješniji košarkaški klub u Goraždu. Domaće utakmice igra u Gradskoj dvorani „Mirsad Hurić”, a glavni sponzor kluba je Pobjeda-Rudet.": "Radnički is the most successful basketball club in Goražde. It plays its home games in the “Mirsad Hurić” City Hall, and the club's main sponsor is Pobjeda-Rudet.",
+    "Uspjesi": "Honours", "Prvak A1 lige 2023/24.": "A1 League champion, 2023/24",
+    "Prvak regularnog dijela A1 lige, Grupa Jug, 2024.": "A1 League regular season winner, Group South, 2024",
+    "Drugo mjesto u regularnom dijelu A1 lige 2018.": "A1 League regular season runner-up, 2018",
+    "Polufinale A1 lige 2018.": "A1 League semi-finals, 2018",
     "Bek": "Guard", "Krilo": "Forward", "Centar": "Center", "Krilni centar": "Power forward", "Plejmejker": "Point guard",
     // škola košarke
     "Škola košarke · KK Radnički Goražde": "Basketball school · KK Radnički Goražde",
