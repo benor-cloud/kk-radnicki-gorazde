@@ -563,8 +563,8 @@
   },
   {
    "round": 9,
-   "date": "2026-12-06",
-   "time": "20:00",
+   "date": "2026-12-05",
+   "time": "",
    "home": "RAD",
    "away": "MLA",
    "home_score": null,
@@ -2028,5 +2028,15 @@
   "SLA": "assets/teams/SLA.webp",
   "SLO": "assets/teams/SLO.webp",
   "ZRI": "assets/teams/ZRI.webp"
- }
+ },
+ "overrides": [
+  {
+   "round": 9,
+   "home": "RAD",
+   "away": "MLA",
+   "date": "2026-12-05",
+   "time": "",
+   "note": "Klub (Benjamin) 2026-12-04: utakmica je 5.12., sportdc pogrešno navodi 6.12. Vrijeme nepotvrđeno."
+  }
+ ]
 }

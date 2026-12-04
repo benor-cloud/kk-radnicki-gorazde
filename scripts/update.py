@@ -386,6 +386,15 @@ def main():
             print("|".join(ls[st + 1:en]))
         sys.exit(1)
 
+    # ručne ispravke termina (kad klub potvrdi da izvor griješi); rezultat uvijek iz izvora
+    overrides = old.get("overrides", [])
+    for o in overrides:
+        for g in games:
+            if (g["round"], g["home"], g["away"]) == (o["round"], o["home"], o["away"]):
+                for f in ("date", "time"):
+                    if f in o:
+                        g[f] = o[f]
+
     seen, uniq = set(), []
     for g in sorted(games, key=lambda g: (g["date"], g["time"] or "99")):
         k = (g["round"], g["home"], g["away"])
@@ -412,9 +421,10 @@ def main():
         "sponsors": old.get("sponsors", []),  # ručno, podaci od kluba
         "youth": old.get("youth"),  # ručno, podaci od kluba (stranica skola-kosarke.html)
         "logos": lg,  # unosi se ručno iz navedenog izvora
+        "overrides": overrides,  # ručno, ispravke termina od kluba
     }
     def core(d):
-        return {k: d.get(k) for k in ("games", "standings", "news", "logos")}
+        return {k: d.get(k) for k in ("games", "standings", "news", "logos", "overrides")}
     write_ics(uniq, TEAMS)
     if core(data) == core(old):
         print("Nema promjena.")

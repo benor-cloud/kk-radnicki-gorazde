@@ -90,10 +90,10 @@ END:VEVENT
 BEGIN:VEVENT
 UID:9-RAD-MLA-2026-27@kk-radnicki-gorazde
 DTSTAMP:20260801T000000Z
-DTSTART;TZID=Europe/Sarajevo:20261206T200000
-DTEND;TZID=Europe/Sarajevo:20261206T220000
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
 SUMMARY:Radnički – Mladost Mrkonjić Grad
-DESCRIPTION:Prvenstvo BiH 2026/27\, 9. kolo. Domaća utakmica. Izvor: sportdc.net
+DESCRIPTION:Prvenstvo BiH 2026/27\, 9. kolo. Domaća utakmica. Vrijeme još nije objavljeno. Izvor: sportdc.net
 END:VEVENT
 BEGIN:VEVENT
 UID:10-SLO-RAD-2026-27@kk-radnicki-gorazde
