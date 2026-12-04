@@ -320,10 +320,15 @@ def main():
         print("PROVJERA NIJE PROŠLA, data.json se ne mijenja:")
         for p in problems:
             print(" -", p)
-        k1 = DEBUG / "kolo-1.txt"
-        if k1.exists():
-            print("---- kolo-1 (redovi 140-460) ----")
-            print("\n".join(k1.read_text(encoding="utf-8").split("\n")[140:460]))
+        for k in sorted(DEBUG.glob("kolo-*.txt")):
+            ls = k.read_text(encoding="utf-8").split("\n")
+            try:
+                st = max(i for i, l in enumerate(ls) if l == "26. kolo")
+                en = next(i for i, l in enumerate(ls) if i > st and l == "Tabela")
+            except (ValueError, StopIteration):
+                continue
+            print("----", k.name, "----")
+            print("|".join(ls[st + 1:en]))
         sys.exit(1)
 
     seen, uniq = set(), []
