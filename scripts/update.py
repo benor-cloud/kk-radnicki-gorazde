@@ -300,6 +300,7 @@ def main():
         "updated": datetime.now(TZ).isoformat(timespec="minutes"),
         "source": "sportdc.net", "league_url": BASE, "season": SEASON, "our_team": US,
         "teams": TEAMS, "games": uniq, "standings": standings, "news": nw,
+        "roster": old.get("roster"),  # unosi se ručno iz navedenog izvora
     }
     def core(d):
         return {k: d.get(k) for k in ("games", "standings", "news")}

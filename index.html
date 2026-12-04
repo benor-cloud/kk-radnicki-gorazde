@@ -116,12 +116,6 @@ tr.us td:first-child{box-shadow:inset 4px 0 var(--blue)}
 .bar.top i{background:var(--red)}
 .bar b{text-align:right;font-variant-numeric:tabular-nums}
 /* roster */
-.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
-.pl{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.pl svg{display:block;width:100%;height:auto;background:linear-gradient(160deg,var(--blue),var(--deep))}
-.pl div{padding:10px 12px}
-.pl b{display:block;font:700 20px/1.1 "Barlow Condensed",sans-serif}
-.pl span{font-size:14px;color:var(--soft)}
 .filters{display:flex;gap:8px;flex-wrap:wrap}
 .filters button{min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -157,6 +151,11 @@ nav .arms{margin-left:6px;padding-left:12px;border-left:1px solid rgba(255,255,2
 .home figcaption{font:700 20px/1.1 "Barlow Condensed",sans-serif;max-width:12em}
 .home p{margin:0;color:var(--soft);flex:1 1 14em}
 @media(max-width:600px){nav .arms{display:none}.home img{height:72px}}
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.pl{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;border-left:4px solid var(--blue)}
+.pl .no{font:800 38px/1 "Barlow Condensed",sans-serif;color:var(--blue);min-width:1.4em;text-align:center;font-variant-numeric:tabular-nums}
+.pl b{display:block;font:700 21px/1.1 "Barlow Condensed",sans-serif}
+.pl span{font-size:14px;color:var(--soft)}
 footer{background:#050a06;color:#e2f5e2;border-top:4px solid var(--blue)}
 footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:24px}
 footer a{display:block;padding:6px 0;text-decoration:none}
@@ -233,9 +232,10 @@ footer a:hover{text-decoration:underline}
 
 <section class="band" id="tim">
   <div class="wrap">
-    <div class="head"><h2>Tim 2026/27</h2></div>
-    <div class="empty"><b>Spisak igrača i statistika uskoro</b><p>Nijedan od izvora trenutno ne objavljuje spisak igrača Radničkog za ovu sezonu u obliku koji možemo preuzeti. Spisak ćemo unijeti iz zvanične liste licenciranih igrača KSBiH ili od kluba, a statistiku igrača iz zvanične statistike lige.</p>
-      <div class="btns" style="justify-content:flex-start"><a class="btn" href="https://basket.ba/prvenstvo/statistika/">Statistika lige (basket.ba)</a><a class="btn ghost" href="https://sportdc.net/league/6625-prvenstvo-bih/stat">Statistika (sportdc.net)</a></div></div>
+    <div class="head"><h2>Tim 2026/27</h2><span class="note" id="rnote"></span></div>
+    <div class="roster" id="roster"></div>
+    <p class="note" id="staff"></p>
+    <p class="note">Pozicije, visine i statistika igrača biće dodani kad ih potvrdi klub ili zvanična statistika lige. <a href="https://basket.ba/prvenstvo/statistika/">Statistika lige (basket.ba)</a></p>
   </div>
 </section>
 
@@ -334,6 +334,14 @@ const start=D=>{
     document.getElementById("season").innerHTML=`<div class="lcat"><h3>Prosjek po utakmici</h3><div class="bar"><span>Postignuto</span><i style="width:${(pf/mx*100).toFixed(1)}%"></i><b>${pf.toFixed(1)}</b></div><div class="bar top"><span>Primljeno</span><i style="width:${(pa/mx*100).toFixed(1)}%"></i><b>${pa.toFixed(1)}</b></div></div>
 <div class="lcat"><h3>Rezultati po kolima</h3><div class="form">${res.map(r=>`<span class="${r.w?"w":"l"}" title="${r.k}. kolo: ${r.home?"protiv":"kod"} ${esc(T[r.opp])} ${r.us}:${r.th}">${r.w?"P":"I"}</span>`).join("")}</div><p class="note" style="margin:8px 0 0">${wn} ${wn===1?"pobjeda":"pobjede"}, ${res.length-wn} poraza. ${close} poraza razlikom od 5 ili manje koševa.</p></div>`;
   }
+  /* roster */
+  const R=D.roster;
+  if(R&&R.players&&R.players.length){
+    document.getElementById("roster").innerHTML=[...R.players].sort((a,b)=>a.number-b.number).map(p=>`<article class="pl"><div class="no">${esc(p.number)}</div><div><b>${esc(p.name)}</b><span>${p.age?esc(p.age)+" god.":"&nbsp;"}</span></div></article>`).join("");
+    const x=pd(R.as_of);
+    document.getElementById("rnote").innerHTML=`Izvor: <a href="${esc(R.source_url)}">${esc(R.source)}</a>, stanje ${x.getDate()}. ${x.getMonth()+1}. ${x.getFullYear()}.`;
+    if(R.staff&&R.staff.length)document.getElementById("staff").textContent="Stručni štab: "+R.staff.join(", ")+".";
+  }else{document.getElementById("roster").innerHTML='<p class="note">Spisak igrača uskoro.</p>'}
   /* news */
   const nl=document.getElementById("newslist");
   if(nl&&D.news&&D.news.length){nl.innerHTML=D.news.slice(0,6).map(n=>`<a class="item" href="${esc(n.url)}"><div class="thumb">${esc((n.source||"").slice(0,3).toUpperCase())}</div><div><span class="src">${esc(n.source)}${n.date?" · "+esc(n.date):""}</span><h3>${esc(n.title)}</h3></div></a>`).join("");nl.hidden=false;document.getElementById("newsempty").hidden=true}

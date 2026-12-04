@@ -780,5 +780,66 @@
    "points": 8
   }
  ],
- "news": []
+ "news": [],
+ "roster": {
+  "source": "Flashscore",
+  "source_url": "https://www.flashscore.com.tr/takim/radnicki-gorazde/8MTxkqOh/kadro/",
+  "as_of": "2026-12-04",
+  "players": [
+   {
+    "number": 1,
+    "name": "Hassan Perkins",
+    "age": 24
+   },
+   {
+    "number": 4,
+    "name": "Cameron Copeland",
+    "age": 26
+   },
+   {
+    "number": 5,
+    "name": "Adi Alikadic",
+    "age": 27
+   },
+   {
+    "number": 6,
+    "name": "Vin Baker",
+    "age": 27
+   },
+   {
+    "number": 7,
+    "name": "Stefan Adzic",
+    "age": 27
+   },
+   {
+    "number": 10,
+    "name": "Ramiz Susa",
+    "age": 29
+   },
+   {
+    "number": 11,
+    "name": "David Onyekonwu",
+    "age": null
+   },
+   {
+    "number": 17,
+    "name": "Dallas James",
+    "age": null
+   },
+   {
+    "number": 23,
+    "name": "Faris Susa",
+    "age": 27
+   },
+   {
+    "number": 32,
+    "name": "Chrisdon Morgan",
+    "age": null
+   }
+  ],
+  "staff": [
+   "Damir Kanlic",
+   "Hasan Rikalo"
+  ]
+ }
 }
