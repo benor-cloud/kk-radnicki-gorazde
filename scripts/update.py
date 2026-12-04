@@ -224,10 +224,18 @@ def computed(games):
     return c
 
 
-def news():
-    out, seen = [], set()
-    for base in ("https://basket.ba/prvenstvo", "https://basket.ba"):
-        for q in ("Radnički", "Goražde"):
+NEWS_SOURCES = [
+    # (WordPress adresa, naziv, riječi koje moraju biti u naslovu/sažetku)
+    ("https://basket.ba/prvenstvo", "basket.ba", ("Goražd", "Radnič")),
+    ("https://www.bhbasket.ba", "BH Basket", ("Goražd",)),
+]
+
+
+def news(old_items):
+    """Nove objave + postojeće (ručno provjerene) vijesti, bez duplikata."""
+    items = {n["url"]: n for n in old_items}
+    for base, name, must in NEWS_SOURCES:
+        for q in ("Radnički Goražde", "Goražde"):
             try:
                 r = requests.get(base + "/wp-json/wp/v2/posts",
                                  params={"search": q, "per_page": 20, "_fields": "date,link,title,excerpt"},
@@ -240,13 +248,10 @@ def news():
             for p in posts:
                 title = html.unescape(BeautifulSoup(p["title"]["rendered"], "html.parser").get_text()).strip()
                 text = title + " " + BeautifulSoup(p.get("excerpt", {}).get("rendered", ""), "html.parser").get_text()
-                ok = ("Goražd" in text) or ("Radnič" in text and base.endswith("/prvenstvo"))
-                if not ok or p["link"] in seen:
+                if "Kragujev" in text or not any(m in text for m in must):
                     continue
-                seen.add(p["link"])
-                out.append({"title": title, "url": p["link"], "date": p["date"][:10], "source": "basket.ba"})
-    out.sort(key=lambda n: n["date"], reverse=True)
-    return out[:10]
+                items.setdefault(p["link"], {"title": title, "url": p["link"], "date": p["date"][:10], "source": name})
+    return sorted(items.values(), key=lambda n: n["date"], reverse=True)[:12]
 
 
 def main():
@@ -291,7 +296,7 @@ def main():
             seen.add(k); uniq.append(g)
 
     try:
-        nw = news()
+        nw = news(old.get("news", []))
     except Exception as e:  # noqa: BLE001
         print("news failed:", e)
         nw = old.get("news", [])

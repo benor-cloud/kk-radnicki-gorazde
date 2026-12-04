@@ -93,7 +93,7 @@ a.gf:hover{background:var(--blue)}
 .list{display:grid;gap:12px;align-content:start}
 .item{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:12px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-decoration:none}
 .item:hover{border-color:var(--blue)}
-.thumb{width:72px;height:72px;border-radius:8px;background:#0b1a0f;border-bottom:4px solid var(--blue);display:grid;place-items:center;color:#fff;font:800 26px "Barlow Condensed",sans-serif}
+.thumb{width:72px;height:72px;font-size:22px!important;border-radius:8px;background:#0b1a0f;border-bottom:4px solid var(--blue);display:grid;place-items:center;color:#fff;font:800 26px "Barlow Condensed",sans-serif}
 .item h3{font-size:19px}
 .src{font-size:13px;color:var(--soft)}
 @media(max-width:820px){.news{grid-template-columns:1fr}}
@@ -224,7 +224,7 @@ footer a:hover{text-decoration:underline}
 <section class="band" id="vijesti" style="background:var(--card)">
   <div class="wrap">
     <div class="head"><h2>Vijesti</h2><a href="https://basket.ba/prvenstvo/category/prvenstvo-bih-m/">Vijesti Prvenstva BiH na basket.ba →</a></div>
-    <div class="list" id="newslist" hidden style="max-width:820px"></div>
+    <div class="list" id="newslist" hidden style="grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))"></div>
     <div class="empty" id="newsempty"><b>Automatske vijesti uskoro</b><p>Ovdje će se prikazivati objave sa basket.ba i sportdc.net koje spominju Radnički, uvijek s linkom na originalni članak. Dok to ne povežemo, vijesti o klubu pratite na izvoru:</p>
       <div class="btns" style="justify-content:flex-start"><a class="btn" href="https://sportdc.net/club/11859-radnicki">Radnički na sportdc.net</a><a class="btn ghost" href="https://basket.ba/prvenstvo/category/prvenstvo-bih-m/">basket.ba</a></div></div>
   </div>
@@ -344,7 +344,7 @@ const start=D=>{
   }else{document.getElementById("roster").innerHTML='<p class="note">Spisak igrača uskoro.</p>'}
   /* news */
   const nl=document.getElementById("newslist");
-  if(nl&&D.news&&D.news.length){nl.innerHTML=D.news.slice(0,6).map(n=>`<a class="item" href="${esc(n.url)}"><div class="thumb">${esc((n.source||"").slice(0,3).toUpperCase())}</div><div><span class="src">${esc(n.source)}${n.date?" · "+esc(n.date):""}</span><h3>${esc(n.title)}</h3></div></a>`).join("");nl.hidden=false;document.getElementById("newsempty").hidden=true}
+  if(nl&&D.news&&D.news.length){nl.innerHTML=D.news.slice(0,8).map(n=>`<a class="item" href="${esc(n.url)}"><div class="thumb">${n.date?(x=>`${x.getDate()}.${x.getMonth()+1}.`)(pd(n.date)):""}</div><div><span class="src">${esc(n.source)}</span><h3>${esc(n.title)}</h3></div></a>`).join("");nl.hidden=false;document.getElementById("newsempty").hidden=true}
 };
 fetch("data/data.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(start).catch(()=>{document.getElementById("nh").textContent="Podaci trenutno nisu dostupni"});
 }
