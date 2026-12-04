@@ -28,6 +28,7 @@ DEBUG = ROOT / "debug"
 LEAGUE = "6625-prvenstvo-bih"  # Prvenstvo BiH, muškarci, 2026/27
 SEASON = "2026/27"
 ROUNDS = 26
+SEASON_START = "2026-08-01"
 BASE = "https://sportdc.net/league/" + LEAGUE
 ROUND_URL = "https://mobile.sportdc.net/league/" + LEAGUE + "/kolo/{}"
 STANDINGS_URL = BASE + "/standings"
@@ -262,7 +263,8 @@ def news(old_items):
                 if "Kragujev" in text or not any(m in text for m in must):
                     continue
                 items.setdefault(p["link"], {"title": title, "url": p["link"], "date": p["date"][:10], "source": name})
-    return sorted(items.values(), key=lambda n: n["date"], reverse=True)[:12]
+    cur = [n for n in items.values() if n["date"] >= SEASON_START]  # samo tekuća sezona
+    return sorted(cur, key=lambda n: n["date"], reverse=True)[:12]
 
 
 def logos():
