@@ -1,8 +1,8 @@
 /* BS/EN jezik: izbor se pamti u localStorage. Statični tekst se prevodi po rječniku (ključ = bosanski tekst),
    dinamični tekst u skriptama koristi t(). Imena timova, igrača i naslovi vijesti se ne prevode. */
 (() => {
-  // Bosančica: uključuje se kad u assets/fonts/ stigne font (BOS_FONT); do tada je opcija skrivena.
-  const BOS_FONT = "";
+  // Bosančica: font „Bosancica Drina“ (CC0, PPU „Drinski mališani“ Goražde) piše latinicu kao bosančicu.
+  const BOS_FONT = "assets/fonts/BosancicaDrina-Regular.woff2";
   const MODES = BOS_FONT ? ["bs", "en", "bos"] : ["bs", "en"];
   let L = "bs";
   try { const v = localStorage.getItem("lang"); if (MODES.includes(v)) L = v; } catch (e) {}
@@ -97,7 +97,7 @@
   // prekidač u meniju
   const nav = document.querySelector("nav .wrap");
   if (nav) {
-    const LBL = { bs: ["BS", "Bosanski"], en: ["EN", "English"], bos: ["БОС", "Bosančica"] };
+    const LBL = { bs: ["BS", "Bosanski"], en: ["EN", "English"], bos: ["BOS", "Bosančica"] };
     const g = document.createElement("div");
     g.className = "lang"; g.setAttribute("role", "group"); g.setAttribute("aria-label", L === "en" ? "Language" : "Jezik");
     for (const m of MODES) {
@@ -114,30 +114,15 @@
     }
     nav.appendChild(g);
   }
-  if (L === "bos") {
-    const st = document.createElement("style");
-    st.textContent = `@font-face{font-family:"Bosancica";src:url("${BOS_FONT}") format("woff2");font-display:swap}
-      body,h1,h2,h3,.brand,.kicker{font-family:"Bosancica",sans-serif!important}`;
-    document.head.appendChild(st);
-    const MAP = { "dž":"џ","Dž":"Џ","DŽ":"Џ","lj":"љ","Lj":"Љ","LJ":"Љ","nj":"њ","Nj":"Њ","NJ":"Њ" };
-    const ONE = { a:"а",b:"б",c:"ц",č:"ч",ć:"ћ",d:"д",đ:"ђ",e:"е",f:"ф",g:"г",h:"х",i:"и",j:"ј",k:"к",l:"л",m:"м",n:"н",o:"о",p:"п",r:"р",s:"с",š:"ш",t:"т",u:"у",v:"в",z:"з",ž:"ж" };
-    const tr = str => str.replace(/d[žŽ]|D[žŽ]|[lLnN][jJ]|[a-zA-ZčćđšžČĆĐŠŽ]/g, ch => {
-      if (MAP[ch]) return MAP[ch];
-      const lo = ch.toLowerCase(), c = ONE[lo];
-      return c ? (ch === lo ? c : c.toUpperCase()) : ch;
-    });
-    // ne transliterira: imena igrača/štaba (data-nt), latinične kratice klubova u traci, skripte/stilovi
-    const skip = n => { const e = n.parentElement; return !e || e.closest("[data-nt],script,style,.game b,.lang,.credit"); };
-    const run = root => {
-      if (root.nodeType === 3) { if (!skip(root)) root.nodeValue = tr(root.nodeValue); return; }
-      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-      for (let n; (n = w.nextNode());) if (!skip(n)) n.nodeValue = tr(n.nodeValue);
-    };
-    run(document.body);
-    document.title = tr(document.title);
-    new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 || n.nodeType === 3) run(n); })
-      .observe(document.body, { childList: true, subtree: true });
-  }
+  // stil za dugme i bosančica način (velika slova = kaligrafija, kao na stranici obdaništa)
+  const st = document.createElement("style");
+  st.textContent = `@font-face{font-family:"Bosancica Drina";src:url("${BOS_FONT}") format("woff2");font-display:swap}
+    nav .lang .bosf{font-family:"Bosancica Drina",sans-serif;font-size:14px;letter-spacing:.04em}
+    html.bos body :is(h1,h2,h3,p,a,span,b,small,div,button,th,td,figcaption,label,li,abbr){font-family:"Bosancica Drina",Barlow,sans-serif!important;text-transform:uppercase!important;letter-spacing:.02em!important;font-weight:normal!important}
+    html.bos body :is([data-nt],[data-nt] *,.credit,.lang button:not(.bosf)){font-family:Barlow,sans-serif!important;text-transform:none!important;letter-spacing:normal!important}
+    html.bos .links a{padding:10px 8px;font-size:15px}html.bos nav .brand span{font-size:19px}`;
+  document.head.appendChild(st);
+  if (L === "bos") document.documentElement.classList.add("bos");
   if (L !== "en") return;
 
   // statični tekst
