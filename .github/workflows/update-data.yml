@@ -1,0 +1,40 @@
+name: Ažuriranje podataka
+
+on:
+  schedule:
+    - cron: "15 6,11,16,20,22 * * *"   # UTC; oko 7:15, 12:15, 17:15, 21:15 i 23:15 po našem vremenu
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests==2.32.3 beautifulsoup4==4.12.3
+      - name: Preuzmi podatke (sportdc.net, basket.ba)
+        run: python scripts/update.py
+      - name: Sačuvaj tekst stranica za provjeru
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug
+          path: debug/
+          retention-days: 7
+      - name: Spremi promjene
+        run: |
+          if git diff --quiet -- data/data.json; then echo "Nema promjena"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/data.json
+          git commit -m "Ažurirani podaci sa sportdc.net"
+          git push

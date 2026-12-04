@@ -1,0 +1,784 @@
+{
+ "updated": "2026-12-04T11:30:00+01:00",
+ "source": "sportdc.net",
+ "league_url": "https://sportdc.net/league/6625-prvenstvo-bih",
+ "season": "2026/27",
+ "our_team": "RAD",
+ "teams": {
+  "RAD": "Radnički Goražde",
+  "BOR": "Borac Wwin Banja Luka",
+  "ORL": "Orlovik Žepče",
+  "BAS": "Basket Živinice",
+  "IGM": "Igman Burc Ilidža",
+  "GRA": "Gradina Srebrenik",
+  "SLA": "Slavija Istočno Sarajevo",
+  "SIR": "Široki Brijeg",
+  "DRI": "Drina Princip Zvornik",
+  "MLA": "Mladost Mrkonjić Grad",
+  "SLO": "Sloboda Tuzla",
+  "LEO": "Leotar Trebinje",
+  "ZRI": "Zrinjski Mostar",
+  "PRO": "Promo Donji Vakuf"
+ },
+ "games": [
+  {
+   "round": 1,
+   "date": "2026-10-03",
+   "time": "18:00",
+   "home": "SLA",
+   "away": "LEO",
+   "home_score": 75,
+   "away_score": 85
+  },
+  {
+   "round": 1,
+   "date": "2026-10-03",
+   "time": "19:00",
+   "home": "MLA",
+   "away": "BAS",
+   "home_score": 64,
+   "away_score": 71
+  },
+  {
+   "round": 1,
+   "date": "2026-10-03",
+   "time": "19:00",
+   "home": "SLO",
+   "away": "ORL",
+   "home_score": 81,
+   "away_score": 84
+  },
+  {
+   "round": 1,
+   "date": "2026-10-03",
+   "time": "20:00",
+   "home": "DRI",
+   "away": "IGM",
+   "home_score": 76,
+   "away_score": 88
+  },
+  {
+   "round": 1,
+   "date": "2026-10-04",
+   "time": "19:00",
+   "home": "RAD",
+   "away": "BOR",
+   "home_score": 82,
+   "away_score": 87
+  },
+  {
+   "round": 1,
+   "date": "2026-10-05",
+   "time": "16:00",
+   "home": "ZRI",
+   "away": "PRO",
+   "home_score": 86,
+   "away_score": 65
+  },
+  {
+   "round": 1,
+   "date": "2026-10-05",
+   "time": "18:00",
+   "home": "SIR",
+   "away": "GRA",
+   "home_score": 76,
+   "away_score": 69
+  },
+  {
+   "round": 2,
+   "date": "2026-10-10",
+   "time": "19:00",
+   "home": "LEO",
+   "away": "PRO",
+   "home_score": 68,
+   "away_score": 60
+  },
+  {
+   "round": 2,
+   "date": "2026-10-10",
+   "time": "19:00",
+   "home": "IGM",
+   "away": "MLA",
+   "home_score": 91,
+   "away_score": 77
+  },
+  {
+   "round": 2,
+   "date": "2026-10-10",
+   "time": "19:30",
+   "home": "BAS",
+   "away": "SLO",
+   "home_score": 82,
+   "away_score": 95
+  },
+  {
+   "round": 2,
+   "date": "2026-10-11",
+   "time": "18:00",
+   "home": "ORL",
+   "away": "RAD",
+   "home_score": 99,
+   "away_score": 84
+  },
+  {
+   "round": 2,
+   "date": "2026-10-11",
+   "time": "19:00",
+   "home": "GRA",
+   "away": "DRI",
+   "home_score": 87,
+   "away_score": 73
+  },
+  {
+   "round": 2,
+   "date": "2026-10-12",
+   "time": "18:30",
+   "home": "BOR",
+   "away": "ZRI",
+   "home_score": 76,
+   "away_score": 66
+  },
+  {
+   "round": 2,
+   "date": "2026-10-12",
+   "time": "18:30",
+   "home": "SLA",
+   "away": "SIR",
+   "home_score": 106,
+   "away_score": 96
+  },
+  {
+   "round": 3,
+   "date": "2026-10-16",
+   "time": "19:00",
+   "home": "SLO",
+   "away": "IGM",
+   "home_score": 105,
+   "away_score": 86
+  },
+  {
+   "round": 3,
+   "date": "2026-10-17",
+   "time": "17:00",
+   "home": "ZRI",
+   "away": "ORL",
+   "home_score": 88,
+   "away_score": 76
+  },
+  {
+   "round": 3,
+   "date": "2026-10-17",
+   "time": "19:00",
+   "home": "DRI",
+   "away": "SLA",
+   "home_score": 89,
+   "away_score": 83
+  },
+  {
+   "round": 3,
+   "date": "2026-10-17",
+   "time": "19:00",
+   "home": "RAD",
+   "away": "BAS",
+   "home_score": 77,
+   "away_score": 78
+  },
+  {
+   "round": 3,
+   "date": "2026-10-17",
+   "time": "19:00",
+   "home": "PRO",
+   "away": "BOR",
+   "home_score": 72,
+   "away_score": 69
+  },
+  {
+   "round": 3,
+   "date": "2026-10-18",
+   "time": "19:00",
+   "home": "MLA",
+   "away": "GRA",
+   "home_score": 76,
+   "away_score": 66
+  },
+  {
+   "round": 3,
+   "date": "2026-10-19",
+   "time": "19:00",
+   "home": "SIR",
+   "away": "LEO",
+   "home_score": 77,
+   "away_score": 59
+  },
+  {
+   "round": 4,
+   "date": "2026-10-24",
+   "time": "18:00",
+   "home": "ORL",
+   "away": "PRO",
+   "home_score": 83,
+   "away_score": 68
+  },
+  {
+   "round": 4,
+   "date": "2026-10-24",
+   "time": "18:00",
+   "home": "GRA",
+   "away": "SLO",
+   "home_score": 66,
+   "away_score": 91
+  },
+  {
+   "round": 4,
+   "date": "2026-10-24",
+   "time": "20:00",
+   "home": "IGM",
+   "away": "RAD",
+   "home_score": 99,
+   "away_score": 86
+  },
+  {
+   "round": 4,
+   "date": "2026-10-24",
+   "time": "20:00",
+   "home": "SLA",
+   "away": "MLA",
+   "home_score": 98,
+   "away_score": 76
+  },
+  {
+   "round": 4,
+   "date": "2026-10-25",
+   "time": "17:00",
+   "home": "BAS",
+   "away": "ZRI",
+   "home_score": 65,
+   "away_score": 52
+  },
+  {
+   "round": 4,
+   "date": "2026-10-25",
+   "time": "19:00",
+   "home": "LEO",
+   "away": "BOR",
+   "home_score": 81,
+   "away_score": 75
+  },
+  {
+   "round": 4,
+   "date": "2026-10-25",
+   "time": "19:00",
+   "home": "SIR",
+   "away": "DRI",
+   "home_score": 87,
+   "away_score": 57
+  },
+  {
+   "round": 5,
+   "date": "2026-10-28",
+   "time": "19:00",
+   "home": "MLA",
+   "away": "SIR",
+   "home_score": 71,
+   "away_score": 90
+  },
+  {
+   "round": 5,
+   "date": "2026-10-28",
+   "time": "19:00",
+   "home": "SLO",
+   "away": "SLA",
+   "home_score": 70,
+   "away_score": 72
+  },
+  {
+   "round": 5,
+   "date": "2026-10-29",
+   "time": "16:00",
+   "home": "ZRI",
+   "away": "IGM",
+   "home_score": 94,
+   "away_score": 80
+  },
+  {
+   "round": 5,
+   "date": "2026-11-01",
+   "time": "18:00",
+   "home": "PRO",
+   "away": "BAS",
+   "home_score": 65,
+   "away_score": 81
+  },
+  {
+   "round": 5,
+   "date": "2026-11-01",
+   "time": "19:00",
+   "home": "DRI",
+   "away": "LEO",
+   "home_score": 68,
+   "away_score": 70
+  },
+  {
+   "round": 5,
+   "date": "2026-11-01",
+   "time": "19:00",
+   "home": "RAD",
+   "away": "GRA",
+   "home_score": 87,
+   "away_score": 82
+  },
+  {
+   "round": 5,
+   "date": "2026-11-02",
+   "time": "18:00",
+   "home": "BOR",
+   "away": "ORL",
+   "home_score": 95,
+   "away_score": 72
+  },
+  {
+   "round": 6,
+   "date": "2026-11-07",
+   "time": "17:00",
+   "home": "BAS",
+   "away": "BOR",
+   "home_score": 80,
+   "away_score": 76
+  },
+  {
+   "round": 6,
+   "date": "2026-11-07",
+   "time": "20:00",
+   "home": "SLA",
+   "away": "RAD",
+   "home_score": 79,
+   "away_score": 75
+  },
+  {
+   "round": 6,
+   "date": "2026-11-08",
+   "time": "18:00",
+   "home": "GRA",
+   "away": "ZRI",
+   "home_score": 80,
+   "away_score": 79
+  },
+  {
+   "round": 6,
+   "date": "2026-11-08",
+   "time": "19:00",
+   "home": "LEO",
+   "away": "ORL",
+   "home_score": 55,
+   "away_score": 75
+  },
+  {
+   "round": 6,
+   "date": "2026-11-08",
+   "time": "19:00",
+   "home": "IGM",
+   "away": "PRO",
+   "home_score": 85,
+   "away_score": 81
+  },
+  {
+   "round": 6,
+   "date": "2026-11-08",
+   "time": "19:00",
+   "home": "DRI",
+   "away": "MLA",
+   "home_score": 99,
+   "away_score": 72
+  },
+  {
+   "round": 7,
+   "date": "2026-11-13",
+   "time": "18:30",
+   "home": "BOR",
+   "away": "IGM",
+   "home_score": 82,
+   "away_score": 78
+  },
+  {
+   "round": 7,
+   "date": "2026-11-13",
+   "time": "19:00",
+   "home": "SLO",
+   "away": "DRI",
+   "home_score": 80,
+   "away_score": 66
+  },
+  {
+   "round": 7,
+   "date": "2026-11-14",
+   "time": "16:30",
+   "home": "ZRI",
+   "away": "SLA",
+   "home_score": 87,
+   "away_score": 79
+  },
+  {
+   "round": 7,
+   "date": "2026-11-14",
+   "time": "18:00",
+   "home": "PRO",
+   "away": "GRA",
+   "home_score": 80,
+   "away_score": 59
+  },
+  {
+   "round": 7,
+   "date": "2026-11-14",
+   "time": "18:00",
+   "home": "ORL",
+   "away": "BAS",
+   "home_score": 82,
+   "away_score": 67
+  },
+  {
+   "round": 7,
+   "date": "2026-11-15",
+   "time": "18:00",
+   "home": "MLA",
+   "away": "LEO",
+   "home_score": 71,
+   "away_score": 74
+  },
+  {
+   "round": 7,
+   "date": "2026-11-16",
+   "time": "18:00",
+   "home": "RAD",
+   "away": "SIR",
+   "home_score": 77,
+   "away_score": 94
+  },
+  {
+   "round": 6,
+   "date": "2026-11-18",
+   "time": "19:00",
+   "home": "SIR",
+   "away": "SLO",
+   "home_score": 69,
+   "away_score": 90
+  },
+  {
+   "round": 8,
+   "date": "2026-11-20",
+   "time": "19:00",
+   "home": "SLA",
+   "away": "PRO",
+   "home_score": 81,
+   "away_score": 79
+  },
+  {
+   "round": 8,
+   "date": "2026-11-20",
+   "time": "19:00",
+   "home": "DRI",
+   "away": "RAD",
+   "home_score": 90,
+   "away_score": 86
+  },
+  {
+   "round": 8,
+   "date": "2026-11-21",
+   "time": "20:00",
+   "home": "IGM",
+   "away": "ORL",
+   "home_score": 93,
+   "away_score": 78
+  },
+  {
+   "round": 8,
+   "date": "2026-11-22",
+   "time": "18:00",
+   "home": "GRA",
+   "away": "BOR",
+   "home_score": 68,
+   "away_score": 76
+  },
+  {
+   "round": 8,
+   "date": "2026-11-22",
+   "time": "18:00",
+   "home": "MLA",
+   "away": "SLO",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 8,
+   "date": "2026-11-24",
+   "time": "19:00",
+   "home": "LEO",
+   "away": "BAS",
+   "home_score": 74,
+   "away_score": 98
+  },
+  {
+   "round": 8,
+   "date": "2026-11-26",
+   "time": "17:30",
+   "home": "SIR",
+   "away": "ZRI",
+   "home_score": 92,
+   "away_score": 73
+  },
+  {
+   "round": 9,
+   "date": "2026-12-04",
+   "time": "19:00",
+   "home": "SLO",
+   "away": "LEO",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 9,
+   "date": "2026-12-05",
+   "time": "17:00",
+   "home": "BAS",
+   "away": "IGM",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 9,
+   "date": "2026-12-05",
+   "time": "18:00",
+   "home": "ORL",
+   "away": "GRA",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 9,
+   "date": "2026-12-05",
+   "time": "19:30",
+   "home": "BOR",
+   "away": "SLA",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 9,
+   "date": "2026-12-06",
+   "time": "20:00",
+   "home": "RAD",
+   "away": "MLA",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 9,
+   "date": "2026-12-07",
+   "time": "15:30",
+   "home": "ZRI",
+   "away": "DRI",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 9,
+   "date": "2026-12-08",
+   "time": "18:00",
+   "home": "PRO",
+   "away": "SIR",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 10,
+   "date": "2026-12-12",
+   "time": "",
+   "home": "LEO",
+   "away": "IGM",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 10,
+   "date": "2026-12-12",
+   "time": "",
+   "home": "GRA",
+   "away": "BAS",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 10,
+   "date": "2026-12-12",
+   "time": "",
+   "home": "SLA",
+   "away": "ORL",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 10,
+   "date": "2026-12-12",
+   "time": "",
+   "home": "SLO",
+   "away": "RAD",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 10,
+   "date": "2026-12-13",
+   "time": "",
+   "home": "SIR",
+   "away": "BOR",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 10,
+   "date": "2026-12-13",
+   "time": "",
+   "home": "DRI",
+   "away": "PRO",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 10,
+   "date": "2026-12-13",
+   "time": "",
+   "home": "MLA",
+   "away": "ZRI",
+   "home_score": null,
+   "away_score": null
+  }
+ ],
+ "standings": [
+  {
+   "team": "SIR",
+   "played": 8,
+   "won": 6,
+   "lost": 2,
+   "points_for": 681,
+   "points_against": 602,
+   "points": 14
+  },
+  {
+   "team": "BAS",
+   "played": 8,
+   "won": 6,
+   "lost": 2,
+   "points_for": 622,
+   "points_against": 585,
+   "points": 14
+  },
+  {
+   "team": "BOR",
+   "played": 8,
+   "won": 5,
+   "lost": 3,
+   "points_for": 636,
+   "points_against": 599,
+   "points": 13
+  },
+  {
+   "team": "IGM",
+   "played": 8,
+   "won": 5,
+   "lost": 3,
+   "points_for": 700,
+   "points_against": 679,
+   "points": 13
+  },
+  {
+   "team": "ORL",
+   "played": 8,
+   "won": 5,
+   "lost": 3,
+   "points_for": 649,
+   "points_against": 631,
+   "points": 13
+  },
+  {
+   "team": "SLA",
+   "played": 8,
+   "won": 5,
+   "lost": 3,
+   "points_for": 673,
+   "points_against": 657,
+   "points": 13
+  },
+  {
+   "team": "LEO",
+   "played": 8,
+   "won": 5,
+   "lost": 3,
+   "points_for": 566,
+   "points_against": 599,
+   "points": 13
+  },
+  {
+   "team": "SLO",
+   "played": 7,
+   "won": 5,
+   "lost": 2,
+   "points_for": 612,
+   "points_against": 525,
+   "points": 12
+  },
+  {
+   "team": "ZRI",
+   "played": 8,
+   "won": 4,
+   "lost": 4,
+   "points_for": 625,
+   "points_against": 613,
+   "points": 12
+  },
+  {
+   "team": "DRI",
+   "played": 8,
+   "won": 3,
+   "lost": 5,
+   "points_for": 618,
+   "points_against": 653,
+   "points": 11
+  },
+  {
+   "team": "PRO",
+   "played": 8,
+   "won": 2,
+   "lost": 6,
+   "points_for": 570,
+   "points_against": 612,
+   "points": 10
+  },
+  {
+   "team": "GRA",
+   "played": 8,
+   "won": 2,
+   "lost": 6,
+   "points_for": 577,
+   "points_against": 638,
+   "points": 10
+  },
+  {
+   "team": "RAD",
+   "played": 8,
+   "won": 1,
+   "lost": 7,
+   "points_for": 654,
+   "points_against": 708,
+   "points": 9
+  },
+  {
+   "team": "MLA",
+   "played": 7,
+   "won": 1,
+   "lost": 6,
+   "points_for": 507,
+   "points_against": 589,
+   "points": 8
+  }
+ ],
+ "news": []
+}
