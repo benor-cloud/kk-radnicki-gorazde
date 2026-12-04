@@ -74,7 +74,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);ma
 .gh{display:flex;justify-content:space-between;gap:6px;padding:6px 8px 4px;font:700 12.5px/1.2 "Barlow Condensed",sans-serif;text-transform:uppercase}
 .gh .st{color:var(--soft)}.gh .st.live{color:var(--red)}
 .tr{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:8px;margin:0 8px 4px;padding:3px 8px 3px 4px;border:1px solid var(--line);border-radius:4px;height:38px}
-.tr img,.tr svg{width:28px;height:28px;display:block}
+.tr img,.tr svg{width:28px;height:28px;display:block;object-fit:contain}
 .tr b{font:800 23px/1 "Barlow Condensed",sans-serif;color:var(--blue);letter-spacing:.01em}
 .tr .s{font:700 24px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)}
 .tr.lose .s,.tr.lose b{opacity:.55}
@@ -287,8 +287,9 @@ const fmt=d=>{const x=pd(d);return `${x.getDate()} ${M[x.getMonth()]} ${x.getFul
 const start=D=>{
   const T=D.teams, US=D.our_team;
   const short=c=>(T[c]||c).split(" ")[0];
-  const badge=c=>c===US?'<img src="assets/logo.webp" alt="">':`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1 30 5v11c0 8-6 13-14 15C8 29 2 24 2 16V5Z" fill="#5f6b62" stroke="#e8edf5" stroke-width="1.6"/><text x="16" y="21" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="13" fill="#fff">${esc(c[0])}</text></svg>`;
-  const bigBadge=c=>c===US?'<img src="assets/logo.webp" alt="Grb KK Radnički Goražde" width="140" height="140">':`<svg viewBox="0 0 100 116" aria-hidden="true"><path d="M50 2 96 14v44c0 28-20 46-46 56C24 104 4 86 4 58V14Z" fill="#e8edf5"/><path d="M50 9 89 19v39c0 23-16 39-39 48C27 97 11 81 11 58V19Z" fill="#5f6b62"/><text x="50" y="66" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="34" fill="#fff">${esc(c)}</text></svg>`;
+  const LG=D.logos||{};
+  const badge=c=>c===US?'<img src="assets/logo.webp" alt="">':LG[c]?`<img src="${esc(LG[c])}" alt="" loading="lazy">`:`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1 30 5v11c0 8-6 13-14 15C8 29 2 24 2 16V5Z" fill="#5f6b62" stroke="#e8edf5" stroke-width="1.6"/><text x="16" y="21" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="13" fill="#fff">${esc(c[0])}</text></svg>`;
+  const bigBadge=c=>c===US?'<img src="assets/logo.webp" alt="Grb KK Radnički Goražde" width="140" height="140">':LG[c]?`<img src="${esc(LG[c])}" alt="Grb ${esc(T[c])}" width="140" height="140" style="object-fit:contain">`:`<svg viewBox="0 0 100 116" aria-hidden="true"><path d="M50 2 96 14v44c0 28-20 46-46 56C24 104 4 86 4 58V14Z" fill="#e8edf5"/><path d="M50 9 89 19v39c0 23-16 39-39 48C27 97 11 81 11 58V19Z" fill="#5f6b62"/><text x="50" y="66" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="34" fill="#fff">${esc(c)}</text></svg>`;
   const G=D.games, done=g=>g.home_score!=null&&g.away_score!=null;
   const rec={};for(const s of D.standings)rec[s.team]=`${s.won}–${s.lost}`;
   document.getElementById("upd").textContent=new Date(D.updated).toLocaleString("bs-BA",{day:"numeric",month:"numeric",year:"numeric",hour:"2-digit",minute:"2-digit"});

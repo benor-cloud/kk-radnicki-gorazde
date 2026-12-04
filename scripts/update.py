@@ -47,6 +47,13 @@ ALIASES = [
     ("Sloboda", "SLO"), ("Leotar", "LEO"), ("Zrinjski", "ZRI"), ("Promo", "PRO"),
 ]
 
+# sportdc.net ID-evi klubova (sa stranice /teams); grb: https://sportdc.net/img/club/<id>/500
+CLUB_IDS = {
+    "SLA": 8003, "SIR": 614, "DRI": 8377, "MLA": 6766, "SLO": 6769, "ZRI": 6763, "PRO": 9690,
+    "BOR": 6876, "ORL": 11533, "BAS": 12179, "IGM": 10017, "GRA": 9486, "LEO": 6867,
+}
+LOGO_DIR = ROOT / "assets" / "teams"
+
 UA = {"User-Agent": "Mozilla/5.0 (compatible; kk-radnicki-gorazde-site/1.0)"}
 TZ = timezone(timedelta(hours=1))
 
@@ -254,6 +261,31 @@ def news(old_items):
     return sorted(items.values(), key=lambda n: n["date"], reverse=True)[:12]
 
 
+def logos():
+    """Preuzima grbove protivnika sa sportdc.net (jednom; postojeći se ne diraju)."""
+    LOGO_DIR.mkdir(parents=True, exist_ok=True)
+    have = {}
+    for code, cid in CLUB_IDS.items():
+        existing = list(LOGO_DIR.glob(code + ".*"))
+        if existing:
+            have[code] = "assets/teams/" + existing[0].name
+            continue
+        try:
+            r = requests.get(f"https://sportdc.net/img/club/{cid}/500", headers=UA, timeout=30)
+            r.raise_for_status()
+            ctype = r.headers.get("content-type", "")
+            ext = {"image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif",
+                   "image/svg+xml": "svg"}.get(ctype.split(";")[0].strip())
+            if not ext or len(r.content) < 300:
+                print("logo skip", code, ctype, len(r.content))
+                continue
+            (LOGO_DIR / f"{code}.{ext}").write_bytes(r.content)
+            have[code] = f"assets/teams/{code}.{ext}"
+        except Exception as e:  # noqa: BLE001
+            print("logo failed", code, e)
+    return have
+
+
 def main():
     DEBUG.mkdir(exist_ok=True)
     old = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
@@ -301,14 +333,21 @@ def main():
         print("news failed:", e)
         nw = old.get("news", [])
 
+    try:
+        lg = logos()
+    except Exception as e:  # noqa: BLE001
+        print("logos failed:", e)
+        lg = old.get("logos", {})
+
     data = {
         "updated": datetime.now(TZ).isoformat(timespec="minutes"),
         "source": "sportdc.net", "league_url": BASE, "season": SEASON, "our_team": US,
         "teams": TEAMS, "games": uniq, "standings": standings, "news": nw,
-        "roster": old.get("roster"),  # unosi se ručno iz navedenog izvora
+        "roster": old.get("roster"),
+        "logos": lg,  # unosi se ručno iz navedenog izvora
     }
     def core(d):
-        return {k: d.get(k) for k in ("games", "standings", "news")}
+        return {k: d.get(k) for k in ("games", "standings", "news", "logos")}
     if core(data) == core(old):
         print("Nema promjena.")
         return
