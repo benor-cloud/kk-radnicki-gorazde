@@ -321,8 +321,8 @@ def main():
             print(" -", p)
         k1 = DEBUG / "kolo-1.txt"
         if k1.exists():
-            print("---- kolo-1 (prvih 150 redova) ----")
-            print("\n".join(k1.read_text(encoding="utf-8").split("\n")[:150]))
+            print("---- kolo-1 (redovi 140-460) ----")
+            print("\n".join(k1.read_text(encoding="utf-8").split("\n")[140:460]))
         sys.exit(1)
 
     seen, uniq = set(), []
