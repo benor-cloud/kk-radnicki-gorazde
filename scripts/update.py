@@ -143,6 +143,10 @@ def full_date(d, rnd):
 
 
 def parse_round(lines, rnd):
+    """Format sportdc.net (mobile):
+    datum | kratki datum | vrijeme | domaćin | gost | [Q1d Q1g Q2d Q2g ... ukupno_d ukupno_g]
+    Rezultat se prihvata samo ako zbir četvrtina odgovara ukupnom rezultatu.
+    """
     toks = tokens(lines)
     games, date, time = [], None, None
     i = 0
@@ -151,37 +155,34 @@ def parse_round(lines, rnd):
         if kind == "STOP" and games:
             break
         if kind == "D":
-            date, time = val, None
+            if date is None or val[2] is not None or (val[0], val[1]) != (date[0], date[1]):
+                date = val if val[2] is not None or date is None else (val[0], val[1], date[2])
+            time = None
         elif kind == "T":
             time = val
-        elif kind == "TEAM" and date is not None:
-            home = val
-            j = i + 1
-            hn = []
-            while j < len(toks) and toks[j][0] == "N":
-                hn.append(toks[j][1]); j += 1
-            sc = None
-            if j < len(toks) and toks[j][0] == "S":
-                sc = toks[j][1]; j += 1
-            if j >= len(toks) or toks[j][0] != "TEAM":
+        elif kind == "TEAM":
+            nxt = toks[i + 1] if i + 1 < len(toks) else None
+            if date is None or not nxt or nxt[0] != "TEAM":
+                date = None if kind == "TEAM" else date
                 i += 1
                 continue
-            away = toks[j][1]
-            j += 1
-            an = []
+            home, away = val, nxt[1]
+            j = i + 2
+            nums = []
             while j < len(toks) and toks[j][0] == "N":
-                an.append(toks[j][1]); j += 1
-            if j < len(toks) and toks[j][0] == "S" and sc is None:
-                sc = toks[j][1]; j += 1
-            if sc:
-                hs, as_ = sc
-            else:
-                hs, as_ = pick_score(hn), pick_score(an)
-                if hs is None or as_ is None:
-                    hs = as_ = None
+                nums.append(toks[j][1]); j += 1
+            hs = as_ = None
+            if len(nums) >= 2:
+                th, ta = nums[-2], nums[-1]
+                q = nums[:-2]
+                if len(q) >= 8 and len(q) % 2 == 0 and sum(q[0::2]) == th and sum(q[1::2]) == ta:
+                    hs, as_ = th, ta
+                elif not q and th >= 30 and ta >= 30:
+                    hs, as_ = th, ta
             if home != away:
                 games.append({"round": rnd, "date": full_date(date, rnd), "time": time or "",
                               "home": home, "away": away, "home_score": hs, "away_score": as_})
+            date, time = None, None
             i = j
             continue
         i += 1

@@ -151,11 +151,12 @@ nav .arms{margin-left:6px;padding-left:12px;border-left:1px solid rgba(255,255,2
 .home figcaption{font:700 20px/1.1 "Barlow Condensed",sans-serif;max-width:12em}
 .home p{margin:0;color:var(--soft);flex:1 1 14em}
 @media(max-width:600px){nav .arms{display:none}.home img{height:72px}}
-.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
-.pl{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;border-left:4px solid var(--blue)}
-.pl .no{font:800 38px/1 "Barlow Condensed",sans-serif;color:var(--blue);min-width:1.4em;text-align:center;font-variant-numeric:tabular-nums}
-.pl b{display:block;font:700 21px/1.1 "Barlow Condensed",sans-serif}
-.pl span{font-size:14px;color:var(--soft)}
+.roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pl{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 10px;border-left:3px solid var(--blue)}
+.pl .no{font:800 20px/1 "Barlow Condensed",sans-serif;color:var(--blue);text-align:center;font-variant-numeric:tabular-nums}
+.pl b{font:700 16px/1.15 "Barlow Condensed",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl span{font-size:13px;color:var(--soft);white-space:nowrap}
+@media(max-width:420px){.roster{grid-template-columns:1fr}}
 footer{background:#050a06;color:#e2f5e2;border-top:4px solid var(--blue)}
 footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:24px}
 footer a{display:block;padding:6px 0;text-decoration:none}
@@ -217,6 +218,11 @@ footer a:hover{text-decoration:underline}
     <div>
       <div class="head"><h2>Naša sezona</h2><span class="note">Prvenstvo BiH 2026/27</span></div>
       <div class="lead" id="season"></div>
+      <div id="tim" style="margin-top:22px">
+        <div class="head" style="margin-bottom:10px"><h3 style="font-size:26px">Tim 2026/27</h3><span class="note" id="rnote"></span></div>
+        <div class="roster" id="roster"></div>
+        <p class="note" id="staff" style="margin:8px 0 0"></p>
+      </div>
     </div>
   </div>
 </section>
@@ -230,14 +236,6 @@ footer a:hover{text-decoration:underline}
   </div>
 </section>
 
-<section class="band" id="tim">
-  <div class="wrap">
-    <div class="head"><h2>Tim 2026/27</h2><span class="note" id="rnote"></span></div>
-    <div class="roster" id="roster"></div>
-    <p class="note" id="staff"></p>
-    <p class="note">Pozicije, visine i statistika igrača biće dodani kad ih potvrdi klub ili zvanična statistika lige. <a href="https://basket.ba/prvenstvo/statistika/">Statistika lige (basket.ba)</a></p>
-  </div>
-</section>
 
 <section class="band eb">
   <div class="wrap">
@@ -338,7 +336,7 @@ const start=D=>{
   /* roster */
   const R=D.roster;
   if(R&&R.players&&R.players.length){
-    document.getElementById("roster").innerHTML=[...R.players].sort((a,b)=>a.number-b.number).map(p=>`<article class="pl"><div class="no">${esc(p.number)}</div><div><b>${esc(p.name)}</b><span>${p.age?esc(p.age)+" god.":"&nbsp;"}</span></div></article>`).join("");
+    document.getElementById("roster").innerHTML=[...R.players].sort((a,b)=>a.number-b.number).map(p=>`<article class="pl"><div class="no">${esc(p.number)}</div><b title="${esc(p.name)}">${esc(p.name)}</b><span>${p.age?esc(p.age)+" g.":""}</span></article>`).join("");
     const x=pd(R.as_of);
     document.getElementById("rnote").innerHTML=`Izvor: <a href="${esc(R.source_url)}">${esc(R.source)}</a>, stanje ${x.getDate()}. ${x.getMonth()+1}. ${x.getFullYear()}.`;
     if(R.staff&&R.staff.length)document.getElementById("staff").textContent="Stručni štab: "+R.staff.join(", ")+".";
