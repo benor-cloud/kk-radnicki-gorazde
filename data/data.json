@@ -2036,5 +2036,9 @@
   "LEO": "assets/teams/LEO.webp"
  },
  "sponsors": [],
- "school": null
+ "youth": {
+  "teams": [],
+  "events": [],
+  "school": null
+ }
 }

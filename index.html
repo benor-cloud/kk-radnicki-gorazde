@@ -207,7 +207,7 @@ footer a:hover{text-decoration:underline}
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/logo.webp" alt="Grb KK Radnički Goražde"><span>KK Radnički Goražde</span></a>
     <div class="links">
-      <a href="#utakmice">Utakmice</a><a href="#tabela">Tabela</a><a href="#vijesti">Vijesti</a><a href="#tim">Tim</a><a href="#statistika">Statistika</a><a href="#klub">Klub</a>
+      <a href="#utakmice">Utakmice</a><a href="#tabela">Tabela</a><a href="#vijesti">Vijesti</a><a href="#tim">Tim</a><a href="#statistika">Statistika</a><a href="mladi.html">Mladi</a><a href="#klub">Klub</a>
     </div>
     <a class="arms" href="#klub" aria-label="Grbovi Grada Goražda i Bosansko-podrinjskog kantona"><img src="assets/grb-gorazde.webp" alt="" width="22" height="30"><img src="assets/grb-bpk.webp" alt="" width="22" height="30"></a>
   </div>
@@ -290,13 +290,6 @@ footer a:hover{text-decoration:underline}
       <a class="c" href="https://basketball.eurobasket.com/"><h3>Eurobasket.com</h3><p>Rang liste i statistika evropske košarke.</p></a>
       <a class="c" href="https://basket.ba/prvenstvo/"><h3>KSBiH takmičenja</h3><p>Zvanične stranice takmičenja na basket.ba.</p></a>
     </div>
-  </div>
-</section>
-
-<section class="band" id="skola" hidden style="background:var(--card)">
-  <div class="wrap">
-    <div class="head"><h2>Škola košarke</h2></div>
-    <div id="schoolbody"></div>
   </div>
 </section>
 
@@ -422,12 +415,7 @@ const start=D=>{
     drawP();
     if(R.stats_note)document.getElementById("psnote").textContent=R.stats_note;
   }else{document.getElementById("statistika").hidden=true}
-  /* school + sponsors (samo ako klub pošalje podatke) */
-  const S=D.school;
-  if(S&&S.groups&&S.groups.length){
-    document.getElementById("schoolbody").innerHTML=`${S.intro?`<p style="max-width:70ch">${esc(S.intro)}</p>`:""}<div class="school">${S.groups.map(g=>`<div class="lcat"><h3>${esc(g.name)}</h3>${(g.times||[]).map(t=>`<p>${esc(t)}</p>`).join("")}${g.coach?`<p class="note">Trener: ${esc(g.coach)}</p>`:""}</div>`).join("")}</div>${S.place?`<p>Mjesto: ${esc(S.place)}</p>`:""}${S.price?`<p>Članarina: ${esc(S.price)}</p>`:""}${S.contact?`<p><b>Upis:</b> ${esc(S.contact)}</p>`:""}`;
-    document.getElementById("skola").hidden=false;
-  }
+  /* sponsors (samo ako klub pošalje podatke) */
   const SP=D.sponsors||[];
   if(SP.length){
     document.getElementById("spons").innerHTML=SP.map(p=>{const inner=p.logo?`<img src="${esc(p.logo)}" alt="${esc(p.name)}">`:esc(p.name);return p.url?`<a href="${esc(p.url)}" title="${esc(p.name)}">${inner}</a>`:`<div title="${esc(p.name)}">${inner}</div>`}).join("");
