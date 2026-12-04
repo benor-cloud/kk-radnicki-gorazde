@@ -1983,6 +1983,7 @@
    {
     "number": 4,
     "name": "Joseph Yesufu",
+    "photo": "assets/players/yesufu.webp",
     "age": null,
     "position": "",
     "height": null,
@@ -1994,6 +1995,7 @@
    {
     "number": 1,
     "name": "Joey Niesman",
+    "photo": "assets/players/niesman.webp",
     "age": null,
     "position": "Bek",
     "height": null,
