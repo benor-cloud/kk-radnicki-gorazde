@@ -175,6 +175,24 @@ nav .arms{margin-left:6px;padding-left:12px;border-left:1px solid rgba(255,255,2
 .pl span{display:block;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pl abbr{text-decoration:none;color:var(--blue)}
 .pn{min-width:0}
+#staff .sf,.pl{cursor:pointer}.pl:hover,.pl:focus-visible{border-color:var(--blue);outline:none;box-shadow:0 0 0 2px rgba(35,132,58,.25)}#staff .sf:hover b,#staff .sf:focus-visible b{text-decoration:underline}#staff .sf:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
+#pdlg{border:0;padding:0;border-radius:16px;width:min(92vw,420px);max-height:92vh;overflow:auto;background:var(--bg,#fff);color:inherit;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#pdlg::backdrop{background:rgba(3,8,4,.72)}
+#pdlg .x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:2}
+#pdlg .pic{position:relative;background:#050a06;aspect-ratio:1/1}
+#pdlg .pic img{width:100%;height:100%;object-fit:cover;display:block}
+#pdlg .pic .bn{position:absolute;left:14px;bottom:10px;font:800 56px/1 "Barlow Condensed",sans-serif;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+#pdlg .pic.np{aspect-ratio:auto;height:120px}
+#pdlg .bd{padding:16px 20px 20px}
+#pdlg h3{font-size:30px;margin:0 0 2px}
+#pdlg .sub{color:var(--soft);font-size:14px;margin:0 0 12px}
+#pdlg dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:15px}
+#pdlg dt{color:var(--soft)}#pdlg dd{margin:0;font-weight:600}
+#pdlg h4{margin:16px 0 8px;font:700 13px/1 Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+#pdlg .st{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}
+#pdlg .st div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 2px}
+#pdlg .st b{display:block;font:800 22px/1 "Barlow Condensed",sans-serif}#pdlg .st span{font-size:11px;color:var(--soft)}
+
 #staff .sf{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}#staff .sf img{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid var(--blue)}
 .pl.ph{grid-template-columns:2.2em 40px minmax(0,1fr)}.pl .ph{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid var(--blue);display:block}
 @media(max-width:420px){.roster{grid-template-columns:1fr}}
@@ -308,6 +326,8 @@ nav .lang{display:flex;margin-left:10px;border:1px solid rgba(255,255,255,.25);b
   </div>
 </section>
 
+<dialog id="pdlg" aria-labelledby="pdn"><button type="button" class="x" id="pdx" aria-label="Zatvori">×</button><div id="pdc"></div></dialog>
+
 <footer class="slim">
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/logo.webp" alt="">KK Radnički Goražde</a>
@@ -387,10 +407,28 @@ const start=D=>{
   /* roster */
   const R=D.roster;
   if(R&&R.players&&R.players.length){
-    document.getElementById("roster").innerHTML=[...R.players].sort((a,b)=>(a.number??999)-(b.number??999)).map(p=>`<article class="pl${p.photo?" ph":""}"><div class="no">${p.number==null?"–":esc(p.number)}</div>${p.photo?`<img class="ph" src="${esc(p.photo)}" alt="" loading="lazy" width="40" height="40">`:""}<div class="pn"><b title="${esc(p.name)}" data-nt>${esc(p.name)}${p.captain?` <abbr title="${t("Kapiten")}">(${EN?"C":"K"})</abbr>`:""}</b><span>${[t(p.position||""),p.height?p.height+" cm":"",p.nationality].filter(Boolean).map(esc).join(" · ")}</span></div></article>`).join("");
+    document.getElementById("roster").innerHTML=[...R.players].sort((a,b)=>(a.number??999)-(b.number??999)).map(p=>`<article class="pl${p.photo?" ph":""}" role="button" tabindex="0" data-pi="${R.players.indexOf(p)}" aria-haspopup="dialog"><div class="no">${p.number==null?"–":esc(p.number)}</div>${p.photo?`<img class="ph" src="${esc(p.photo)}" alt="" loading="lazy" width="40" height="40">`:""}<div class="pn"><b title="${esc(p.name)}" data-nt>${esc(p.name)}${p.captain?` <abbr title="${t("Kapiten")}">(${EN?"C":"K"})</abbr>`:""}</b><span>${[t(p.position||""),p.height?p.height+" cm":"",p.nationality].filter(Boolean).map(esc).join(" · ")}</span></div></article>`).join("");
     const x=pd(R.as_of);
     
-    if(R.staff&&R.staff.length)document.getElementById("staff").innerHTML=esc(t("Stručni štab:"))+" "+R.staff.map(x=>{const o=typeof x==="string"?{name:x}:x;return `<span class="sf" data-nt>${o.photo?`<img src="${esc(o.photo)}" alt="" loading="lazy" width="28" height="28">`:""}${esc(o.name)}</span>`}).join(", ")+".";
+    if(R.staff&&R.staff.length)document.getElementById("staff").innerHTML=esc(t("Stručni štab:"))+" "+R.staff.map(x=>{const o=typeof x==="string"?{name:x}:x;return `<span class="sf" data-nt role="button" tabindex="0" data-si="${R.staff.indexOf(x)}" aria-haspopup="dialog">${o.photo?`<img src="${esc(o.photo)}" alt="" loading="lazy" width="28" height="28">`:""}<b style="font-weight:inherit">${esc(o.name)}</b></span>`}).join(", ")+".";
+    /* prozor s podacima o igraču / članu štaba */
+    const dlg=document.getElementById("pdlg"),pdc=document.getElementById("pdc");
+    const big=ph=>ph?ph.replace(/\.webp$/,"-lg.webp"):"";
+    const fd1=v=>v==null?"–":Number(v).toFixed(1);
+    const bornF=b=>{if(!b)return "";const x=pd(b);return EN?`${x.getDate()} ${MG[x.getMonth()]} ${x.getFullYear()}`:`${x.getDate()}. ${MG[x.getMonth()]} ${x.getFullYear()}.`};
+    const open=html=>{pdc.innerHTML=html;const im=pdc.querySelector(".pic img");if(im)im.onerror=()=>{if(im.dataset.fb){im.remove();return}im.dataset.fb=1;im.src=im.dataset.small};if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")};
+    const pic=(ph,no)=>ph?`<div class="pic"><img src="${esc(big(ph))}" data-small="${esc(ph)}" alt="">${no!=null?`<span class="bn">${esc(no)}</span>`:""}</div>`:`<div class="pic np">${no!=null?`<span class="bn">${esc(no)}</span>`:""}</div>`;
+    const showP=p=>{
+      const rows=[[t("Pozicija"),t(p.position||"")],[t("Visina"),p.height?p.height+" cm":""],[t("Nacionalnost"),p.nationality],[t("Godine"),p.age],[t("Rođen"),bornF(p.born)]].filter(r=>r[1]!=null&&r[1]!=="");
+      const S=p.stats;
+      open(`${pic(p.photo,p.number)}<div class="bd"><h3 id="pdn" data-nt>${esc(p.name)}</h3><p class="sub">${p.number!=null?"#"+esc(p.number)+" · ":""}KK Radnički Goražde${p.captain?" · "+t("Kapiten"):""}</p>${rows.length?`<dl>${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>`:""}${S?`<h4>${esc(t("Prosjek po utakmici"))} · ${esc(D.season)}</h4><div class="st"><div><b>${S.games??"–"}</b><span>${t("Ut.")}</span></div><div><b>${fd1(S.minutes)}</b><span>Min</span></div><div><b>${fd1(S.points)}</b><span>${t("Poe.")}</span></div><div><b>${fd1(S.rebounds)}</b><span>${t("Sk.")}</span></div><div><b>${fd1(S.assists)}</b><span>${t("As.")}</span></div></div>`:""}</div>`)};
+    const showS=x=>{const o=typeof x==="string"?{name:x}:x;
+      open(`${pic(o.photo,null)}<div class="bd"><h3 id="pdn" data-nt>${esc(o.name)}</h3><p class="sub">${esc(o.role?t(o.role):t("Stručni štab"))} · KK Radnički Goražde</p></div>`)};
+    const act=e=>{const el=e.target.closest("[data-pi],[data-si]");if(!el)return;if(e.type==="keydown"){if(e.key!=="Enter"&&e.key!==" ")return;e.preventDefault()}
+      if(el.dataset.pi!=null)showP(R.players[+el.dataset.pi]);else showS(R.staff[+el.dataset.si])};
+    for(const id of ["roster","staff"]){const c=document.getElementById(id);c.addEventListener("click",act);c.addEventListener("keydown",act)}
+    document.getElementById("pdx").addEventListener("click",()=>dlg.close());
+    dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
   }else{document.getElementById("roster").innerHTML=`<p class="note">${t("Spisak igrača uskoro.")}</p>`}
   /* player stats */
   if(R&&R.players&&R.players.length){

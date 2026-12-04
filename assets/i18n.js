@@ -62,6 +62,8 @@
     "Prosjek po utakmici": "Average per game", "Postignuto": "Scored", "Primljeno": "Conceded",
     "Rezultati po kolima": "Results by round", "Kapiten": "Captain",
     "Stručni štab:": "Coaching staff:", "Spisak igrača uskoro.": "Roster coming soon.",
+    "Pozicija": "Position", "Visina": "Height", "Nacionalnost": "Nationality", "Godine": "Age", "Rođen": "Born",
+    "Stručni štab": "Coaching staff", "Zatvori": "Close",
     "Bek": "Guard", "Krilo": "Forward", "Centar": "Center", "Krilni centar": "Power forward", "Plejmejker": "Point guard",
     // škola košarke
     "Škola košarke · KK Radnički Goražde": "Basketball school · KK Radnički Goražde",
