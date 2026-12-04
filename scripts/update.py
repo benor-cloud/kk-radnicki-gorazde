@@ -410,7 +410,7 @@ def main():
         "teams": TEAMS, "games": uniq, "standings": standings, "news": nw,
         "roster": old.get("roster"),  # ručno
         "sponsors": old.get("sponsors", []),  # ručno, podaci od kluba
-        "youth": old.get("youth"),  # ručno, podaci od kluba (stranica mladi.html)
+        "youth": old.get("youth"),  # ručno, podaci od kluba (stranica skola-kosarke.html)
         "logos": lg,  # unosi se ručno iz navedenog izvora
     }
     def core(d):
