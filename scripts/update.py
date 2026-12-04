@@ -269,28 +269,18 @@ def news(old_items):
     return sorted(cur, key=lambda n: n["date"], reverse=True)[:12]
 
 
+# Pravilo kluba: ako grb nije provjeren, ne stavlja se nikakav (ni tuđi) grb.
+# Samo ovi grbovi su ručno provjereni (4. 12. 2026). Skripta NE preuzima nove grbove sama;
+# novi klub dobija grb tek kad se ručno provjeri i doda ovdje i u assets/teams/.
+VERIFIED_LOGOS = {"SLA", "SIR", "DRI", "MLA", "SLO", "ZRI", "PRO", "BOR", "ORL", "BAS", "IGM", "LEO"}
+
+
 def logos():
-    """Preuzima grbove protivnika sa sportdc.net (jednom; postojeći se ne diraju)."""
-    LOGO_DIR.mkdir(parents=True, exist_ok=True)
     have = {}
-    for code, cid in CLUB_IDS.items():
-        existing = list(LOGO_DIR.glob(code + ".*"))
-        if existing:
-            have[code] = "assets/teams/" + existing[0].name
-            continue
-        try:
-            r = requests.get(f"https://sportdc.net/img/club/{cid}/500", headers=UA, timeout=30)
-            r.raise_for_status()
-            ctype = r.headers.get("content-type", "")
-            ext = {"image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif",
-                   "image/svg+xml": "svg"}.get(ctype.split(";")[0].strip())
-            if not ext or len(r.content) < 300:
-                print("logo skip", code, ctype, len(r.content))
-                continue
-            (LOGO_DIR / f"{code}.{ext}").write_bytes(r.content)
-            have[code] = f"assets/teams/{code}.{ext}"
-        except Exception as e:  # noqa: BLE001
-            print("logo failed", code, e)
+    for code in sorted(VERIFIED_LOGOS):
+        f = list(LOGO_DIR.glob(code + ".*"))
+        if code in TEAMS and f:
+            have[code] = "assets/teams/" + f[0].name
     return have
 
 
