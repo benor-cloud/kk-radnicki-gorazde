@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T14:23+01:00",
+ "updated": "2026-12-04T22:03+01:00",
  "source": "sportdc.net",
  "league_url": "https://sportdc.net/league/6625-prvenstvo-bih",
  "season": "2026/27",
@@ -531,8 +531,8 @@
    "time": "19:00",
    "home": "SLO",
    "away": "LEO",
-   "home_score": null,
-   "away_score": null
+   "home_score": 100,
+   "away_score": 71
   },
   {
    "round": 9,
@@ -1662,6 +1662,15 @@
  ],
  "standings": [
   {
+   "team": "SLO",
+   "played": 8,
+   "won": 6,
+   "lost": 2,
+   "points_for": 712,
+   "points_against": 596,
+   "points": 14
+  },
+  {
    "team": "SIR",
    "played": 8,
    "won": 6,
@@ -1677,6 +1686,15 @@
    "lost": 2,
    "points_for": 622,
    "points_against": 585,
+   "points": 14
+  },
+  {
+   "team": "LEO",
+   "played": 9,
+   "won": 5,
+   "lost": 4,
+   "points_for": 637,
+   "points_against": 699,
    "points": 14
   },
   {
@@ -1714,24 +1732,6 @@
    "points_for": 673,
    "points_against": 657,
    "points": 13
-  },
-  {
-   "team": "LEO",
-   "played": 8,
-   "won": 5,
-   "lost": 3,
-   "points_for": 566,
-   "points_against": 599,
-   "points": 13
-  },
-  {
-   "team": "SLO",
-   "played": 7,
-   "won": 5,
-   "lost": 2,
-   "points_for": 612,
-   "points_against": 525,
-   "points": 12
   },
   {
    "team": "ZRI",
@@ -2021,24 +2021,24 @@
   ],
   "stats_note": "Prosjek po utakmici, Prvenstvo BiH 2026/27, Flashscore (stanje 4. 12. 2026). Kapiten: meridiansport.ba."
  },
- "logos": {
-  "SLA": "assets/teams/SLA.webp",
-  "SIR": "assets/teams/SIR.webp",
-  "DRI": "assets/teams/DRI.webp",
-  "MLA": "assets/teams/MLA.webp",
-  "SLO": "assets/teams/SLO.webp",
-  "ZRI": "assets/teams/ZRI.webp",
-  "PRO": "assets/teams/PRO.webp",
-  "BOR": "assets/teams/BOR.webp",
-  "ORL": "assets/teams/ORL.webp",
-  "BAS": "assets/teams/BAS.webp",
-  "IGM": "assets/teams/IGM.webp",
-  "LEO": "assets/teams/LEO.webp"
- },
  "sponsors": [],
  "youth": {
   "teams": [],
   "events": [],
   "school": null
+ },
+ "logos": {
+  "BAS": "assets/teams/BAS.webp",
+  "BOR": "assets/teams/BOR.webp",
+  "DRI": "assets/teams/DRI.webp",
+  "IGM": "assets/teams/IGM.webp",
+  "LEO": "assets/teams/LEO.webp",
+  "MLA": "assets/teams/MLA.webp",
+  "ORL": "assets/teams/ORL.webp",
+  "PRO": "assets/teams/PRO.webp",
+  "SIR": "assets/teams/SIR.webp",
+  "SLA": "assets/teams/SLA.webp",
+  "SLO": "assets/teams/SLO.webp",
+  "ZRI": "assets/teams/ZRI.webp"
  }
 }
