@@ -194,6 +194,52 @@ nav .arms{margin-left:6px;padding-left:12px;border-left:1px solid rgba(255,255,2
 #pdlg .st div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 2px}
 #pdlg .st b{display:block;font:800 22px/1 "Barlow Condensed",sans-serif}#pdlg .st span{font-size:11px;color:var(--soft)}
 
+/* kartica igrača (po uzoru na FIBA profil) */
+#pdlg.wide{width:min(94vw,900px);background:var(--bg)}
+#pdlg .pc-top{position:relative;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);background:radial-gradient(120% 140% at 0% 100%,#1a5a2a 0%,#0b1f10 45%,#050806 100%);color:#fff;overflow:hidden}
+#pdlg .pc-top::before{content:"";position:absolute;right:-120px;top:-160px;width:420px;height:420px;border:3px solid rgba(255,255,255,.06);border-radius:50%}
+#pdlg .pc-top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--blue) 0 70%,var(--red) 70% 88%,var(--gold) 88%)}
+#pdlg .pc-ph{position:relative;align-self:stretch;min-height:260px;display:flex;align-items:flex-end;justify-content:center}
+#pdlg .pc-ph img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block;position:absolute;inset:0;-webkit-mask-image:linear-gradient(90deg,#000 75%,transparent);mask-image:linear-gradient(90deg,#000 75%,transparent)}
+#pdlg .pc-ph .ini{font:800 110px/1 "Barlow Condensed",sans-serif;color:rgba(255,255,255,.12);align-self:center}
+#pdlg .pc-id{position:relative;padding:26px 26px 22px 10px;display:grid;align-content:end;gap:4px;z-index:1}
+#pdlg .pc-no{font:800 clamp(64px,9vw,104px)/.85 "Barlow Condensed",sans-serif;color:transparent;-webkit-text-stroke:2px var(--sky);opacity:.9}
+#pdlg .pc-fn{font:600 clamp(20px,2.4vw,26px)/1.1 "Barlow Condensed",sans-serif;color:#cfe8d3}
+#pdlg .pc-ln{font:800 clamp(36px,5.4vw,58px)/.95 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:-.01em;margin:0}
+#pdlg .pc-club{display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:600;font-size:15px;color:#e2f5e2}
+#pdlg .pc-club img{width:26px;height:26px}
+#pdlg .pc-cap{background:var(--gold);color:#1d1503;font:700 12px/1 Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:99px}
+#pdlg .pc-bio{grid-column:1/-1;position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0;background:rgba(5,10,6,.82);border-top:1px solid rgba(255,255,255,.12);margin-bottom:4px}
+#pdlg .pc-bio div{padding:12px 18px;box-shadow:inset -1px 0 rgba(255,255,255,.12),inset 0 -1px rgba(255,255,255,.12)}
+#pdlg .pc-bio span{display:block;font:600 11px/1.2 Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9dc4a3}
+#pdlg .pc-bio b{display:block;font:700 19px/1.25 "Barlow Condensed",sans-serif;margin-top:2px}
+#pdlg .pc-bd{padding:20px clamp(16px,3vw,28px) 26px;display:grid;gap:22px}
+#pdlg .pc-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 10px;font:800 24px/1 "Barlow Condensed",sans-serif}
+#pdlg .pc-h small{font:600 13px/1.2 Barlow,sans-serif;color:var(--soft)}
+#pdlg .pc-st{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#pdlg .pc-st div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 6px 10px;text-align:center;border-top:3px solid var(--blue)}
+#pdlg .pc-st div:first-child{border-top-color:var(--red)}
+#pdlg .pc-st b{display:block;font:800 clamp(26px,3.6vw,36px)/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+#pdlg .pc-st span{font:600 11px/1.2 Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+#pdlg .pc-tb{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+#pdlg .pc-tb+.pc-tb{margin-top:10px}
+#pdlg .pc-tb table{font-size:14px}
+#pdlg .pc-tb caption{text-align:left;padding:10px 12px 4px;font:700 12px/1 Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+#pdlg .pc-tb th,#pdlg .pc-tb td{padding:8px 10px}
+#pdlg .pc-tb th:nth-child(-n+3),#pdlg .pc-tb td:nth-child(-n+3){text-align:left;width:auto}
+#pdlg .pc-tb td:nth-child(2){white-space:normal;min-width:12em}
+#pdlg .pc-tb tr.cur td{font-weight:700;background:color-mix(in srgb,var(--blue) 12%,transparent)}
+#pdlg .pc-tb tr.tot td{font-weight:700;color:var(--soft)}
+#pdlg .pc-tb tbody tr:last-child td{border-bottom:0}
+#pdlg .pc-ph-strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin;overscroll-behavior-x:contain}
+#pdlg .pc-ph-strip button{all:unset;cursor:pointer;flex:0 0 clamp(150px,30%,220px);aspect-ratio:4/5;border-radius:10px;overflow:hidden;scroll-snap-align:start;background:#0b140d;position:relative}
+#pdlg .pc-ph-strip button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#pdlg .pc-ph-strip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+#pdlg .pc-ph-strip button:hover img{transform:scale(1.05)}
+#pdlg .pc-ph-strip .dt{position:absolute;left:0;right:0;bottom:0;padding:20px 8px 6px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:12px}
+@media(max-width:640px){#pdlg .pc-top{grid-template-columns:1fr}#pdlg .pc-ph{min-height:0;aspect-ratio:1/1;max-height:52vh}#pdlg .pc-ph img{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}#pdlg .pc-id{margin-top:-90px;padding:0 18px 18px}#pdlg .pc-no{font-size:64px}#pdlg .pc-st{grid-template-columns:repeat(3,minmax(0,1fr))}#pdlg .pc-bio{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html.bos #pdlg .pc-no{-webkit-text-stroke:0;color:var(--sky)}
+
 #staff .sf{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}#staff .sf img{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid var(--blue)}
 .pl.ph{grid-template-columns:2.2em 40px minmax(0,1fr)}.pl .ph{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid var(--blue);display:block}
 @media(max-width:420px){.roster{grid-template-columns:1fr}}
@@ -210,9 +256,6 @@ nav .arms{margin-left:6px;padding-left:12px;border-left:1px solid rgba(255,255,2
 .sbopt .srcl{margin-left:8px}
 .sbopt{flex-wrap:wrap}
 @media(max-width:600px){.cal{margin-left:0}}
-.spons{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;align-items:center}
-.spons a,.spons div{display:grid;place-items:center;min-height:96px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:#111;font-weight:600;text-align:center}
-.spons img{max-width:100%;max-height:70px;object-fit:contain}
 .school{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px}
 .school .lcat p{margin:4px 0}
 footer{background:#050a06;color:#e2f5e2;border-top:4px solid var(--blue)}
@@ -225,7 +268,7 @@ footer a:hover{text-decoration:underline}
 footer.slim{padding:14px max(5vw,16px)}footer.slim .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}footer.slim .brand{padding:0;font-size:1rem}footer.slim .brand img{height:28px;width:28px}footer.slim .loc{color:#9dc4a3;font-size:.82rem;padding:0;text-decoration:none}footer.slim .fl{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}footer.slim .pin{vertical-align:-2px;margin-right:4px}footer.slim .socs{display:inline-flex;align-items:center;gap:14px}footer.slim .soc{display:inline-flex}footer.slim .soc svg{display:block}footer.slim .sep{color:#6f9475}footer.slim a.loc:hover{text-decoration:underline;color:#e2f5e2}footer.slim .credit{margin-left:auto;font-size:.78rem;letter-spacing:.04em;color:#6f9475}
 nav .lang{display:flex;margin-left:10px;border:1px solid rgba(255,255,255,.25);border-radius:999px;overflow:hidden;flex:none}nav .lang button{background:none;border:0;color:#cfe8d3;font:700 12px/1 Barlow,sans-serif;letter-spacing:.06em;padding:7px 10px;cursor:pointer}nav .lang button[aria-pressed=true]{background:var(--blue);color:#fff}nav .lang button:hover{color:#fff}
 </style>
-<link rel="stylesheet" href="assets/motion.css?v=20261205c">
+<link rel="stylesheet" href="assets/motion.css?v=20261205d">
 </head>
 <body>
 <nav aria-label="Glavna navigacija">
@@ -316,7 +359,7 @@ nav .lang{display:flex;margin-left:10px;border:1px solid rgba(255,255,255,.25);b
   <div class="wrap">
     <div class="head"><h2>O klubu</h2></div>
     <div class="about">
-      <div class="atext"><p>KK Radnički Goražde je profesionalni košarkaški klub iz Goražda, osnovan 2010. godine.</p><p>Klub je počeo u drugom rangu takmičenja i postepeno se probijao prema vrhu. U sezoni 2023/24. osvojio je A1 ligu i 2024. godine izborio Prvenstvo Bosne i Hercegovine, najviši rang takmičenja.</p><p>Radnički je najuspješniji košarkaški klub u Goraždu. Domaće utakmice igra u Gradskoj dvorani „Mirsad Hurić”, a glavni sponzor kluba je <a href="https://pobjeda.com/" target="_blank" rel="noopener">Pobjeda-Rudet</a>.</p></div>
+      <div class="atext"><p>KK Radnički Goražde je profesionalni košarkaški klub iz Goražda, osnovan 2010. godine.</p><p>Klub je počeo u drugom rangu takmičenja i postepeno se probijao prema vrhu. U sezoni 2023/24. osvojio je A1 ligu i 2024. godine izborio Prvenstvo Bosne i Hercegovine, najviši rang takmičenja.</p><p>Radnički je najuspješniji košarkaški klub u Goraždu. Domaće utakmice igra u Gradskoj dvorani „Mirsad Hurić”, a glavni sponzori kluba su <a href="https://pobjeda.com/" target="_blank" rel="noopener">Pobjeda-Rudet</a> i <a href="https://www.ginex.com.ba/" target="_blank" rel="noopener">UNIS Ginex</a>.</p></div>
       <div class="hon"><h3>Uspjesi</h3><ul><li>Prvak A1 lige 2023/24.</li><li>Prvak regularnog dijela A1 lige, Grupa Jug, 2024.</li><li>Drugo mjesto u regularnom dijelu A1 lige 2018.</li><li>Polufinale A1 lige 2018.</li></ul></div>
     </div>
     <div class="club">
@@ -332,12 +375,6 @@ nav .lang{display:flex;margin-left:10px;border:1px solid rgba(255,255,255,.25);b
   </div>
 </section>
 
-<section class="band" id="sponzori" hidden>
-  <div class="wrap">
-    <div class="head"><h2>Sponzori i partneri</h2></div>
-    <div class="spons" id="spons"></div>
-  </div>
-</section>
 
 <dialog id="pdlg" aria-labelledby="pdn"><button type="button" class="x" id="pdx" aria-label="Zatvori">×</button><div id="pdc"></div></dialog>
 
@@ -349,9 +386,10 @@ nav .lang{display:flex;margin-left:10px;border:1px solid rgba(255,255,255,.25);b
   </div>
 </footer>
 
-<script src="assets/i18n.js?v=20261205c"></script>
-<script src="assets/gallery.js?v=20261205c"></script>
-<script src="assets/motion.js?v=20261205c"></script>
+<script src="assets/i18n.js?v=20261205d"></script>
+<script src="assets/gallery.js?v=20261205d"></script>
+<script src="assets/sponsors.js?v=20261205d"></script>
+<script src="assets/motion.js?v=20261205d"></script>
 <script>
 {
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -431,12 +469,49 @@ const start=D=>{
     const big=ph=>ph?ph.replace(/\.webp$/,"-lg.webp"):"";
     const fd1=v=>v==null?"–":Number(v).toFixed(1);
     const bornF=b=>{if(!b)return "";const x=pd(b);return EN?`${x.getDate()} ${MG[x.getMonth()]} ${x.getFullYear()}`:`${x.getDate()}. ${MG[x.getMonth()]} ${x.getFullYear()}.`};
-    const open=html=>{pdc.innerHTML=html;const im=pdc.querySelector(".pic img");if(im)im.onerror=()=>{if(im.dataset.fb){im.remove();return}im.dataset.fb=1;im.src=im.dataset.small};if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")};
+    const open=(html,wide)=>{dlg.classList.toggle("wide",!!wide);pdc.innerHTML=html;const im=pdc.querySelector(".pic img,.pc-ph img");if(im)im.onerror=()=>{if(im.dataset.fb){im.remove();return}im.dataset.fb=1;im.src=im.dataset.small};if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")};
     const pic=(ph,no)=>ph?`<div class="pic"><img src="${esc(big(ph))}" data-small="${esc(ph)}" alt="">${no!=null?`<span class="bn">${esc(no)}</span>`:""}</div>`:`<div class="pic np">${no!=null?`<span class="bn">${esc(no)}</span>`:""}</div>`;
+    const NAT={BIH:["Bosna i Hercegovina","Bosnia and Herzegovina"],USA:["SAD","USA"],SRB:["Srbija","Serbia"],CRO:["Hrvatska","Croatia"],MNE:["Crna Gora","Montenegro"],SLO:["Slovenija","Slovenia"],MKD:["Sjeverna Makedonija","North Macedonia"],NGR:["Nigerija","Nigeria"],CAN:["Kanada","Canada"]};
+    const natF=c=>c?(NAT[c]?NAT[c][EN?1:0]:c):"";
+    const htF=h=>{if(!h)return "";if(!EN)return h+" cm";const i=Math.round(h/2.54);return `${h} cm / ${Math.floor(i/12)}′${i%12}″`};
+    const norm=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/gi,"dj").toLowerCase();
+    const nameParts=p=>norm(p.name).replace(/\b(jr|sr)\.?$/,"").trim().split(/\s+/);
+    /* objave iz galerije u kojima se igrač spominje (prezime; kad dva igrača dijele prezime, traži se i ime) + ručno navedene (p.gallery: [ID objave]) */
+    const playerPosts=(p,posts)=>{
+      const pp=nameParts(p),last=pp[pp.length-1],first=pp[0];
+      const shared=R.players.filter(q=>q!==p&&nameParts(q).slice(-1)[0]===last).length>0;
+      const re=new RegExp(`(^|[^a-z])${last}([^a-z]|$)`);
+      const ids=new Set((p.gallery||[]).map(String));
+      const out=[];posts.forEach((x,i)=>{const c=norm(x.caption);if(ids.has(String(x.id))||(last.length>2&&re.test(c)&&(!shared||c.includes(first))))out.push(i)});
+      return out};
     const showP=p=>{
-      const rows=[[t("Pozicija"),t(p.position||"")],[t("Visina"),p.height?p.height+" cm":""],[t("Nacionalnost"),p.nationality],[t("Godine"),p.age],[t("Rođen"),bornF(p.born)]].filter(r=>r[1]!=null&&r[1]!=="");
-      const S=p.stats;
-      open(`${pic(p.photo,p.number)}<div class="bd"><h3 id="pdn" data-nt>${esc(p.name)}</h3><p class="sub">${p.number!=null?"#"+esc(p.number)+" · ":""}KK Radnički Goražde${p.captain?" · "+t("Kapiten"):""}</p>${rows.length?`<dl>${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>`:""}${S?`<h4>${esc(t("Prosjek po utakmici"))} · ${esc(D.season)}</h4><div class="st"><div><b>${S.games??"–"}</b><span>${t("Ut.")}</span></div><div><b>${fd1(S.minutes)}</b><span>Min</span></div><div><b>${fd1(S.points)}</b><span>${t("Poe.")}</span></div><div><b>${fd1(S.rebounds)}</b><span>${t("Sk.")}</span></div><div><b>${fd1(S.assists)}</b><span>${t("As.")}</span></div></div>`:""}</div>`)};
+      const S=p.stats, parts=String(p.name).split(" "), jr=/^(jr|sr)\.?$/i.test(parts[parts.length-1]);
+      const ln=parts.slice(jr?-2:-1).join(" "), fn=parts.slice(0,jr?-2:-1).join(" ");
+      const bio=[[t("Datum rođenja"),bornF(p.born)],[t("Godine"),p.age],[t("Visina"),htF(p.height)],[t("Pozicija"),t(p.position||"")],[t("Nacionalnost"),natF(p.nationality)]].filter(r=>r[1]!=null&&r[1]!=="");
+      /* statistika karijere: tekuća sezona iz data.json + p.career (samo provjereni izvori, npr. FIBA) */
+      const club=[], nat=[];
+      if(S)club.push({cur:1,year:D.season,event:t("Prvenstvo BiH"),team:"Radnički Goražde",games:S.games,minutes:S.minutes,points:S.points,rebounds:S.rebounds,assists:S.assists});
+      for(const c of p.career||[])(c.type==="national"?nat:club).push(c);
+      const tbl=(cap,rows,showTeam)=>{if(!rows.length)return "";
+        const has=k=>rows.some(r=>r[k]!=null);const cols=[["games",t("Ut.")],["minutes","Min"],["points",t("Poe.")],["rebounds",t("Sk.")],["assists",t("As.")],["eff",t("Ef.")]].filter(c=>has(c[0]));
+        const cell=(k,v)=>v==null?"–":k==="games"?v:Number(v).toFixed(1);
+        return `<div class="pc-tb"><table><caption>${esc(cap)}</caption><thead><tr><th>${t("Sezona")}</th><th>${t("Takmičenje")}</th><th>${showTeam?t("Klub"):""}</th>${cols.map(c=>`<th>${esc(c[1])}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr class="${r.cur?"cur":""}"><td>${esc(r.year)}</td><td>${esc(r.event)}</td><td data-nt>${esc(showTeam?r.team||"":"")}</td>${cols.map(c=>`<td>${cell(c[0],r[c[0]])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`};
+      const career=tbl(t("Klupska takmičenja"),club,true)+tbl(t("Reprezentacija"),nat,false);
+      const photo=p.photo?`<img src="${esc(big(p.photo))}" data-small="${esc(p.photo)}" alt="">`:`<span class="ini" aria-hidden="true">${esc(p.number??(ln[0]||""))}</span>`;
+      open(`<article class="pc"><header class="pc-top"><div class="pc-ph">${photo}</div><div class="pc-id">${p.number!=null?`<div class="pc-no" aria-hidden="true">${esc(p.number)}</div>`:""}<div class="pc-fn" data-nt>${esc(fn)}</div><h3 class="pc-ln" id="pdn" data-nt>${esc(ln)}</h3><div class="pc-club"><img src="assets/logo.webp" alt="">KK Radnički Goražde${p.number!=null?` · #${esc(p.number)}`:""}${p.captain?` <span class="pc-cap">${t("Kapiten")}</span>`:""}</div></div>${bio.length?`<div class="pc-bio">${bio.map(r=>`<div><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join("")}</div>`:""}</header>
+<div class="pc-bd">${S?`<section><h4 class="pc-h">${t("Sezona")} ${esc(D.season)}<small>${t("Prosjek po utakmici")} · ${t("Prvenstvo BiH")}</small></h4><div class="pc-st st"><div><b>${fd1(S.points)}</b><span>${t("Poena")}</span></div><div><b>${fd1(S.rebounds)}</b><span>${t("Skokova")}</span></div><div><b>${fd1(S.assists)}</b><span>${t("Asistencija")}</span></div><div><b>${fd1(S.minutes)}</b><span>${t("Minuta")}</span></div><div><b>${S.games??"–"}</b><span>${t("Utakmica")}</span></div></div></section>`:""}
+${career?`<section><h4 class="pc-h">${t("Statistika karijere")}</h4>${career}</section>`:""}
+<section class="pc-gal" hidden><h4 class="pc-h">${t("Fotografije")}<small></small></h4><div class="pc-ph-strip"></div></section>
+${!S&&!career?`<p class="note" style="margin:0">${t("Statistika za ovog igrača još nije objavljena.")}</p>`:""}</div></article>`,true);
+      /* traka slika iz galerije (puni se kad stigne data/gallery.json) */
+      const G=window.GAL;if(!G)return;
+      G.ready.then(posts=>{const idx=playerPosts(p,posts||[]);const sec=pdc.querySelector(".pc-gal");if(!idx.length||!sec)return;
+        const items=[];for(const i of idx)posts[i].images.forEach((im,k)=>{if(!im.video||im.thumb)items.push([i,k,im,posts[i].date])});
+        if(!items.length)return;
+        sec.querySelector(".pc-ph-strip").innerHTML=items.map(([i,k,im,d])=>`<button type="button" data-g="${i}" data-k="${k}" aria-label="${esc(t("Otvori fotografiju"))}"><img src="${esc(im.thumb||im.src)}" alt="" loading="lazy">${d?`<span class="dt">${esc(bornF(d))}</span>`:""}</button>`).join("");
+        sec.querySelector("small").textContent=`${items.length} · ${t("Galerija")}`;
+        sec.hidden=false;
+        sec.addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b)G.open(+b.dataset.g,+b.dataset.k)})})};
     const showS=x=>{const o=typeof x==="string"?{name:x}:x;
       open(`${pic(o.photo,null)}<div class="bd"><h3 id="pdn" data-nt>${esc(o.name)}</h3><p class="sub">${esc(o.role?t(o.role):t("Stručni štab"))} · KK Radnički Goražde</p></div>`)};
     const act=e=>{const el=e.target.closest("[data-pi],[data-si]");if(!el)return;if(e.type==="keydown"){if(e.key!=="Enter"&&e.key!==" ")return;e.preventDefault()}
@@ -459,12 +534,6 @@ const start=D=>{
     drawP();
     document.getElementById("psnote").textContent=(EN?"Per-game averages, BiH Championship ":"Prosjek po utakmici, Prvenstvo BiH ")+D.season;
   }else{document.getElementById("statistika").hidden=true}
-  /* sponsors (samo ako klub pošalje podatke) */
-  const SP=D.sponsors||[];
-  if(SP.length){
-    document.getElementById("spons").innerHTML=SP.map(p=>{const inner=p.logo?`<img src="${esc(p.logo)}" alt="${esc(p.name)}">`:esc(p.name);return p.url?`<a href="${esc(p.url)}" title="${esc(p.name)}">${inner}</a>`:`<div title="${esc(p.name)}">${inner}</div>`}).join("");
-    document.getElementById("sponzori").hidden=false;
-  }
   /* news */
   const nl=document.getElementById("newslist");
   if(nl&&D.news&&D.news.length){nl.innerHTML=D.news.slice(0,8).map(n=>`<div class="item"><div class="thumb">${n.date?(x=>`${x.getDate()}.${x.getMonth()+1}.`)(pd(n.date)):""}</div><div><h3>${esc(n.title)}</h3></div></div>`).join("");nl.hidden=false;document.getElementById("newsempty").hidden=true}

@@ -68,8 +68,11 @@
   const open = (i, k = 0) => { ensureDlg(); cur = i; idx = k; draw(); dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", ""); };
   const badge = p => p.images.length > 1 ? `<span class="gbadge">1/${p.images.length}</span>` : p.images[0].video ? `<span class="gbadge">▶</span>` : "";
 
-  fetch("data/gallery.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null).then(G => {
-    P = (G && G.posts || []).filter(p => p.images && p.images.length);
+  // drugi skriptovi (npr. kartica igrača) čitaju objave preko window.GAL.ready i otvaraju ih s GAL.open(i, k)
+  const ready = fetch("data/gallery.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null)
+    .then(G => (P = (G && G.posts || []).filter(p => p.images && p.images.length)));
+  window.GAL = { ready, open: (i, k) => { if (P[i]) open(i, k || 0); } };
+  ready.then(() => {
     if (P.length) for (const a of document.querySelectorAll("[data-gal]")) a.hidden = false;
     const recent = document.getElementById("recent");
     if (recent && P.length) {
