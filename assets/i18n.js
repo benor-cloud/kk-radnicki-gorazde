@@ -138,6 +138,9 @@
     html.bos .links a{padding:10px 8px;font-size:15px}html.bos nav .brand span{font-size:19px}`;
   document.head.appendChild(st);
   if (L === "bos") document.documentElement.classList.add("bos");
+  // Wikipedia u podnožju: EN -> engleski članak; BS i bosančica -> bosanski članak kad postoji (WIKI_BS), inače engleski
+  const WIKI_BS = "";
+  if (L !== "en" && WIKI_BS) for (const a of document.querySelectorAll("a[data-wiki]")) a.href = WIKI_BS;
   if (L !== "en") return;
 
   // statični tekst
