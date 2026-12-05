@@ -1,5 +1,5 @@
 /* Sponzori: traka iznad podnožja na svim stranicama. Podaci su u data/data.json "sponsors" (ručno, samo od kluba):
-   [{ "name": "...", "url": "https://...", "logo": "assets/sponsors/ime.svg", "tier": "main" | "partner" }]
+   [{ "name": "..." (može i bez naziva), "url": "https://...", "logo": "assets/sponsors/ime.svg", "tier": "main" | "partner" }]
    Glavni sponzori (tier "main") stoje fiksno, ostali se vrte u traci. Logo se prikazuje u jednoj boji (maska),
    pa treba fajl s providnom pozadinom (SVG ili PNG). Bez logoa ispisuje se naziv. Bez sponzora traka se ne prikazuje. */
 (() => {
@@ -33,11 +33,12 @@
   document.head.appendChild(css);
 
   const item = s => {
-    const inner = s.logo ? `<span class="sp-lg" data-src="${esc(s.logo)}" style="--m:url('${esc(s.logo)}')" role="img" aria-label="${esc(s.name)}"></span>` : `<span class="sp-wm" data-nt>${esc(s.name)}</span>`;
-    return s.url ? `<a class="sp" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.name)}">${inner}</a>` : `<span class="sp" title="${esc(s.name)}">${inner}</span>`;
+    const nm = s.name || t("Sponzor");
+    const inner = s.logo ? `<span class="sp-lg" data-src="${esc(s.logo)}" style="--m:url('${esc(s.logo)}')" role="img" aria-label="${esc(nm)}"></span>` : `<span class="sp-wm" data-nt>${esc(nm)}</span>`;
+    return s.url ? `<a class="sp" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(nm)}">${inner}</a>` : `<span class="sp" title="${esc(nm)}">${inner}</span>`;
   };
   fetch("data/data.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null).then(D => {
-    const SP = (D && D.sponsors || []).filter(s => s && s.name);
+    const SP = (D && D.sponsors || []).filter(s => s && (s.name || s.logo));
     if (!SP.length) return;
     const main = SP.filter(s => s.tier === "main"), rest = SP.filter(s => s.tier !== "main");
     const band = document.createElement("section");

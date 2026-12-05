@@ -69,7 +69,7 @@
     "Statistika karijere": "Career stats", "Klupska takmičenja": "Club competitions", "Reprezentacija": "National team",
     "Fotografije": "Photos", "Otvori fotografiju": "Open photo",
     "Statistika za ovog igrača još nije objavljena.": "Stats for this player have not been published yet.",
-    "Glavni sponzor": "Main sponsor", "Glavni sponzori": "Main sponsors",
+    "Glavni sponzor": "Main sponsor", "Sponzor": "Sponsor", "Glavni sponzori": "Main sponsors",
     "Galerija": "Gallery", "Zadnje objave": "Latest posts", "Cijela galerija": "Full gallery",
     "Galerija · KK Radnički Goražde": "Gallery · KK Radnički Goražde",
     "Zadnje objave i fotografije kluba.": "The club's latest posts and photos.",
