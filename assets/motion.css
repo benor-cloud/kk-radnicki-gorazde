@@ -1,0 +1,104 @@
+/* Pokret i interakcije. Sve animacije samo kad korisnik nije uključio „smanji pokret“. */
+
+/* traka napretka skrolanja ispod menija */
+#sprog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--gold));z-index:6;pointer-events:none}
+
+/* meni koji se smanjuje pri skrolanju */
+nav .wrap,nav .brand img{transition:padding .25s ease,width .25s ease,height .25s ease}
+nav{transition:box-shadow .25s ease,background-color .25s ease}
+nav.scrolled{box-shadow:0 6px 24px rgba(0,0,0,.35);background:rgba(5,10,6,.92);backdrop-filter:saturate(1.4) blur(8px)}
+nav.scrolled .wrap{padding-top:4px;padding-bottom:4px}
+nav.scrolled .brand img{width:34px;height:34px}
+.links a{position:relative}
+.links a::after{content:"";position:absolute;left:12px;right:12px;bottom:5px;height:2px;border-radius:2px;background:var(--gold);transform:scaleX(0);transition:transform .25s ease}
+.links a:hover::after,.links a.on::after,.links a[aria-current=page]::after{transform:scaleX(1)}
+
+/* dugme „na vrh“ */
+#totop{position:fixed;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s;z-index:4}
+#totop.show{opacity:1;transform:none;pointer-events:auto}
+
+/* skeleton dok se podaci učitavaju */
+.sk{background:linear-gradient(90deg,var(--card) 25%,color-mix(in srgb,var(--line) 70%,var(--card)) 50%,var(--card) 75%);background-size:200% 100%;border-radius:6px}
+.game.skel{height:132px;border:0;box-shadow:none}
+tr.skel td{padding:10px 8px}tr.skel td span{display:block;height:14px}
+.pl.skel{height:52px;border-left-color:var(--line)}
+
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+
+  body{animation:pagein .45s ease both}
+  html.leaving body{opacity:0;transform:translateY(-4px);transition:opacity .16s ease,transform .16s ease}
+  @keyframes pagein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .sk{animation:shimmer 1.2s linear infinite}
+  @keyframes shimmer{to{background-position:-200% 0}}
+
+  /* pojavljivanje pri skrolanju */
+  .rv{opacity:0}
+  .rv.in{opacity:1;animation:revealin .65s cubic-bezier(.2,.7,.2,1) var(--d,0s) backwards}
+  @keyframes revealin{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+  /* heroj: lagano disanje linija i sjaj */
+  .hero .bg g:first-of-type{animation:drift 18s ease-in-out infinite alternate;transform-origin:50% 50%}
+  @keyframes drift{from{transform:scale(1) translate(0,0)}to{transform:scale(1.04) translate(-10px,6px)}}
+  .hero::after{content:"";position:absolute;inset:-20%;background:radial-gradient(40% 35% at 50% 40%,rgba(35,132,58,.28),transparent 70%);animation:glow 7s ease-in-out infinite alternate;pointer-events:none;z-index:0}
+  .hero .wrap{z-index:1}
+  @keyframes glow{from{opacity:.55;transform:translateY(0)}to{opacity:1;transform:translateY(-3%)}}
+  .board .team img,.board .team svg{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .board .team:hover img,.board .team:hover svg{transform:scale(1.08) rotate(-2deg)}
+  .board{animation:boardin .7s .1s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes boardin{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+  #nt{animation:pulse 2.6s ease-in-out infinite}
+  @keyframes pulse{50%{text-shadow:0 0 24px rgba(35,132,58,.55)}}
+  .cd>div{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+  .cd>div:nth-child(2){animation-delay:.08s}.cd>div:nth-child(3){animation-delay:.16s}
+
+  /* kartice i dugmad */
+  .btn,.sbopt button,.cal,.lang button{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,color .18s ease}
+  .btn:hover,.cal:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(35,132,58,.35)}
+  .btn:active,.sbopt button:active{transform:translateY(0) scale(.97)}
+  .game{transition:transform .22s ease,box-shadow .22s ease}
+  .game:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.18),inset 0 3px var(--blue)}
+  .game .tr img,.game .tr svg{transition:transform .25s ease}
+  .game:hover .tr img,.game:hover .tr svg{transform:scale(1.12)}
+  .pl{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+  .pl:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.12)}
+  .pl .ph{transition:transform .3s ease}
+  .pl:hover .ph{transform:scale(1.12)}
+  .item,.fact,.lcat,.yt,.hon{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+  .item:hover,.yt:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.1)}
+  .home figure img{transition:transform .35s ease}
+  .home figure:hover img{transform:scale(1.06) rotate(-2deg)}
+
+  /* tabela: redovi uđu jedan za drugim, i pri sortiranju */
+  #table tbody tr,#ptable tbody tr{animation:rowin .45s cubic-bezier(.2,.7,.2,1) both}
+  #table tbody tr:nth-child(n){animation-delay:calc(var(--i,0) * 28ms)}
+  #ptable tbody tr:nth-child(n){animation-delay:calc(var(--i,0) * 35ms)}
+  @keyframes rowin{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+  tbody tr{transition:background-color .2s}
+  tbody tr:hover td{background:color-mix(in srgb,var(--blue) 8%,transparent)}
+
+  /* forma P/I i trake prosjeka */
+  .form span{animation:pop .45s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i,0) * 60ms);animation-play-state:paused}
+  .in .form span,.form.in span{animation-play-state:running}
+  @keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+  .bar i{transform-origin:0 50%;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1) .15s}
+  .in .bar i,.bar.in i{transform:scaleX(1)}
+
+  /* prozor igrača i galerije */
+  dialog[open]{animation:dlgin .32s cubic-bezier(.2,.9,.3,1.1) both}
+  dialog[open]::backdrop{animation:fadein .3s ease both}
+  @keyframes dlgin{from{opacity:0;transform:translateY(18px) scale(.95)}to{opacity:1;transform:none}}
+  @keyframes fadein{from{opacity:0}to{opacity:1}}
+  #pdlg .pic img{animation:zoomin .6s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes zoomin{from{transform:scale(1.08)}to{transform:none}}
+  #pdlg .st div{animation:pop .4s cubic-bezier(.2,1.4,.4,1) both}
+  #pdlg .st div:nth-child(2){animation-delay:.05s}#pdlg .st div:nth-child(3){animation-delay:.1s}#pdlg .st div:nth-child(4){animation-delay:.15s}#pdlg .st div:nth-child(5){animation-delay:.2s}
+  #glb .ph img{animation:fadein .3s ease both}
+
+  /* prekidač jezika */
+  .lang button[aria-pressed=true]{animation:pop .35s cubic-bezier(.2,1.4,.4,1) both}
+  footer .soc{transition:transform .2s ease,color .2s ease}
+  footer .soc:hover{transform:translateY(-2px) scale(1.12);color:#fff}
+}

@@ -123,7 +123,8 @@
       b.addEventListener("click", () => {
         if (m === L) return;
         try { localStorage.setItem("lang", m); } catch (e) {}
-        location.reload();
+        document.documentElement.classList.add("leaving");
+        setTimeout(() => location.reload(), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 160);
       });
       g.appendChild(b);
     }
