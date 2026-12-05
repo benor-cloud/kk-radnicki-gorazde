@@ -17,7 +17,7 @@
   .spb .sp{display:flex;align-items:center;justify-content:center;color:#eef6ef;opacity:.85;text-decoration:none;transition:opacity .2s,color .2s}
   .spb a.sp:hover,.spb a.sp:focus-visible{opacity:1;color:#fff}
   .spb .sp .sp-lg{display:block;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
-  .spb .sp-main .sp-lg{height:60px;width:calc(60px * var(--r,3));max-width:300px}
+  .spb .sp-main .sp-lg{height:60px;width:calc(60px * var(--r,3));max-width:360px}
   .spb .sp-wm{font:800 30px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
   .spb .sp-others{flex:1;min-width:0;border-left:1px solid #1d3022;padding-left:clamp(18px,3vw,40px)}
   .spb .sp-mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
