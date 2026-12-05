@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T22:03+01:00",
+ "updated": "2026-12-05T22:00+01:00",
  "source": "sportdc.net",
  "league_url": "https://sportdc.net/league/6625-prvenstvo-bih",
  "season": "2026/27",
@@ -540,8 +540,8 @@
    "time": "17:00",
    "home": "BAS",
    "away": "IGM",
-   "home_score": null,
-   "away_score": null
+   "home_score": 86,
+   "away_score": 76
   },
   {
    "round": 9,
@@ -549,8 +549,8 @@
    "time": "18:00",
    "home": "ORL",
    "away": "GRA",
-   "home_score": null,
-   "away_score": null
+   "home_score": 82,
+   "away_score": 77
   },
   {
    "round": 9,
@@ -558,8 +558,8 @@
    "time": "19:30",
    "home": "BOR",
    "away": "SLA",
-   "home_score": null,
-   "away_score": null
+   "home_score": 70,
+   "away_score": 76
   },
   {
    "round": 9,
@@ -1662,6 +1662,33 @@
  ],
  "standings": [
   {
+   "team": "BAS",
+   "played": 9,
+   "won": 7,
+   "lost": 2,
+   "points_for": 708,
+   "points_against": 661,
+   "points": 16
+  },
+  {
+   "team": "ORL",
+   "played": 9,
+   "won": 6,
+   "lost": 3,
+   "points_for": 731,
+   "points_against": 708,
+   "points": 15
+  },
+  {
+   "team": "SLA",
+   "played": 9,
+   "won": 6,
+   "lost": 3,
+   "points_for": 749,
+   "points_against": 727,
+   "points": 15
+  },
+  {
    "team": "SLO",
    "played": 8,
    "won": 6,
@@ -1680,12 +1707,21 @@
    "points": 14
   },
   {
-   "team": "BAS",
-   "played": 8,
-   "won": 6,
-   "lost": 2,
-   "points_for": 622,
-   "points_against": 585,
+   "team": "BOR",
+   "played": 9,
+   "won": 5,
+   "lost": 4,
+   "points_for": 706,
+   "points_against": 675,
+   "points": 14
+  },
+  {
+   "team": "IGM",
+   "played": 9,
+   "won": 5,
+   "lost": 4,
+   "points_for": 776,
+   "points_against": 765,
    "points": 14
   },
   {
@@ -1696,42 +1732,6 @@
    "points_for": 637,
    "points_against": 699,
    "points": 14
-  },
-  {
-   "team": "BOR",
-   "played": 8,
-   "won": 5,
-   "lost": 3,
-   "points_for": 636,
-   "points_against": 599,
-   "points": 13
-  },
-  {
-   "team": "IGM",
-   "played": 8,
-   "won": 5,
-   "lost": 3,
-   "points_for": 700,
-   "points_against": 679,
-   "points": 13
-  },
-  {
-   "team": "ORL",
-   "played": 8,
-   "won": 5,
-   "lost": 3,
-   "points_for": 649,
-   "points_against": 631,
-   "points": 13
-  },
-  {
-   "team": "SLA",
-   "played": 8,
-   "won": 5,
-   "lost": 3,
-   "points_for": 673,
-   "points_against": 657,
-   "points": 13
   },
   {
    "team": "ZRI",
@@ -1752,21 +1752,21 @@
    "points": 11
   },
   {
+   "team": "GRA",
+   "played": 9,
+   "won": 2,
+   "lost": 7,
+   "points_for": 654,
+   "points_against": 720,
+   "points": 11
+  },
+  {
    "team": "PRO",
    "played": 8,
    "won": 2,
    "lost": 6,
    "points_for": 570,
    "points_against": 612,
-   "points": 10
-  },
-  {
-   "team": "GRA",
-   "played": 8,
-   "won": 2,
-   "lost": 6,
-   "points_for": 577,
-   "points_against": 638,
    "points": 10
   },
   {
