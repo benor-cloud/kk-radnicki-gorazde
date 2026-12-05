@@ -1866,7 +1866,51 @@
      "points": 15.4,
      "rebounds": 3.8,
      "assists": 4.5
-    }
+    },
+    "career": [
+     {
+      "type": "club",
+      "year": "2018",
+      "event": "FIBA Europe Cup",
+      "team": "Bosna",
+      "games": 4,
+      "points": 3.5,
+      "rebounds": 0.8,
+      "assists": 1.5,
+      "eff": 2.5
+     },
+     {
+      "type": "national",
+      "year": "2017",
+      "event": "FIBA U18 European Championship, Division A",
+      "games": 6,
+      "points": 3.7,
+      "rebounds": 3.7,
+      "assists": 1.2,
+      "eff": 6.5
+     },
+     {
+      "type": "national",
+      "year": "2016",
+      "event": "FIBA U17 World Championship",
+      "games": 6,
+      "points": 4.0,
+      "rebounds": 0.8,
+      "assists": 1.5,
+      "eff": 3.0
+     },
+     {
+      "type": "national",
+      "year": "2015",
+      "event": "FIBA U16 European Championship, Division A",
+      "games": 9,
+      "points": 1.7,
+      "rebounds": 0.7,
+      "assists": 0.8,
+      "eff": 1.7
+     }
+    ],
+    "career_source_url": "https://www.fiba.basketball/en/players/218859-adi-alikadic"
    },
    {
     "number": 6,
@@ -2013,11 +2057,110 @@
   ],
   "staff": [
    "Damir Kanlic",
-   {"name": "Hasan Rikalo", "photo": "assets/players/rikalo.webp"}
+   {
+    "name": "Hasan Rikalo",
+    "photo": "assets/players/rikalo.webp"
+   }
   ],
   "stats_note": "Prosjek po utakmici, Prvenstvo BiH 2026/27, Flashscore (stanje 4. 12. 2026). Kapiten: meridiansport.ba."
  },
- "sponsors": [],
+ "sponsors": [
+  {
+   "name": "Pobjeda-Rudet d.d. Goražde",
+   "url": "https://pobjeda.com/",
+   "logo": "assets/sponsors/pobjeda-rudet.webp",
+   "tier": "main"
+  },
+  {
+   "name": "UNIS Ginex d.d. Goražde",
+   "url": "https://www.ginex.com.ba/",
+   "logo": "assets/sponsors/unis-ginex.webp",
+   "tier": "main"
+  },
+  {
+   "name": "Pobjeda Sigurnost",
+   "logo": "assets/sponsors/pobjeda-sigurnost.webp",
+   "tier": "partner"
+  },
+  {
+   "logo": "assets/sponsors/ti.webp",
+   "tier": "partner"
+  },
+  {
+   "name": "Svjetlost BH Print",
+   "logo": "assets/sponsors/svjetlost-bh-print.webp",
+   "tier": "partner"
+  },
+  {
+   "name": "Grad Goražde",
+   "logo": "assets/sponsors/grad-gorazde.webp",
+   "tier": "partner"
+  },
+  {
+   "name": "RiverSide Restaurant & Bar",
+   "logo": "assets/sponsors/riverside.webp",
+   "tier": "partner"
+  },
+  {
+   "name": "Goraždeputevi d.o.o.",
+   "logo": "assets/sponsors/gorazdeputevi.webp",
+   "tier": "partner"
+  },
+  {
+   "name": "KG1",
+   "logo": "assets/sponsors/kg1.webp",
+   "tier": "partner"
+  },
+  {
+   "name": "Diz-Wood d.o.o.",
+   "logo": "assets/sponsors/diz-wood.webp",
+   "tier": "partner"
+  },
+  {
+   "name": "BH Telecom",
+   "logo": "assets/sponsors/bh-telecom.webp",
+   "tier": "partner"
+  },
+  {
+   "name": "Sitortilla",
+   "logo": "assets/sponsors/sitortilla.webp",
+   "tier": "partner"
+  },
+  {
+   "name": "Timpos d.o.o. Sarajevo",
+   "logo": "assets/sponsors/timpos.webp",
+   "tier": "partner"
+  },
+  {
+   "name": "Bosansko-podrinjski kanton Goražde",
+   "logo": "assets/sponsors/bpk.webp",
+   "tier": "partner"
+  },
+  {
+   "name": "Pizzeria Piccolo",
+   "logo": "assets/sponsors/pizzeria-piccolo.webp",
+   "tier": "partner"
+  },
+  {
+   "name": "Restoran Opy",
+   "logo": "assets/sponsors/restoran-opy.webp",
+   "tier": "partner"
+  },
+  {
+   "name": "Caffe slastičarna Aroma",
+   "logo": "assets/sponsors/aroma.webp",
+   "tier": "partner"
+  },
+  {
+   "logo": "assets/sponsors/madame-molli.webp",
+   "tier": "partner"
+  },
+  {
+   "name": "Drinska bašta",
+   "logo": "assets/sponsors/drinska-basta.webp",
+   "tier": "partner"
+  }
+ ],
  "youth": {
   "teams": [],
   "events": [],

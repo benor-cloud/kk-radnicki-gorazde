@@ -64,6 +64,12 @@
     "Stručni štab:": "Coaching staff:", "Spisak igrača uskoro.": "Roster coming soon.",
     "Pozicija": "Position", "Visina": "Height", "Nacionalnost": "Nationality", "Godine": "Age", "Rođen": "Born",
     "Stručni štab": "Coaching staff", "Zatvori": "Close",
+    "Datum rođenja": "Date of birth", "Sezona": "Season", "Takmičenje": "Competition", "Ef.": "Eff",
+    "Poena": "Points", "Skokova": "Rebounds", "Asistencija": "Assists", "Minuta": "Minutes", "Utakmica": "Games",
+    "Statistika karijere": "Career stats", "Klupska takmičenja": "Club competitions", "Reprezentacija": "National team",
+    "Fotografije": "Photos", "Otvori fotografiju": "Open photo",
+    "Statistika za ovog igrača još nije objavljena.": "Stats for this player have not been published yet.",
+    "Glavni sponzor": "Main sponsor", "Sponzor": "Sponsor", "Glavni sponzori": "Main sponsors",
     "Galerija": "Gallery", "Zadnje objave": "Latest posts", "Cijela galerija": "Full gallery",
     "Galerija · KK Radnički Goražde": "Gallery · KK Radnički Goražde",
     "Zadnje objave i fotografije kluba.": "The club's latest posts and photos.",
@@ -72,7 +78,8 @@
     "Prethodna": "Previous", "Sljedeća": "Next", "Objava": "Post", "Video": "Video",
     "KK Radnički Goražde je profesionalni košarkaški klub iz Goražda, osnovan 2010. godine.": "KK Radnički Goražde is a professional basketball club from Goražde, founded in 2010.",
     "Klub je počeo u drugom rangu takmičenja i postepeno se probijao prema vrhu. U sezoni 2023/24. osvojio je A1 ligu i 2024. godine izborio Prvenstvo Bosne i Hercegovine, najviši rang takmičenja.": "The club started in the second tier and gradually worked its way up. In the 2023/24 season it won the A1 League, and in 2024 it earned promotion to the Championship of Bosnia and Herzegovina, the top tier.",
-    "Radnički je najuspješniji košarkaški klub u Goraždu. Domaće utakmice igra u Gradskoj dvorani „Mirsad Hurić”, a glavni sponzor kluba je": "Radnički is the most successful basketball club in Goražde. It plays its home games in the “Mirsad Hurić” City Hall, and the club's main sponsor is",
+    "Radnički je najuspješniji košarkaški klub u Goraždu. Domaće utakmice igra u Gradskoj dvorani „Mirsad Hurić”, a glavni sponzori kluba su": "Radnički is the most successful basketball club in Goražde. It plays its home games in the “Mirsad Hurić” City Hall, and the club's main sponsors are",
+    "i": "and",
     "Uspjesi": "Honours", "Prvak A1 lige 2023/24.": "A1 League champion, 2023/24",
     "Prvak regularnog dijela A1 lige, Grupa Jug, 2024.": "A1 League regular season winner, Group South, 2024",
     "Drugo mjesto u regularnom dijelu A1 lige 2018.": "A1 League regular season runner-up, 2018",
@@ -134,7 +141,7 @@
   const st = document.createElement("style");
   st.textContent = `@font-face{font-family:"Bosancica Drina";src:url("${BOS_FONT}") format("woff2");font-display:swap}
     nav .lang .bosf{font-family:"Bosancica Drina",sans-serif;font-size:14px;letter-spacing:.04em}
-    html.bos body :is(h1,h2,h3,p,a,span,b,small,div,button,th,td,figcaption,label,li,abbr){font-family:"Bosancica Drina",Barlow,sans-serif!important;text-transform:uppercase!important;letter-spacing:.02em!important;font-weight:normal!important}
+    html.bos body :is(h1,h2,h3,h4,p,a,span,b,small,div,button,th,td,figcaption,label,li,abbr,caption){font-family:"Bosancica Drina",Barlow,sans-serif!important;text-transform:uppercase!important;letter-spacing:.02em!important;font-weight:normal!important}
     html.bos body :is([data-nt],[data-nt] *,.credit,.lang button:not(.bosf)){font-family:Barlow,sans-serif!important;text-transform:none!important;letter-spacing:normal!important}
     html.bos .links a{padding:10px 8px;font-size:15px}html.bos nav .brand span{font-size:19px}`;
   document.head.appendChild(st);
