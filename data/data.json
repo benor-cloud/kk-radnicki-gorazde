@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T18:18+01:00",
+ "updated": "2026-12-08T22:04+01:00",
  "source": "sportdc.net",
  "league_url": "https://sportdc.net/league/6625-prvenstvo-bih",
  "season": "2026/27",
@@ -585,8 +585,8 @@
    "time": "18:00",
    "home": "PRO",
    "away": "SIR",
-   "home_score": null,
-   "away_score": null
+   "home_score": 54,
+   "away_score": 79
   },
   {
    "round": 10,
@@ -1662,6 +1662,15 @@
  ],
  "standings": [
   {
+   "team": "SIR",
+   "played": 9,
+   "won": 7,
+   "lost": 2,
+   "points_for": 760,
+   "points_against": 656,
+   "points": 16
+  },
+  {
    "team": "BAS",
    "played": 9,
    "won": 7,
@@ -1695,15 +1704,6 @@
    "lost": 2,
    "points_for": 712,
    "points_against": 596,
-   "points": 14
-  },
-  {
-   "team": "SIR",
-   "played": 8,
-   "won": 6,
-   "lost": 2,
-   "points_for": 681,
-   "points_against": 602,
    "points": 14
   },
   {
@@ -1762,12 +1762,12 @@
   },
   {
    "team": "PRO",
-   "played": 8,
+   "played": 9,
    "won": 2,
-   "lost": 6,
-   "points_for": 570,
-   "points_against": 612,
-   "points": 10
+   "lost": 7,
+   "points_for": 624,
+   "points_against": 691,
+   "points": 11
   },
   {
    "team": "RAD",
