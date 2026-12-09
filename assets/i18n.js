@@ -2,7 +2,7 @@
    dinamični tekst u skriptama koristi t(). Imena timova, igrača i naslovi vijesti se ne prevode. */
 (() => {
   // Bosančica: font „Bosancica Drina“ (CC0, PPU „Drinski mališani“ Goražde) piše latinicu kao bosančicu.
-  const BOS_FONT = "assets/fonts/BosancicaDrina-Regular.woff2?v=56";
+  const BOS_FONT = "assets/fonts/BosancicaDrina-Regular.woff2?v=69";
   const MODES = BOS_FONT ? ["bs", "en", "bos"] : ["bs", "en"];
   let L = "bs";
   try { const v = localStorage.getItem("lang"); if (MODES.includes(v)) L = v; } catch (e) {}
