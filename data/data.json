@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T22:04+01:00",
+ "updated": "2026-12-11T22:25+01:00",
  "source": "sportdc.net",
  "league_url": "https://sportdc.net/league/6625-prvenstvo-bih",
  "season": "2026/27",
@@ -591,7 +591,7 @@
   {
    "round": 10,
    "date": "2026-12-12",
-   "time": "",
+   "time": "19:00",
    "home": "LEO",
    "away": "IGM",
    "home_score": null,
@@ -599,8 +599,8 @@
   },
   {
    "round": 10,
-   "date": "2026-12-12",
-   "time": "",
+   "date": "2026-12-13",
+   "time": "18:00",
    "home": "GRA",
    "away": "BAS",
    "home_score": null,
@@ -608,8 +608,8 @@
   },
   {
    "round": 10,
-   "date": "2026-12-12",
-   "time": "",
+   "date": "2026-12-13",
+   "time": "18:00",
    "home": "SLA",
    "away": "ORL",
    "home_score": null,
@@ -617,8 +617,17 @@
   },
   {
    "round": 10,
-   "date": "2026-12-12",
-   "time": "",
+   "date": "2026-12-13",
+   "time": "18:00",
+   "home": "MLA",
+   "away": "ZRI",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 10,
+   "date": "2026-12-13",
+   "time": "19:00",
    "home": "SLO",
    "away": "RAD",
    "home_score": null,
@@ -626,17 +635,8 @@
   },
   {
    "round": 10,
-   "date": "2026-12-13",
-   "time": "",
-   "home": "SIR",
-   "away": "BOR",
-   "home_score": null,
-   "away_score": null
-  },
-  {
-   "round": 10,
-   "date": "2026-12-13",
-   "time": "",
+   "date": "2026-12-14",
+   "time": "19:00",
    "home": "DRI",
    "away": "PRO",
    "home_score": null,
@@ -644,10 +644,10 @@
   },
   {
    "round": 10,
-   "date": "2026-12-13",
-   "time": "",
-   "home": "MLA",
-   "away": "ZRI",
+   "date": "2026-12-15",
+   "time": "14:00",
+   "home": "SIR",
+   "away": "BOR",
    "home_score": null,
    "away_score": null
   },

@@ -98,10 +98,10 @@ END:VEVENT
 BEGIN:VEVENT
 UID:10-SLO-RAD-2026-27@kk-radnicki-gorazde
 DTSTAMP:20260801T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
+DTSTART;TZID=Europe/Sarajevo:20261213T190000
+DTEND;TZID=Europe/Sarajevo:20261213T210000
 SUMMARY:Sloboda Tuzla – Radnički
-DESCRIPTION:Prvenstvo BiH 2026/27\, 10. kolo. Gostovanje. Vrijeme još nije objavljeno. Izvor: sportdc.net
+DESCRIPTION:Prvenstvo BiH 2026/27\, 10. kolo. Gostovanje. Izvor: sportdc.net
 END:VEVENT
 BEGIN:VEVENT
 UID:11-RAD-LEO-2026-27@kk-radnicki-gorazde
