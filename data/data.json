@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T22:25+01:00",
+ "updated": "2026-12-13T13:15+01:00",
  "source": "sportdc.net",
  "league_url": "https://sportdc.net/league/6625-prvenstvo-bih",
  "season": "2026/27",
@@ -594,8 +594,8 @@
    "time": "19:00",
    "home": "LEO",
    "away": "IGM",
-   "home_score": null,
-   "away_score": null
+   "home_score": 71,
+   "away_score": 83
   },
   {
    "round": 10,
@@ -1680,6 +1680,15 @@
    "points": 16
   },
   {
+   "team": "IGM",
+   "played": 10,
+   "won": 6,
+   "lost": 4,
+   "points_for": 859,
+   "points_against": 836,
+   "points": 16
+  },
+  {
    "team": "ORL",
    "played": 9,
    "won": 6,
@@ -1695,6 +1704,15 @@
    "lost": 3,
    "points_for": 749,
    "points_against": 727,
+   "points": 15
+  },
+  {
+   "team": "LEO",
+   "played": 10,
+   "won": 5,
+   "lost": 5,
+   "points_for": 708,
+   "points_against": 782,
    "points": 15
   },
   {
@@ -1722,24 +1740,6 @@
    "lost": 4,
    "points_for": 719,
    "points_against": 692,
-   "points": 14
-  },
-  {
-   "team": "IGM",
-   "played": 9,
-   "won": 5,
-   "lost": 4,
-   "points_for": 776,
-   "points_against": 765,
-   "points": 14
-  },
-  {
-   "team": "LEO",
-   "played": 9,
-   "won": 5,
-   "lost": 4,
-   "points_for": 637,
-   "points_against": 699,
    "points": 14
   },
   {
