@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bosančica – pretvarač i besplatan font</title>
+<meta name="description" content="Pišite bosančicom: upišite tekst latinicom i odmah ga vidite na bosančici. Besplatan font za skidanje. / Write in Bosančica, the old Bosnian script. Free font.">
+<style>
+  @font-face {
+    font-family: "Bosancica Drina";
+    src: url("BosancicaDrina-Regular.woff2?v=70") format("woff2"),
+         url("BosancicaDrina-Regular.ttf?v=70") format("truetype");
+    font-display: swap;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #1b1a3f; color: #f2f0ea;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55; padding: 22px 18px 60px;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  .lang a.back { margin-right: auto; align-self: center; color: #c9c6e8; text-decoration: none; font-size: .9rem; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important; text-transform: none !important; letter-spacing: 0 !important; }
+  .lang a.back:hover { color: #ffffff; }
+  .lang { display: flex; justify-content: flex-end; gap: 4px; }
+  .lang button { background: transparent; color: #c9c6e8; border: 1px solid #4a4880; padding: 5px 12px; font-size: .8rem; }
+  .lang button { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important; text-transform: none !important; letter-spacing: 0 !important; }
+  .lang button.bosbtn { font-family: "Bosancica Drina", serif !important; font-size: 1.05rem; padding: 2px 12px; }
+  .lang button.on { background: #f2f0ea; color: #1b1a3f; border-color: #f2f0ea; }
+  header { text-align: center; margin-top: 6px; }
+  .title { font-family: "Bosancica Drina", serif; font-size: 3.4rem; line-height: 1.2; }
+  h1 { font-size: 1.05rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #c9c6e8; margin-top: 6px; }
+  .lead { color: #c9c6e8; margin-top: 12px; }
+
+  .box { background: #f7f3e8; color: #222; border-radius: 10px; margin-top: 28px; padding: 18px; }
+  label, .lbl { display: block; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: #6b6576; margin-bottom: 8px; }
+  textarea {
+    width: 100%; min-height: 110px; resize: vertical;
+    border: 1px solid #d9d2c0; border-radius: 6px; padding: 12px;
+    font: 1.1rem/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #fff;
+  }
+  .outhead { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 16px; }
+  .outhead .lbl { margin: 0; }
+  .seg { display: inline-flex; border: 1px solid #d9d2c0; border-radius: 999px; overflow: hidden; }
+  .seg button { border-radius: 0; background: #fff; color: #1b1a3f; padding: 7px 14px; font-size: .85rem; }
+  .seg button.on { background: #1b1a3f; color: #fff; }
+  #out {
+    font-family: "Bosancica Drina", serif; font-size: 2.6rem; line-height: 1.6;
+    min-height: 140px; padding: 6px 4px; white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+  button, .btn {
+    display: inline-block; border: 0; border-radius: 999px; cursor: pointer; text-decoration: none;
+    padding: 11px 20px; font: 600 .95rem -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #1b1a3f; color: #fff;
+  }
+  .btn.light { background: #f2f0ea; color: #1b1a3f; }
+  .size { margin-left: auto; font-size: .85rem; color: #6b6576; display: flex; align-items: center; gap: 8px; }
+  .hint { font-size: .85rem; color: #6b6576; margin-top: 10px; }
+
+  h2 { font-size: 1.2rem; margin-top: 44px; }
+  .alpha { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin-top: 14px; }
+  .alpha div { background: #26255a; border-radius: 8px; text-align: center; padding: 8px 4px 6px; }
+  .alpha b { display: block; font-family: "Bosancica Drina", serif; font-size: 2rem; font-weight: normal; line-height: 1.5; }
+  .alpha b.k { color: #f3d9a4; }
+  .alpha span { font-size: .85rem; color: #c9c6e8; }
+  .legend { color: #c9c6e8; font-size: .88rem; margin-top: 8px; }
+  .legend i { font-style: normal; color: #f3d9a4; }
+  .dl p, .info p { color: #d6d3ee; margin-top: 10px; }
+  small { color: #9d99c4; }
+  .os { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 16px; }
+  .oscard { background: #26255a; border-radius: 10px; padding: 16px; border: 2px solid transparent; }
+  .oscard.me { border-color: #f2f0ea; }
+  .oscard h3 { font-size: 1rem; margin-bottom: 10px; }
+  .oscard p { font-size: .88rem; margin-top: 10px; }
+  .oscard a:not(.btn) { color: #fff; }
+  code { background: #1b1a3f; padding: 1px 5px; border-radius: 4px; font-size: .85em; }
+  footer { margin-top: 50px; text-align: center; color: #9d99c4; font-size: .85rem; }
+  .old { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+  .old .lbl { margin: 0 4px 0 0; }
+  .old button { background: #fff; color: #1b1a3f; border: 1px solid #d9d2c0; padding: 4px 12px; font: 1.5rem/1.3 "Bosancica Drina", serif; }
+  .oldgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin-top: 14px; }
+  .oldgrid div { background: #26255a; border-radius: 8px; padding: 10px 12px; display: flex; gap: 12px; align-items: center; }
+  .oldgrid b { font-family: "Bosancica Drina", serif; font-weight: normal; font-size: 2rem; line-height: 1.4; min-width: 64px; text-align: center; }
+  .oldgrid b i { font-style: normal; color: #f3d9a4; margin-left: 6px; }
+  .oldgrid span { font-size: .85rem; color: #d6d3ee; line-height: 1.35; }
+  .oldgrid strong { display: block; color: #fff; }
+  /* Cijela stranica bosancicom (kaligrafski stil = velika slova) */
+  body.bos h1, body.bos .lead, body.bos label, body.bos .lbl, body.bos .seg button, body.bos .row button,
+  body.bos .hint, body.bos h2, body.bos h3, body.bos .legend, body.bos .dl p, body.bos .info p,
+  body.bos .oscard .btn, body.bos .oscard p, body.bos small, body.bos footer, body.bos .oldgrid span, body.bos .size span {
+    font-family: "Bosancica Drina", -apple-system, "Segoe UI", sans-serif; text-transform: uppercase; letter-spacing: .02em;
+  }
+  body.bos .lead, body.bos .dl p, body.bos .info p, body.bos .oscard p, body.bos .oldgrid span { font-size: 1.15em; line-height: 1.7; }
+  body.bos h1 { font-size: 1.5rem; font-weight: normal; }
+  body.bos label, body.bos .lbl { font-size: 1.05rem; letter-spacing: .04em; }
+  body.bos .hint, body.bos .legend, body.bos small, body.bos footer { font-size: 1.1rem; }
+  body.bos .seg button, body.bos .row button, body.bos .oscard .btn { font-size: 1.1rem; font-weight: normal; }
+  body.bos h3 { font-size: 1.25rem; font-weight: normal; }
+  body.bos .lead { font-size: 1.3rem; }
+  body.bos h2 { font-size: 1.6rem; font-weight: normal; }
+  body.bos code { font-family: monospace; text-transform: none; }
+  @media (max-width: 560px) { .title { font-size: 2.5rem; } #out { font-size: 2rem; } .size { margin-left: 0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="lang" aria-label="Jezik / Language">
+    <a class="back" href="../index.html">← KK Radnički</a>
+    <button type="button" data-lang="bs" lang="bs">Bosanski</button>
+    <button type="button" data-lang="en" lang="en">English</button>
+    <button type="button" data-lang="bos" class="bosbtn" title="Bosančica" lang="bs">BOSANČICA</button>
+  </nav>
+
+  <header>
+    <div class="title" aria-hidden="true">BOSANČICA</div>
+    <h1 data-t="h1"></h1>
+    <p class="lead" data-t="lead"></p>
+  </header>
+
+  <section class="box">
+    <label for="in" data-t="inLabel"></label>
+    <textarea id="in" spellcheck="false"></textarea>
+    <div class="old" id="oldbtns"><span class="lbl" data-t="oldIns"></span></div>
+    <div class="outhead">
+      <span class="lbl" data-t="outLabel"></span>
+      <div class="seg" role="group">
+        <button type="button" data-style="typed" data-t="stTyped"></button>
+        <button type="button" data-style="simple" data-t="stSimple"></button>
+        <button type="button" data-style="cal" data-t="stCal"></button>
+      </div>
+    </div>
+    <div id="out"></div>
+    <div class="row">
+      <button id="share" type="button" data-t="share"></button>
+      <button id="png" type="button" class="btn light" style="border:1px solid #d9d2c0" data-t="png"></button>
+      <button id="clear" type="button" class="btn light" style="border:1px solid #d9d2c0" data-t="clear"></button>
+      <div class="size"><span data-t="size"></span> <input id="sz" type="range" min="24" max="80" value="42"></div>
+    </div>
+    <p class="hint" data-t="hint"></p>
+  </section>
+
+  <h2 data-t="alphaH"></h2>
+  <p class="legend" data-t="legend"></p>
+  <div class="alpha" id="alpha"></div>
+
+  <h2 data-t="oldH"></h2>
+  <p class="legend" data-t="oldP"></p>
+  <div class="oldgrid" id="oldgrid"></div>
+
+  <section class="dl">
+    <h2 data-t="dlH"></h2>
+    <p data-t="dlP"></p>
+    <div class="os">
+      <div class="oscard" data-os="windows">
+        <h3>Windows</h3>
+        <a class="btn light" href="BosancicaDrina-Regular.ttf?v=70" download="BosancicaDrina-Regular.ttf" data-t="ttf"></a>
+        <p data-t="win"></p>
+      </div>
+      <div class="oscard" data-os="mac">
+        <h3>Mac</h3>
+        <a class="btn light" href="BosancicaDrina-Regular.ttf?v=70" download="BosancicaDrina-Regular.ttf" data-t="ttf"></a>
+        <p data-t="mac"></p>
+      </div>
+      <div class="oscard" data-os="ios">
+        <h3>iPhone / iPad</h3>
+        <a class="btn light" href="Bosancica-Drina-iPhone-iPad.mobileconfig?v=70" data-t="iosBtn"></a>
+        <p data-t="ios"></p>
+      </div>
+      <div class="oscard" data-os="android">
+        <h3>Android</h3>
+        <button type="button" class="btn light" data-t="andBtn" onclick="document.getElementById('in').focus();window.scrollTo({top:0,behavior:'smooth'})"></button>
+        <p data-t="and" data-html></p>
+      </div>
+      <div class="oscard" data-os="linux">
+        <h3>Linux</h3>
+        <a class="btn light" href="BosancicaDrina-Regular.ttf?v=70" download="BosancicaDrina-Regular.ttf" data-t="ttf"></a>
+        <p data-t="lin" data-html></p>
+      </div>
+      <div class="oscard" data-os="web">
+        <h3 data-t="webH"></h3>
+        <a class="btn light" href="BosancicaDrina-Regular.woff2?v=70" download="BosancicaDrina-Regular.woff2" data-t="woff"></a>
+        <p data-t="web" data-html></p>
+      </div>
+    </div>
+    <p><small data-t="lic" data-html></small></p>
+  </section>
+
+  <section class="info">
+    <h2 data-t="infoH"></h2>
+    <p data-t="infoP"></p>
+  </section>
+
+  <footer>PPU „Drinski mališani“, Goražde</footer>
+</div>
+
+<script>
+var T = {
+  bs: {
+    title: 'Bosančica – pretvarač i besplatan font',
+    h1: 'Bosančica – pretvarač i besplatan font',
+    lead: 'Upišite tekst latinicom i odmah ga vidite napisanog starim bosanskim pismom.',
+    inLabel: 'Tekst latinicom', outLabel: 'Bosančica',
+    stTyped: 'Kako pišem', stSimple: 'Minuskula', stCal: 'Kaligrafija',
+    share: 'Podijeli kao sliku', png: 'Preuzmi sliku (PNG)', clear: 'Obriši', size: 'Veličina',
+    hint: 'Mala slova pišu minuskulom (kurziv bosanskih kancelarija, pismo Sanka Miltenovića 1361), a VELIKA SLOVA (Caps Lock) istim slovima kao kaligrafija rađena perom, rukom. Isto vrijedi i u Wordu kad instalirate font.',
+    sample: 'Dobro došli u Goražde na Drini!',
+    alphaH: 'Abeceda bosančice',
+    legend: 'Gore: minuskula (mala slova). Dolje, <i>žuto</i>: kaligrafija rađena rukom (velika slova). Redoslijed je abecedni (A, B, C, Č, Ć…), ne azbučni (A, B, V, G, D…). J se piše jatom (ѣ), pa su LJ i NJ ʌѣ i ɴѣ; Đ je đerv (ƛ), Ć ω, D Δ.',
+    dlH: 'Besplatan font za skidanje',
+    dlP: 'Font Bosančica Drina instalirate jednom i pišete bosančicom u Wordu, Pagesu, Canvi, Photoshopu i drugim programima. Pišete latinicom, a na ekranu se pojavljuje bosančica. DŽ, LJ i NJ automatski postaju jedno slovo. Uključite Caps Lock za kaligrafiju rađenu rukom.',
+    ttf: '⬇ Skini font (.ttf)', win: 'Desni klik na fajl → „Installieren / Install“.', mac: 'Dvoklik na fajl → „Install Font“.',
+    iosBtn: '⬇ Instaliraj font',
+    ios: 'Otvorite u Safariju → „Dozvoli“. Zatim Postavke → „Profil preuzet“ → „Instaliraj“. Font radi u Pagesu, Wordu, Keynoteu i drugim aplikacijama.',
+    andBtn: '✍ Piši gore i podijeli kao sliku',
+    and: 'Android ne dozvoljava instalaciju fonta na svakom telefonu. Najlakše je gore upisati tekst i kliknuti „Podijeli kao sliku“ (WhatsApp, Viber, Facebook…). Za Word na tabletu i Xiaomi/Oppo/Vivo telefone možete skinuti i .ttf: <a href="BosancicaDrina-Regular.ttf?v=70" download="BosancicaDrina-Regular.ttf">font (.ttf)</a>.',
+    lin: 'Kopirajte u <code>~/.local/share/fonts</code>, pa <code>fc-cache -f</code>.',
+    webH: 'Za web stranice', woff: '⬇ Web font (.woff2)',
+    web: 'Sve zajedno s uputstvom: <a href="Bosancica-Drina.zip?v=70" download="Bosancica-Drina.zip">Bosancica-Drina.zip</a>',
+    lic: '<b>Bez autorskih prava, slobodno za sve.</b> Font Bosančica Drina je javno dobro (CC0 1.0): svako ga može slobodno koristiti, dijeliti, mijenjati i ugrađivati u svoje radove i proizvode, za lične, školske i komercijalne svrhe, bez traženja dozvole i bez navođenja autora.',
+    oldIns: 'Stara slova:',
+    oldH: 'Stara slova bosančice',
+    oldP: 'Ova slova su se pisala u starim poveljama i knjigama, a danas ih nema u abecedi. Upisujete ih dugmadima ispod polja za tekst (sa Shiftom ili Caps Lockom: kaligrafski), a u Wordu preko Umetni → Simbol. Ćirilica u fontu takođe radi.',
+    old: [['ѣ','Jat','staro „je/ije“: bѣlo = bijelo'],['ъ','Jer (tvrdi)','poluglas, često na kraju riječi'],['ь','Jerь (meki)','poluglas; u bosančici često isto što i ъ'],['ꙗ','Ja','jotovano a: ꙗ = ja'],['ю','Ju','jotovano u: ю = ju'],['щ','Šća','šć ili št'],['ѡ','Omega','svečano o, u imenima i brojevima'],['ѳ','Fita','f ili t u grčkim imenima'],['ѕ','Dzelo','dz'],['ѿ','Ot','skraćeno „ot“ (od)']],
+    infoH: 'O bosančici',
+    infoP: 'Bosančica je staro pismo kojim se stoljećima pisalo u Bosni i Humu: na stećcima, u poveljama bosanskih vladara, u pismima i knjigama. U fontu su dva prava srednjovjekovna pisma bosančice: mala slova su četverolinijska kancelarijska minuskula, po uzoru na pismo Sanka Miltenovića Dubrovčanima iz 1361, a velika slova su ista slova ispisana kaligrafskim perom, kao rukom. J se piše jatom (ѣ), LJ i NJ kao ʌѣ i ɴѣ, a Đ đervom.'
+  },
+  en: {
+    title: 'Bosančica – converter and free font',
+    h1: 'Bosančica – converter and free font',
+    lead: 'Type in Latin letters and instantly see your text in the old Bosnian script.',
+    inLabel: 'Text in Latin letters', outLabel: 'Bosančica',
+    stTyped: 'As typed', stSimple: 'Minuscule', stCal: 'Calligraphy',
+    share: 'Share as image', png: 'Download image (PNG)', clear: 'Clear', size: 'Size',
+    hint: 'Lowercase is written in minuscule (the cursive of the Bosnian chanceries, letter of Sanko Miltenović, 1361), UPPERCASE (Caps Lock) gives the same letters as hand-written pen calligraphy. The same works in Word once the font is installed. Q, W, X and Y are written as K, V, H and I.',
+    sample: 'Welcome to Goražde on the Drina!',
+    alphaH: 'The Bosančica abeceda (A, B, C … order)',
+    legend: 'Top: minuscule (lowercase). Bottom, in <i>yellow</i>: hand-written calligraphy (uppercase). The order follows the Latin abeceda (A, B, C, Č, Ć…), not the azbuka (A, B, V, G, D…). J is written with jat (ѣ), so LJ and NJ are ʌѣ and ɴѣ; Đ is đerv (ƛ), Ć ω, D Δ.',
+    dlH: 'Free font download',
+    dlP: 'Install the Bosančica Drina font once and write in Bosančica in Word, Pages, Canva, Photoshop and other apps. You type Latin letters and Bosančica appears on screen. DŽ, LJ and NJ become a single letter automatically. Turn on Caps Lock for hand-written calligraphy.',
+    ttf: '⬇ Download font (.ttf)', win: 'Right-click the file → “Install”.', mac: 'Double-click the file → “Install Font”.',
+    iosBtn: '⬇ Install font',
+    ios: 'Open in Safari → “Allow”. Then Settings → “Profile Downloaded” → “Install”. The font works in Pages, Word, Keynote and other apps.',
+    andBtn: '✍ Type above and share as image',
+    and: 'Not every Android phone allows installing fonts. The easiest way is to type your text above and tap “Share as image” (WhatsApp, Viber, Facebook…). For Word on tablets and Xiaomi/Oppo/Vivo phones you can also download the .ttf: <a href="BosancicaDrina-Regular.ttf?v=70" download="BosancicaDrina-Regular.ttf">font (.ttf)</a>.',
+    lin: 'Copy to <code>~/.local/share/fonts</code>, then run <code>fc-cache -f</code>.',
+    webH: 'For websites', woff: '⬇ Web font (.woff2)',
+    web: 'Everything with instructions: <a href="Bosancica-Drina.zip?v=70" download="Bosancica-Drina.zip">Bosancica-Drina.zip</a>',
+    lic: '<b>No copyright, free for everyone.</b> The Bosančica Drina font is a public good (CC0 1.0): anyone may freely use, share, modify and include it in their own work and products, for personal, school and commercial purposes, without asking permission and without crediting the author.',
+    oldIns: 'Old letters:',
+    oldH: 'Old Bosančica letters',
+    oldP: 'These letters appear in old charters and books but are no longer part of the alphabet. Add them with the buttons under the text box (with Shift or Caps Lock: calligraphic), or in Word via Insert → Symbol. Cyrillic typing works in the font too.',
+    old: [['ѣ','Yat','old “je/ije” sound: bѣlo = bijelo (white)'],['ъ','Yer (hard)','half-vowel, often at the end of a word'],['ь','Yer (soft)','half-vowel; in Bosančica often the same as ъ'],['ꙗ','Ya','iotated a: ꙗ = ja'],['ю','Yu','iotated u: ю = ju'],['щ','Shcha','šć or št'],['ѡ','Omega','formal o, in names and numerals'],['ѳ','Fita','f or t in Greek names'],['ѕ','Dzelo','dz'],['ѿ','Ot','abbreviation for “ot” (from)']],
+    infoH: 'About Bosančica',
+    infoP: 'Bosančica is the old script used for centuries in Bosnia and Hum: on stećak tombstones, in the charters of Bosnian rulers, in letters and books. The font holds two genuine medieval Bosančica hands: lowercase is the four-line chancery minuscule, after the letter of Sanko Miltenović to Dubrovnik (1361), and uppercase shows the same letters as broad-pen calligraphy, as if written by hand. J is written with jat (ѣ), LJ and NJ as ʌѣ and ɴѣ, and Đ with đerv.'
+  }
+};
+
+T.bos = T.bs;
+var inp = document.getElementById('in'), out = document.getElementById('out'), sz = document.getElementById('sz');
+var lang = 'bs', style = 'typed', edited = false;
+
+function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+function shown() {
+  var v = inp.value;
+  return style === 'cal' ? v.toUpperCase() : style === 'simple' ? v.toLowerCase() : v;
+}
+function render() { out.textContent = shown(); out.style.fontSize = sz.value + 'px'; }
+
+function setLang(l) {
+  var old = T[lang];
+  lang = T[l] ? l : 'bs';
+  var t = T[lang];
+  document.documentElement.lang = lang === 'en' ? 'en' : 'bs';
+  document.body.classList.toggle('bos', lang === 'bos');
+  document.title = t.title;
+  document.querySelectorAll('[data-t]').forEach(function (el) {
+    var k = el.getAttribute('data-t');
+    if (el.hasAttribute('data-html') || k === 'legend') el.innerHTML = t[k]; else el.textContent = t[k];
+  });
+  document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('on', b.dataset.lang === lang); });
+  var og = document.getElementById('oldgrid'); og.innerHTML = '';
+  t.old.forEach(function (o) {
+    var d = document.createElement('div'), b = document.createElement('b'), i = document.createElement('i'),
+        sp = document.createElement('span'), st = document.createElement('strong');
+    b.textContent = o[0]; i.textContent = o[0].toUpperCase(); b.appendChild(i);
+    st.textContent = o[1]; sp.appendChild(st); sp.appendChild(document.createTextNode(o[2]));
+    d.appendChild(b); d.appendChild(sp); og.appendChild(d);
+  });
+  document.querySelectorAll('#oldbtns button').forEach(function (b, k) { b.title = t.old[k][1]; });
+  if (!edited || inp.value === old.sample || inp.value === '') { inp.value = t.sample; edited = false; }
+  store('bos-lang', lang);
+  render();
+}
+function setStyle(s) {
+  style = s;
+  document.querySelectorAll('.seg button').forEach(function (b) { b.classList.toggle('on', b.dataset.style === s); });
+  store('bos-style', s);
+  render();
+}
+
+document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () {
+  var was = lang; setLang(b.dataset.lang);
+  if (b.dataset.lang === 'bos') setStyle('cal');           // stranica na bosančici: kaligrafija
+  else if (was === 'bos' && style === 'cal') setStyle('typed');
+}; });
+document.querySelectorAll('.seg button').forEach(function (b) { b.onclick = function () { setStyle(b.dataset.style); }; });
+inp.addEventListener('input', function () { edited = true; render(); });
+sz.addEventListener('input', render);
+document.getElementById('clear').onclick = function () { inp.value = ''; edited = true; render(); inp.focus(); };
+
+var letters = ['A','B','C','Č','Ć','D','DŽ','Đ','E','F','G','H','I','J','K','L','LJ','M','N','NJ','O','P','R','S','Š','T','U','V','Z','Ž'];
+var al = document.getElementById('alpha');
+letters.forEach(function (l) {
+  var d = document.createElement('div'), b1 = document.createElement('b'), b2 = document.createElement('b'), s = document.createElement('span');
+  b1.textContent = l.toLowerCase(); b2.textContent = l; b2.className = 'k'; s.textContent = l;
+  d.appendChild(b1); d.appendChild(b2); d.appendChild(s); al.appendChild(d);
+});
+
+// Dugmad za stara slova / old-letter buttons
+['ѣ','ъ','ь','ꙗ','ю','щ','ѡ','ѳ','ѕ','ѿ'].forEach(function (ch) {
+  var b = document.createElement('button'); b.type = 'button'; b.textContent = ch;
+  b.onclick = function (e) {
+    var up = e.shiftKey || (e.getModifierState && e.getModifierState('CapsLock'));
+    var c = up ? ch.toUpperCase() : ch, a = inp.selectionStart, z = inp.selectionEnd;
+    inp.value = inp.value.slice(0, a) + c + inp.value.slice(z);
+    inp.focus(); inp.selectionStart = inp.selectionEnd = a + c.length; edited = true; render();
+  };
+  document.getElementById('oldbtns').appendChild(b);
+});
+
+// Tekst kao slika (PNG) / text as image
+function makeImage() {
+  var size = +sz.value * 2, pad = size * 0.6, lineH = size * 1.6;
+  var c = document.createElement('canvas'), x = c.getContext('2d');
+  var font = size + 'px "Bosancica Drina"';
+  return document.fonts.load(font, 'aA').then(function () {
+    x.font = font;
+    var maxW = size * 18, lines = [];
+    (shown() || ' ').split('\n').forEach(function (para) {
+      var line = '';
+      para.split(' ').forEach(function (w) {
+        var t = line ? line + ' ' + w : w;
+        if (x.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t;
+      });
+      lines.push(line);
+    });
+    var w = Math.max.apply(null, lines.map(function (l) { return x.measureText(l).width; }));
+    c.width = Math.ceil(w + pad * 2); c.height = Math.ceil(lines.length * lineH + pad * 1.6);
+    x.fillStyle = '#f7f3e8'; x.fillRect(0, 0, c.width, c.height);
+    x.fillStyle = '#222'; x.font = font; x.textBaseline = 'middle';
+    lines.forEach(function (l, i) { x.fillText(l, pad, pad * 0.8 + lineH * (i + 0.5)); });
+    return c;
+  });
+}
+function download(c) { var a = document.createElement('a'); a.download = 'bosancica.png'; a.href = c.toDataURL('image/png'); a.click(); }
+document.getElementById('png').onclick = function () { makeImage().then(download); };
+document.getElementById('share').onclick = function () {
+  makeImage().then(function (c) {
+    c.toBlob(function (blob) {
+      var file = new File([blob], 'bosancica.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: 'Bosančica' }).catch(function () {});
+      } else download(c);
+    }, 'image/png');
+  });
+};
+
+// Istakni karticu za sistem posjetioca / highlight visitor's OS
+(function () {
+  var ua = navigator.userAgent, os = 'windows';
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) os = 'ios';
+  else if (/Android/.test(ua)) os = 'android';
+  else if (/Mac/.test(ua)) os = 'mac';
+  else if (/Linux/.test(ua)) os = 'linux';
+  var el = document.querySelector('.oscard[data-os="' + os + '"]');
+  if (el) { el.classList.add('me'); el.parentNode.insertBefore(el, el.parentNode.firstChild); }
+})();
+
+// Početni jezik: ?lang=en, zapamćeni izbor, ili jezik preglednika
+(function () {
+  var q = (location.search.match(/[?&]lang=(bs|en|bos)/) || [])[1];
+  var nav = (navigator.language || 'bs').slice(0, 2);
+  var guess = /^(bs|hr|sr|sh|me|de)$/.test(nav) ? 'bs' : 'en';
+  setLang(q || load('bos-lang') || guess);
+  setStyle(load('bos-style') || 'typed');
+})();
+</script>
+</body>
+</html>
