@@ -106,10 +106,10 @@ END:VEVENT
 BEGIN:VEVENT
 UID:11-RAD-LEO-2026-27@kk-radnicki-gorazde
 DTSTAMP:20260801T000000Z
-DTSTART;VALUE=DATE:20261219
-DTEND;VALUE=DATE:20261220
+DTSTART;TZID=Europe/Sarajevo:20261220T170000
+DTEND;TZID=Europe/Sarajevo:20261220T190000
 SUMMARY:Radnički – Leotar Trebinje
-DESCRIPTION:Prvenstvo BiH 2026/27\, 11. kolo. Domaća utakmica. Vrijeme još nije objavljeno. Izvor: sportdc.net
+DESCRIPTION:Prvenstvo BiH 2026/27\, 11. kolo. Domaća utakmica. Izvor: sportdc.net
 END:VEVENT
 BEGIN:VEVENT
 UID:12-RAD-ZRI-2026-27@kk-radnicki-gorazde
