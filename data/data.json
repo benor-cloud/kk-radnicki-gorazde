@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T21:49+01:00",
+ "updated": "2026-12-19T21:47+01:00",
  "source": "sportdc.net",
  "league_url": "https://sportdc.net/league/6625-prvenstvo-bih",
  "season": "2026/27",
@@ -666,8 +666,8 @@
    "time": "17:00",
    "home": "BAS",
    "away": "SLA",
-   "home_score": null,
-   "away_score": null
+   "home_score": 88,
+   "away_score": 81
   },
   {
    "round": 11,
@@ -675,8 +675,8 @@
    "time": "18:00",
    "home": "PRO",
    "away": "MLA",
-   "home_score": null,
-   "away_score": null
+   "home_score": 72,
+   "away_score": 64
   },
   {
    "round": 11,
@@ -1663,12 +1663,12 @@
  "standings": [
   {
    "team": "BAS",
-   "played": 10,
-   "won": 8,
+   "played": 11,
+   "won": 9,
    "lost": 2,
-   "points_for": 798,
-   "points_against": 728,
-   "points": 18
+   "points_for": 886,
+   "points_against": 809,
+   "points": 20
   },
   {
    "team": "ORL",
@@ -1677,6 +1677,15 @@
    "lost": 3,
    "points_for": 815,
    "points_against": 789,
+   "points": 17
+  },
+  {
+   "team": "SLA",
+   "played": 11,
+   "won": 6,
+   "lost": 5,
+   "points_for": 911,
+   "points_against": 899,
    "points": 17
   },
   {
@@ -1716,15 +1725,6 @@
    "points": 16
   },
   {
-   "team": "SLA",
-   "played": 10,
-   "won": 6,
-   "lost": 4,
-   "points_for": 830,
-   "points_against": 811,
-   "points": 16
-  },
-  {
    "team": "DRI",
    "played": 11,
    "won": 5,
@@ -1753,12 +1753,12 @@
   },
   {
    "team": "PRO",
-   "played": 10,
-   "won": 2,
+   "played": 11,
+   "won": 3,
    "lost": 8,
-   "points_for": 697,
-   "points_against": 768,
-   "points": 12
+   "points_for": 769,
+   "points_against": 832,
+   "points": 14
   },
   {
    "team": "GRA",
@@ -1770,21 +1770,21 @@
    "points": 12
   },
   {
+   "team": "MLA",
+   "played": 10,
+   "won": 2,
+   "lost": 8,
+   "points_for": 751,
+   "points_against": 845,
+   "points": 12
+  },
+  {
    "team": "RAD",
    "played": 10,
    "won": 1,
    "lost": 9,
    "points_for": 845,
    "points_against": 920,
-   "points": 11
-  },
-  {
-   "team": "MLA",
-   "played": 9,
-   "won": 2,
-   "lost": 7,
-   "points_for": 687,
-   "points_against": 773,
    "points": 11
   }
  ],
