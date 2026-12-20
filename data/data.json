@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T18:04+01:00",
+ "updated": "2026-12-20T22:03+01:00",
  "source": "sportdc.net",
  "league_url": "https://sportdc.net/league/6625-prvenstvo-bih",
  "season": "2026/27",
@@ -684,8 +684,8 @@
    "time": "17:00",
    "home": "RAD",
    "away": "LEO",
-   "home_score": null,
-   "away_score": null
+   "home_score": 66,
+   "away_score": 75
   },
   {
    "round": 11,
@@ -693,8 +693,8 @@
    "time": "17:00",
    "home": "IGM",
    "away": "GRA",
-   "home_score": null,
-   "away_score": null
+   "home_score": 80,
+   "away_score": 85
   },
   {
    "round": 11,
@@ -702,8 +702,8 @@
    "time": "18:00",
    "home": "ZRI",
    "away": "SLO",
-   "home_score": null,
-   "away_score": null
+   "home_score": 81,
+   "away_score": 86
   },
   {
    "round": 11,
@@ -1671,12 +1671,39 @@
    "points": 20
   },
   {
+   "team": "SLO",
+   "played": 10,
+   "won": 8,
+   "lost": 2,
+   "points_for": 898,
+   "points_against": 761,
+   "points": 18
+  },
+  {
+   "team": "ZRI",
+   "played": 11,
+   "won": 6,
+   "lost": 5,
+   "points_for": 877,
+   "points_against": 846,
+   "points": 17
+  },
+  {
    "team": "ORL",
    "played": 10,
    "won": 7,
    "lost": 3,
    "points_for": 815,
    "points_against": 789,
+   "points": 17
+  },
+  {
+   "team": "IGM",
+   "played": 11,
+   "won": 6,
+   "lost": 5,
+   "points_for": 939,
+   "points_against": 921,
    "points": 17
   },
   {
@@ -1689,13 +1716,13 @@
    "points": 17
   },
   {
-   "team": "SLO",
-   "played": 9,
-   "won": 7,
-   "lost": 2,
-   "points_for": 812,
-   "points_against": 680,
-   "points": 16
+   "team": "LEO",
+   "played": 11,
+   "won": 6,
+   "lost": 5,
+   "points_for": 783,
+   "points_against": 848,
+   "points": 17
   },
   {
    "team": "SIR",
@@ -1704,24 +1731,6 @@
    "lost": 2,
    "points_for": 760,
    "points_against": 656,
-   "points": 16
-  },
-  {
-   "team": "ZRI",
-   "played": 10,
-   "won": 6,
-   "lost": 4,
-   "points_for": 796,
-   "points_against": 760,
-   "points": 16
-  },
-  {
-   "team": "IGM",
-   "played": 10,
-   "won": 6,
-   "lost": 4,
-   "points_for": 859,
-   "points_against": 836,
    "points": 16
   },
   {
@@ -1743,15 +1752,6 @@
    "points": 15
   },
   {
-   "team": "LEO",
-   "played": 10,
-   "won": 5,
-   "lost": 5,
-   "points_for": 708,
-   "points_against": 782,
-   "points": 15
-  },
-  {
    "team": "PRO",
    "played": 11,
    "won": 3,
@@ -1762,11 +1762,20 @@
   },
   {
    "team": "GRA",
-   "played": 10,
-   "won": 2,
+   "played": 11,
+   "won": 3,
    "lost": 8,
-   "points_for": 721,
-   "points_against": 810,
+   "points_for": 806,
+   "points_against": 890,
+   "points": 14
+  },
+  {
+   "team": "RAD",
+   "played": 11,
+   "won": 1,
+   "lost": 10,
+   "points_for": 911,
+   "points_against": 995,
    "points": 12
   },
   {
@@ -1777,15 +1786,6 @@
    "points_for": 751,
    "points_against": 845,
    "points": 12
-  },
-  {
-   "team": "RAD",
-   "played": 10,
-   "won": 1,
-   "lost": 9,
-   "points_for": 845,
-   "points_against": 920,
-   "points": 11
   }
  ],
  "news": [
