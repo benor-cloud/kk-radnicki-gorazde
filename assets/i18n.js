@@ -92,7 +92,7 @@
     "Selekcije i treninzi": "Teams and training", "Plan i događaji": "Plans and events",
     "Upis u školu košarke": "Basketball school enrolment",
     "Termini treninga uskoro.": "Training times coming soon.",
-    "Trener:": "Coach:", "Takmičenje:": "Competition:",
+    "Trener:": "Coach:", "Trener": "Head coach", "Takmičenje:": "Competition:",
     "Podaci o selekcijama uskoro": "Team information coming soon",
     "Ovdje će biti mlađi timovi kluba (uzrasti), termini treninga i treneri, čim ih klub objavi.":
       "The club's youth teams (age groups), training times and coaches will appear here as soon as the club publishes them.",

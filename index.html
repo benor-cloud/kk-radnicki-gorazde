@@ -386,7 +386,7 @@ nav .lang{display:flex;margin-left:10px;border:1px solid rgba(255,255,255,.25);b
   </div>
 </footer>
 
-<script src="assets/i18n.js?v=20261214-70"></script>
+<script src="assets/i18n.js?v=20261221-71"></script>
 <script src="assets/gallery.js?v=20261205e"></script>
 <script src="assets/sponsors.js?v=20261205e"></script>
 <script src="assets/motion.js?v=20261205e"></script>
@@ -463,7 +463,7 @@ const start=D=>{
     document.getElementById("roster").innerHTML=[...R.players].sort((a,b)=>(a.number??999)-(b.number??999)).map(p=>`<article class="pl${p.photo?" ph":""}" role="button" tabindex="0" data-pi="${R.players.indexOf(p)}" aria-haspopup="dialog"><div class="no">${p.number==null?"–":esc(p.number)}</div>${p.photo?`<img class="ph" src="${esc(p.photo)}" alt="" loading="lazy" width="40" height="40">`:""}<div class="pn"><b title="${esc(p.name)}" data-nt>${esc(p.name)}${p.captain?` <abbr title="${t("Kapiten")}">(${EN?"C":"K"})</abbr>`:""}</b><span>${[t(p.position||""),p.height?p.height+" cm":"",p.nationality].filter(Boolean).map(esc).join(" · ")}</span></div></article>`).join("");
     const x=pd(R.as_of);
     
-    if(R.staff&&R.staff.length)document.getElementById("staff").innerHTML=esc(t("Stručni štab:"))+" "+R.staff.map(x=>{const o=typeof x==="string"?{name:x}:x;return `<span class="sf" data-nt role="button" tabindex="0" data-si="${R.staff.indexOf(x)}" aria-haspopup="dialog">${o.photo?`<img src="${esc(o.photo)}" alt="" loading="lazy" width="28" height="28">`:""}<b style="font-weight:inherit">${esc(o.name)}</b></span>`}).join(", ")+".";
+    if(R.staff&&R.staff.length)document.getElementById("staff").innerHTML=esc(R.staff.length===1&&R.staff[0].role?t(R.staff[0].role+":"):t("Stručni štab:"))+" "+R.staff.map(x=>{const o=typeof x==="string"?{name:x}:x;return `<span class="sf" data-nt role="button" tabindex="0" data-si="${R.staff.indexOf(x)}" aria-haspopup="dialog">${o.photo?`<img src="${esc(o.photo)}" alt="" loading="lazy" width="28" height="28">`:""}<b style="font-weight:inherit">${esc(o.name)}</b></span>`}).join(", ")+".";
     /* prozor s podacima o igraču / članu štaba */
     const dlg=document.getElementById("pdlg"),pdc=document.getElementById("pdc");
     const big=ph=>ph?ph.replace(/\.webp$/,"-lg.webp"):"";
