@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T22:03+01:00",
+ "updated": "2026-12-23T12:54+01:00",
  "source": "sportdc.net",
  "league_url": "https://sportdc.net/league/6625-prvenstvo-bih",
  "season": "2026/27",
@@ -711,31 +711,13 @@
    "time": "19:00",
    "home": "ORL",
    "away": "SIR",
-   "home_score": null,
-   "away_score": null
+   "home_score": 69,
+   "away_score": 93
   },
   {
    "round": 12,
-   "date": "2026-12-26",
-   "time": "",
-   "home": "LEO",
-   "away": "GRA",
-   "home_score": null,
-   "away_score": null
-  },
-  {
-   "round": 12,
-   "date": "2026-12-26",
-   "time": "",
-   "home": "SLA",
-   "away": "IGM",
-   "home_score": null,
-   "away_score": null
-  },
-  {
-   "round": 12,
-   "date": "2026-12-26",
-   "time": "",
+   "date": "2026-12-23",
+   "time": "19:00",
    "home": "SLO",
    "away": "PRO",
    "home_score": null,
@@ -744,25 +726,34 @@
   {
    "round": 12,
    "date": "2026-12-26",
-   "time": "",
-   "home": "RAD",
-   "away": "ZRI",
+   "time": "18:00",
+   "home": "SLA",
+   "away": "IGM",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 12,
+   "date": "2026-12-26",
+   "time": "18:00",
+   "home": "MLA",
+   "away": "BOR",
    "home_score": null,
    "away_score": null
   },
   {
    "round": 12,
    "date": "2026-12-27",
-   "time": "",
-   "home": "SIR",
-   "away": "BAS",
+   "time": "19:00",
+   "home": "LEO",
+   "away": "GRA",
    "home_score": null,
    "away_score": null
   },
   {
    "round": 12,
    "date": "2026-12-27",
-   "time": "",
+   "time": "19:00",
    "home": "DRI",
    "away": "ORL",
    "home_score": null,
@@ -770,10 +761,19 @@
   },
   {
    "round": 12,
-   "date": "2026-12-27",
-   "time": "",
-   "home": "MLA",
-   "away": "BOR",
+   "date": "2026-12-28",
+   "time": "17:00",
+   "home": "RAD",
+   "away": "ZRI",
+   "home_score": null,
+   "away_score": null
+  },
+  {
+   "round": 12,
+   "date": "2026-12-30",
+   "time": "17:00",
+   "home": "SIR",
+   "away": "BAS",
    "home_score": null,
    "away_score": null
   },
@@ -1680,21 +1680,30 @@
    "points": 18
   },
   {
+   "team": "SIR",
+   "played": 10,
+   "won": 8,
+   "lost": 2,
+   "points_for": 853,
+   "points_against": 725,
+   "points": 18
+  },
+  {
+   "team": "ORL",
+   "played": 11,
+   "won": 7,
+   "lost": 4,
+   "points_for": 884,
+   "points_against": 882,
+   "points": 18
+  },
+  {
    "team": "ZRI",
    "played": 11,
    "won": 6,
    "lost": 5,
    "points_for": 877,
    "points_against": 846,
-   "points": 17
-  },
-  {
-   "team": "ORL",
-   "played": 10,
-   "won": 7,
-   "lost": 3,
-   "points_for": 815,
-   "points_against": 789,
    "points": 17
   },
   {
@@ -1723,15 +1732,6 @@
    "points_for": 783,
    "points_against": 848,
    "points": 17
-  },
-  {
-   "team": "SIR",
-   "played": 9,
-   "won": 7,
-   "lost": 2,
-   "points_for": 760,
-   "points_against": 656,
-   "points": 16
   },
   {
    "team": "DRI",

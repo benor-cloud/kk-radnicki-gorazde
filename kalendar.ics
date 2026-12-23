@@ -114,10 +114,10 @@ END:VEVENT
 BEGIN:VEVENT
 UID:12-RAD-ZRI-2026-27@kk-radnicki-gorazde
 DTSTAMP:20260801T000000Z
-DTSTART;VALUE=DATE:20261226
-DTEND;VALUE=DATE:20261227
+DTSTART;TZID=Europe/Sarajevo:20261228T170000
+DTEND;TZID=Europe/Sarajevo:20261228T190000
 SUMMARY:Radnički – Zrinjski Mostar
-DESCRIPTION:Prvenstvo BiH 2026/27\, 12. kolo. Domaća utakmica. Vrijeme još nije objavljeno. Izvor: sportdc.net
+DESCRIPTION:Prvenstvo BiH 2026/27\, 12. kolo. Domaća utakmica. Izvor: sportdc.net
 END:VEVENT
 BEGIN:VEVENT
 UID:13-PRO-RAD-2026-27@kk-radnicki-gorazde
