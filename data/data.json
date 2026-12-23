@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T12:54+01:00",
+ "updated": "2026-12-23T23:51+01:00",
  "source": "sportdc.net",
  "league_url": "https://sportdc.net/league/6625-prvenstvo-bih",
  "season": "2026/27",
@@ -720,8 +720,8 @@
    "time": "19:00",
    "home": "SLO",
    "away": "PRO",
-   "home_score": null,
-   "away_score": null
+   "home_score": 86,
+   "away_score": 58
   },
   {
    "round": 12,
@@ -1662,6 +1662,15 @@
  ],
  "standings": [
   {
+   "team": "SLO",
+   "played": 11,
+   "won": 9,
+   "lost": 2,
+   "points_for": 984,
+   "points_against": 819,
+   "points": 20
+  },
+  {
    "team": "BAS",
    "played": 11,
    "won": 9,
@@ -1669,15 +1678,6 @@
    "points_for": 886,
    "points_against": 809,
    "points": 20
-  },
-  {
-   "team": "SLO",
-   "played": 10,
-   "won": 8,
-   "lost": 2,
-   "points_for": 898,
-   "points_against": 761,
-   "points": 18
   },
   {
    "team": "SIR",
@@ -1753,12 +1753,12 @@
   },
   {
    "team": "PRO",
-   "played": 11,
+   "played": 12,
    "won": 3,
-   "lost": 8,
-   "points_for": 769,
-   "points_against": 832,
-   "points": 14
+   "lost": 9,
+   "points_for": 827,
+   "points_against": 918,
+   "points": 15
   },
   {
    "team": "GRA",
