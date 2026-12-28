@@ -90,8 +90,8 @@ def team_code(line):
 
 DATE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.(\d{4})?\.?")
 TIME = re.compile(r"^(\d{1,2}):(\d{2})$")
-NUM = re.compile(r"^[+-]?\d{1,3}$")
-SCORE = re.compile(r"^(\d{1,3})\s*[:\-–]\s*(\d{1,3})$")
+NUM = re.compile(r"^[+-]?\d{1,4}$")  # do 4 cifre: zbir koševa u tabeli prelazi 1000
+SCORE = re.compile(r"^(\d{1,4})\s*[:\-–]\s*(\d{1,4})$")
 
 
 def tokens(lines):
