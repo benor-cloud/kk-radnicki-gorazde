@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T17:14+01:00",
+ "updated": "2026-12-29T12:55+01:00",
  "source": "sportdc.net",
  "league_url": "https://sportdc.net/league/6625-prvenstvo-bih",
  "season": "2026/27",
@@ -765,8 +765,8 @@
    "time": "17:00",
    "home": "RAD",
    "away": "ZRI",
-   "home_score": null,
-   "away_score": null
+   "home_score": 91,
+   "away_score": 79
   },
   {
    "round": 12,
@@ -1716,6 +1716,15 @@
    "points": 18
   },
   {
+   "team": "ZRI",
+   "played": 12,
+   "won": 6,
+   "lost": 6,
+   "points_for": 956,
+   "points_against": 937,
+   "points": 18
+  },
+  {
    "team": "SLA",
    "played": 12,
    "won": 6,
@@ -1723,15 +1732,6 @@
    "points_for": 993,
    "points_against": 993,
    "points": 18
-  },
-  {
-   "team": "ZRI",
-   "played": 11,
-   "won": 6,
-   "lost": 5,
-   "points_for": 877,
-   "points_against": 846,
-   "points": 17
   },
   {
    "team": "DRI",
@@ -1780,12 +1780,12 @@
   },
   {
    "team": "RAD",
-   "played": 11,
-   "won": 1,
+   "played": 12,
+   "won": 2,
    "lost": 10,
-   "points_for": 911,
-   "points_against": 995,
-   "points": 12
+   "points_for": 1002,
+   "points_against": 1074,
+   "points": 14
   }
  ],
  "news": [
