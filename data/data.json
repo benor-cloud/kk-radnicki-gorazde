@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T12:55+01:00",
+ "updated": "2026-12-30T21:54+01:00",
  "source": "sportdc.net",
  "league_url": "https://sportdc.net/league/6625-prvenstvo-bih",
  "season": "2026/27",
@@ -774,8 +774,8 @@
    "time": "17:00",
    "home": "SIR",
    "away": "BAS",
-   "home_score": null,
-   "away_score": null
+   "home_score": 89,
+   "away_score": 77
   },
   {
    "round": 13,
@@ -1662,6 +1662,15 @@
  ],
  "standings": [
   {
+   "team": "BAS",
+   "played": 12,
+   "won": 9,
+   "lost": 3,
+   "points_for": 963,
+   "points_against": 898,
+   "points": 21
+  },
+  {
    "team": "SLO",
    "played": 11,
    "won": 9,
@@ -1671,12 +1680,12 @@
    "points": 20
   },
   {
-   "team": "BAS",
+   "team": "SIR",
    "played": 11,
    "won": 9,
    "lost": 2,
-   "points_for": 886,
-   "points_against": 809,
+   "points_for": 942,
+   "points_against": 802,
    "points": 20
   },
   {
@@ -1705,15 +1714,6 @@
    "points_for": 875,
    "points_against": 925,
    "points": 19
-  },
-  {
-   "team": "SIR",
-   "played": 10,
-   "won": 8,
-   "lost": 2,
-   "points_for": 853,
-   "points_against": 725,
-   "points": 18
   },
   {
    "team": "ZRI",
